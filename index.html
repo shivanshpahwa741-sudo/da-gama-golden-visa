@@ -1,0 +1,1585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Da Gama · Your itinerary</title>
+<meta name="description" content="Internal review build. A private, tap-only introduction to the Da Gama Portuguese Golden Visa fund. Not approved by Magnify.">
+<meta name="theme-color" content="#F1EDE5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1EDE5; --paper-2:#E8E3D8;
+  --ink:#1B1916; --ink-2:#5B554C; --ink-3:#766F64;
+  --line:rgba(27,25,22,.14);
+  --wine:#6E1D2A;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.25,.6,.2,1);
+  --paperw:clamp(460px,44vw,680px);
+  --pad:clamp(24px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+
+/* ---------- stage: paper on the left, one photograph on the right ---------- */
+.stage{position:fixed;inset:0;display:grid;grid-template-columns:var(--paperw) 1fr;grid-template-rows:100%;background:var(--paper)}
+.photo{grid-column:2;grid-row:1;position:relative;margin:20px 20px 20px 0;overflow:hidden;border-radius:2px;background:#d9d3c8}
+#bg{position:absolute;inset:0}
+.layer{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.1s var(--ease)}
+.layer.on{opacity:1}
+.cap{position:absolute;left:0;bottom:0;padding:12px 20px 0 0;background:var(--paper);font-size:12px;line-height:1.3;color:var(--ink-2)}
+.stage[data-s="result"] .photo{display:none}
+.stage[data-s="result"] .view{grid-column:1/-1}
+
+/* ---------- header ---------- */
+.hdr{position:absolute;top:0;left:0;width:var(--paperw);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px var(--pad) 20px;background:var(--paper)}
+.stage[data-s="result"] .hdr{width:100%;transition:border-color .3s;border-bottom:1px solid transparent}
+.stage[data-s="result"] .hdr.solid{border-bottom-color:var(--line)}
+.lock{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1;letter-spacing:.01em}
+.lock span{margin-left:12px;font-family:var(--sans);font-size:12px;color:var(--ink-3);letter-spacing:0}
+.hdr-r{display:flex;align-items:center;gap:20px}
+.stepno{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.back{font-size:13px;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:color .2s}
+.back:hover{color:var(--ink)}
+.back[hidden]{display:none}
+.hcta{display:block;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--line);transition:text-decoration-color .2s}
+.hcta:hover{text-decoration-color:var(--wine)}
+.stage[data-s="result"] .stepno{display:none}
+.route{position:absolute;left:0;top:0;width:var(--paperw);height:2px;display:flex;z-index:6;pointer-events:none;transition:opacity .4s}
+.route i{flex:1;background:var(--line);transition:background .6s var(--ease)}
+.route i.done,.route i.now{background:var(--ink)}
+.stage[data-s="hook"] .route,.stage[data-s="result"] .route{opacity:0}
+
+/* ---------- view ---------- */
+.view{grid-column:1;grid-row:1;position:relative;min-height:0;overflow-y:auto;overflow-x:hidden;z-index:1;scroll-behavior:smooth}
+.pane{min-height:100%;display:flex;align-items:center;padding:116px var(--pad) 72px}
+.screen{width:100%;max-width:440px}
+.screen>*{opacity:0;animation:rise .7s var(--ease) forwards;animation-delay:calc(var(--d,0)*60ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen>*{animation:none;opacity:1}.layer{transition:none}.view{scroll-behavior:auto}}
+
+h1,h2,h3{font-family:var(--serif);font-weight:300;color:var(--ink)}
+h1{font-size:clamp(34px,3.5vw,50px);line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
+.lede{margin-top:20px;max-width:380px;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.eyebrow{font-size:13px;color:var(--ink-3);margin-bottom:16px}
+.noted{margin-bottom:24px;padding-left:14px;border-left:1px solid var(--wine);font-size:14px;line-height:1.5;color:var(--ink-2);max-width:380px}
+
+/* options: quiet rows, no boxes */
+.opts{margin-top:36px;border-top:1px solid var(--line)}
+.opts.two{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.o{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:18px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-weight:300;font-size:21px;line-height:1.25;color:var(--ink-2);transition:color .2s}
+.o:hover,.o.sel{color:var(--ink)}
+.o small{display:block;font-family:var(--sans);font-size:12px;color:var(--ink-3);margin-top:2px}
+.ck{flex:none;width:12px;height:12px;border:1px solid rgba(27,25,22,.4);border-radius:50%;transition:background .2s,border-color .2s}
+.o:hover .ck{border-color:var(--ink)}
+.o.sel .ck{background:var(--wine);border-color:var(--wine)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;font:500 14px/1 var(--sans);color:var(--paper);background:var(--ink);border-radius:2px;transition:background .2s;text-align:center}
+.btn:hover{background:var(--wine)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.btn.line:hover{background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
+.btn[disabled]{opacity:.3;cursor:not-allowed;pointer-events:none}
+.btn svg{width:16px;height:16px}
+.row{display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:36px;align-items:center}
+.tlink{font-size:14px;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
+.tlink:hover{color:var(--ink);text-decoration-color:var(--wine)}
+.fine{margin-top:32px;max-width:380px;font-size:12px;line-height:1.6;color:var(--ink-3)}
+.trust{margin-top:36px;max-width:460px;font-size:13px;color:var(--ink-2)}
+
+.foot{position:absolute;z-index:4;left:var(--pad);bottom:22px;width:calc(var(--paperw) - 2*var(--pad));font-size:11px;line-height:1.5;color:var(--ink-3);pointer-events:none}
+.stage[data-s="result"] .foot,.stage[data-s="q"] .foot{display:none}
+
+/* ---------- dossier (result) ---------- */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.sec{padding:clamp(72px,9vw,128px) var(--pad)}
+.sec.alt{background:var(--paper-2)}
+.sec .wrap{max-width:1120px;margin:0 auto}
+/* ---------- home: a scroll of pictures first, onboarding after ---------- */
+.stage[data-s="home"] .photo,.stage[data-s="home"] .hdr,.stage[data-s="home"] .route,.stage[data-s="home"] .foot{display:none}
+.stage[data-s="home"] .view{position:absolute;inset:0;grid-column:auto;grid-row:auto}
+.nb{display:none;position:fixed;top:0;left:0;right:0;z-index:30;align-items:center;justify-content:space-between;padding:26px var(--pad);color:#fff;transition:background .35s,color .35s,padding .3s}
+.stage[data-s="home"] ~ .nb,.stage[data-s="home"] .nb{display:flex}
+.nb.solid{background:var(--paper);color:var(--ink);padding:14px var(--pad);box-shadow:0 1px 0 var(--line)}
+.nb .mn{display:flex;align-items:center;gap:14px;font-size:13px;color:inherit}
+.nb .mn svg{display:block}
+.nb .logo{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:.06em;white-space:nowrap}
+.nb .go{background:#fff;color:var(--ink);padding:14px 24px;border-radius:2px;font:500 13px/1 var(--sans);transition:background .3s,color .3s}
+.nb.solid .go{background:var(--ink);color:var(--paper)}
+.menu{position:fixed;inset:0;z-index:40;background:var(--paper);display:none;flex-direction:column;justify-content:center;padding:0 var(--pad)}
+.menu.on{display:flex}
+.menu .x{position:absolute;top:24px;left:var(--pad);font-size:13px}
+.menu a{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(32px,6vw,64px);line-height:1.25;text-decoration:none;color:var(--ink)}
+.menu a:hover{color:var(--wine)}
+.hs{position:relative;height:380vh;background:#111}
+.hs-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff}
+.hs-img{position:absolute;inset:0}
+.hs-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;opacity:0;will-change:opacity,transform}
+.hs-img img:first-child{opacity:1}
+.hs-in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.2) 30%,rgba(0,0,0,.22) 62%,rgba(0,0,0,.58));pointer-events:none}
+.hs-txt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(880px,88vw);text-align:center;z-index:3;will-change:opacity,transform}
+.hs-txt h1{color:#fff;font-family:var(--serif);font-weight:300;font-size:clamp(40px,7.2vw,104px);line-height:1.04;letter-spacing:-.01em;text-shadow:0 2px 40px rgba(0,0,0,.25)}
+.hs-txt p{margin-top:20px;font-size:clamp(15px,1.5vw,19px);opacity:.92}
+.hs-txt .wbtn{margin-top:36px;display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 34px;background:#fff;color:var(--ink);border-radius:2px;font:500 14px/1 var(--sans)}
+.hs-cap{position:absolute;left:var(--pad);bottom:32px;z-index:3;font-size:13px;opacity:.9;transition:opacity .4s}
+.hs-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:20px;height:1px;background:rgba(255,255,255,.25);z-index:3}
+.hs-bar i{display:block;height:100%;width:0;background:#fff}
+.hs-cue{position:absolute;right:var(--pad);bottom:32px;z-index:3;font-size:13px;opacity:.9}
+.hs-q{display:flex;flex-direction:column;align-items:flex-start;position:absolute;left:var(--pad);bottom:clamp(84px,14vh,132px);z-index:3;max-width:min(760px,86vw);will-change:opacity,transform}
+.hs-q p{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.2vw,60px);line-height:1.1;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.bj{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:0 0 5px;background:none;border:0;border-bottom:1px solid currentColor;color:inherit;font:500 14px/1.2 var(--sans);cursor:pointer;transition:opacity .25s,gap .25s}
+.bj{white-space:nowrap}.bj svg{width:18px;height:auto;flex:none}
+.bj:hover{gap:16px}
+.intro{padding:clamp(96px,14vw,200px) var(--pad);background:var(--paper);text-align:center}
+.intro .in{max-width:880px;margin:0 auto}
+.lab{font-size:13px;letter-spacing:.04em;color:var(--ink-3)}
+.intro h2{margin-top:22px;font-size:clamp(30px,4.2vw,58px);line-height:1.18}
+.nudge{margin-top:44px}
+.nudge p{font-family:var(--serif);font-weight:300;font-size:clamp(20px,2vw,26px);line-height:1.3;color:var(--ink-2)}
+.nudge .bj{color:var(--ink)}.nudge .bj:hover{color:var(--wine)}
+.sp{display:grid;grid-template-columns:7fr 5fr;gap:clamp(36px,7vw,120px);align-items:center;padding:clamp(72px,10vw,160px) var(--pad);background:var(--paper)}
+.sp.port{grid-template-columns:5fr 6fr}.sp.port .pic{order:2;max-width:560px;justify-self:end;width:100%}
+.sp.port .pic img{aspect-ratio:4/5;object-fit:cover}
+.sp .pic img{display:block;width:100%;height:auto}
+.sp figcaption{margin-top:12px;font-size:12px;color:var(--ink-3)}
+.sp h2{margin-top:16px;font-size:clamp(30px,3.6vw,52px);line-height:1.1}
+.sp .b{margin-top:22px;max-width:440px;font-size:16px;line-height:1.75;color:var(--ink-2)}
+.places{padding:clamp(80px,10vw,150px) var(--pad);background:var(--paper-2)}
+.places .hd{max-width:620px}
+.places h2{margin-top:16px;font-size:clamp(30px,3.6vw,52px);line-height:1.1}
+.places .b{margin-top:22px;font-size:16px;line-height:1.75;color:var(--ink-2)}
+.places .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px);margin-top:clamp(40px,6vw,80px)}
+.places figure{margin:0}
+.places img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.places figcaption{margin-top:12px;font-family:var(--serif);font-weight:300;font-size:20px}
+.places .legend{background:none;padding:18px 0 0}
+.wbtn{white-space:nowrap}.wbtn svg{width:18px;height:auto;flex:none}
+.hb2.slim::after{background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.62) 45%,rgba(0,0,0,.14) 80%)}
+.hb2.slim .t{text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.hb2.slim{height:clamp(420px,78vh,780px)}
+.hb2 .bj{color:#fff}
+.hb2 .nq{margin-top:26px;font-family:var(--serif);font-weight:300;font-size:clamp(20px,2vw,26px);opacity:.92}
+.hb2{position:relative;overflow:hidden;height:clamp(420px,92vh,900px);background:#111;color:#fff}
+.hb2 img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;max-width:none;will-change:transform}
+.hb2::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+.hb2 .t{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(36px,8vh,88px);z-index:2;max-width:980px}
+.hb2 h2{color:#fff;font-family:var(--serif);font-weight:300;font-size:clamp(34px,5.4vw,78px);line-height:1.06;letter-spacing:-.01em}
+.hb2 p{margin-top:14px;font-size:clamp(14px,1.4vw,18px);opacity:.9}
+.legend{padding:14px var(--pad);font-size:12px;color:var(--ink-3);background:var(--paper)}
+.price{padding:clamp(80px,11vw,160px) var(--pad);background:var(--paper)}
+.price .wrap{max-width:900px;margin:0 auto}
+.price .big{font-family:var(--serif);font-weight:300;font-size:clamp(64px,13vw,168px);line-height:.95;letter-spacing:-.02em}
+.price .sub{margin-top:18px;font-size:clamp(16px,1.6vw,20px);color:var(--ink-2)}
+.price details{border-top:1px solid var(--line);padding:0}
+.price details:last-of-type{border-bottom:1px solid var(--line)}
+.price summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.4vw,30px)}
+.price summary::-webkit-details-marker{display:none}
+.price summary::after{content:"+";font-family:var(--sans);font-size:22px;color:var(--ink-3);transition:transform .3s}
+.price details[open] summary::after{transform:rotate(45deg)}
+.price .dd{padding:0 0 26px;max-width:680px;color:var(--ink-2);font-size:16px;line-height:1.65}
+.price .dd p+p{margin-top:12px}
+.price .dd .ppl2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.price .dd .ppl2 div{font-size:14px}
+.price .dd .ppl2 b{display:block;font-weight:500;color:var(--ink)}
+.begin{position:relative;overflow:hidden;min-height:92vh;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;background:#111}
+.begin img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;max-width:none}
+.begin::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.34)}
+.begin .t{position:relative;z-index:2;padding:0 var(--pad);max-width:900px}
+.begin h2{color:#fff;font-family:var(--serif);font-weight:300;font-size:clamp(40px,7vw,100px);line-height:1.04}
+.begin p{margin-top:16px;font-size:clamp(15px,1.5vw,19px);opacity:.92}
+.begin .wbtn{margin-top:32px;display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 34px;background:#fff;color:var(--ink);border-radius:2px;font:500 14px/1 var(--sans)}
+.begin .tl{display:block;margin:22px auto 0;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.4)}
+.hfoot{padding:28px var(--pad) 40px;font-size:12px;color:var(--ink-3);background:var(--paper)}
+@media (max-width:760px){.sp,.sp.port{grid-template-columns:1fr}.sp.port .pic{order:0;justify-self:stretch;max-width:none}.places .tri{grid-template-columns:1fr 1fr}.places .tri figure:last-child{display:none}.hs-q{bottom:92px}.nb .logo{font-size:21px}.nb .go{padding:12px 16px}.nb .mn span{display:none}.hs{height:340vh}.price .dd .ppl2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hs{height:auto}.hs-in{position:relative}}
+
+/* picture strips and bands: they travel as you scroll */
+.strip{position:relative;overflow:hidden;height:clamp(200px,38vh,420px);background:var(--paper-2)}
+.strip .trk{display:flex;gap:6px;height:100%;width:max-content;will-change:transform}
+.strip img{height:100%;width:auto;max-width:none;display:block;object-fit:cover;flex:none}
+.strip.tall{height:clamp(260px,56vh,620px)}
+.band{position:relative;overflow:hidden;height:clamp(300px,78vh,760px);background:var(--paper-2)}
+.band img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;max-width:none;will-change:transform}
+.band .cap{z-index:2}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,28px);margin-top:48px}
+.tile{display:block;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.tile .ti{display:block;aspect-ratio:4/5;background:#d9d3c8 var(--img) center/cover;border-radius:2px;transition:transform .9s var(--ease)}
+.tile:hover .ti{transform:scale(1.015)}
+.tile b{display:block;font-family:var(--serif);font-weight:300;font-size:22px;line-height:1.25;margin:14px 0 0}
+.tile p{font-size:15px;color:var(--ink-2);max-width:340px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .4s,margin .4s;margin:0}
+.tile.open p{max-height:260px;opacity:1;margin-top:8px}
+.tile .more{display:block;font-size:12px;color:var(--ink-3);margin-top:6px}
+@media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tile b{font-size:18px}.strip{height:30vh}.band{height:64vh}}
+@media (prefers-reduced-motion:reduce){.strip .trk,.band img{transform:none!important}}
+.sec h2{max-width:620px}
+.hero{display:grid;grid-template-columns:var(--paperw) 1fr;min-height:100dvh}
+.hero-t{padding:132px var(--pad) 64px;display:flex;flex-direction:column;justify-content:center}
+.hero-t>div{max-width:440px}
+.hero-p{position:relative;margin:20px 20px 20px 0;border-radius:2px;background:#d9d3c8 var(--img) center/cover}
+.itin{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;max-width:440px}
+.itin small{display:block;font-size:12px;color:var(--ink-3)}
+.itin b{display:block;font-family:var(--serif);font-weight:300;font-size:19px;line-height:1.25}
+.ref{margin-top:20px;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+.pillars{margin-top:56px}
+.pil{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(32px,5vw,56px) 0;border-top:1px solid var(--line)}
+.pil:last-child{border-bottom:1px solid var(--line)}
+.pil:nth-child(even) .pimg{order:2}
+.pimg{aspect-ratio:4/3;border-radius:2px;background:#d9d3c8 var(--img) center/cover}
+.pimg.tall{aspect-ratio:4/5;max-height:560px;justify-self:start;width:min(100%,420px)}
+.pil:nth-child(even) .pimg.tall{justify-self:end}
+.pil h3{font-size:clamp(26px,2.5vw,34px);line-height:1.15;margin-bottom:20px}
+.pil p{font-size:15px;line-height:1.6;color:var(--ink-2);max-width:420px}
+.pil p+p{margin-top:12px}
+.pil p b{font-weight:500;color:var(--ink)}
+.pil.dim .pimg{opacity:.85}
+.when{display:block;font-size:12px;color:var(--ink-3);margin-bottom:12px}
+
+.split{display:grid;gap:56px;margin-top:56px}
+@media (min-width:980px){.split{grid-template-columns:1.2fr .8fr;gap:96px}}
+.fact{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.fact:last-child{border-bottom:1px solid var(--line)}
+.fact b{font-family:var(--serif);font-weight:300;font-size:20px;line-height:1.25}
+.fact p{font-size:15px;color:var(--ink-2)}
+.ppl{display:grid;gap:28px;align-content:start}
+.person{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:start}
+.person .ph{width:96px;aspect-ratio:4/5;border-radius:2px;background:#d9d3c8 var(--img) center 20%/cover}
+.person b{display:block;font-family:var(--serif);font-weight:300;font-size:21px;line-height:1.2}
+.person small{display:block;margin:2px 0 8px;font-size:12px;color:var(--ink-3)}
+.person p{font-size:14px;line-height:1.55;color:var(--ink-2)}
+
+.talk{margin-top:48px;max-width:960px}
+.say{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.say:last-child{border-bottom:1px solid var(--line)}
+.say b{font-family:var(--serif);font-weight:300;font-size:22px;line-height:1.25}
+.say p{font-size:15px;color:var(--ink-2)}
+
+.cmp{display:grid;gap:0 56px;margin-top:48px}
+@media (min-width:900px){.cmp{grid-template-columns:1fr 1fr}}
+.cmp div{padding:24px 0;border-top:1px solid var(--line)}
+.cmp b{display:block;font-family:var(--serif);font-weight:300;font-size:22px;margin-bottom:8px}
+.cmp p{font-size:15px;color:var(--ink-2)}
+.src{margin-top:24px;font-size:12px;color:var(--ink-3)}
+
+.faq{margin-top:48px;max-width:860px;border-top:1px solid var(--line)}
+.fq{display:block;width:100%;padding:22px 0;border-bottom:1px solid var(--line)}
+.fq .t{display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--serif);font-weight:300;font-size:clamp(20px,2vw,24px)}
+.fq .t::after{content:"";flex:none;width:10px;height:10px;border-right:1px solid var(--ink-2);border-bottom:1px solid var(--ink-2);transform:rotate(45deg) translateY(-3px);transition:transform .3s var(--ease)}
+.fq[aria-expanded="true"] .t::after{transform:rotate(-135deg)}
+.fq .a{display:none;margin-top:12px;max-width:640px;font-size:15px;color:var(--ink-2)}
+.fq[aria-expanded="true"] .a{display:block}
+
+.final .row .tlink{font-size:15px}
+.sent{margin-top:36px;padding:20px 0 0;border-top:1px solid var(--wine);font-size:15px;max-width:560px}
+.sent a{color:var(--wine)}
+.disc{margin-top:56px;font-size:12px;line-height:1.7;color:var(--ink-3);max-width:620px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);display:none;transform:translateY(100%);transition:transform .4s var(--ease)}
+.dock.on{transform:none}
+.dock .btn{width:100%}
+@media (max-width:899px){.stage[data-s="result"] ~ .dock{display:block}}
+
+/* film dialog */
+dialog{border:0;background:#111;color:#fff;width:min(1100px,94vw);padding:0;margin:auto}
+dialog::backdrop{background:rgba(20,18,15,.82)}
+dialog video{display:block;width:100%;max-height:82vh;background:#000}
+dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
+
+/* ---------- reviewer drawer (internal) ---------- */
+.rv-chip{position:fixed;right:32px;bottom:32px;z-index:60;padding:8px 14px;border-radius:2px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:500}
+.rv{position:fixed;right:32px;bottom:76px;z-index:60;width:min(400px,calc(100vw - 32px));max-height:min(74vh,660px);overflow:auto;background:#fff;border:1px solid var(--line);box-shadow:0 12px 40px -16px rgba(0,0,0,.3);color:var(--ink);font-size:12.5px;line-height:1.55;padding:18px;display:none}
+.rv.open{display:block}
+.rv h4{font-size:12px;color:var(--wine);font-weight:500;margin:16px 0 6px}
+.rv h4:first-child{margin-top:0}
+.rv p{color:var(--ink-2)}.rv b{color:var(--ink);font-weight:500}
+.rv .rw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rv button{padding:6px 10px;border:1px solid var(--line);font-size:12px}
+.rv button:hover{background:var(--paper)}
+.rv pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,monospace;font-size:10.8px;line-height:1.5;color:var(--ink-2);background:var(--paper);padding:10px;margin-top:6px}
+.rv .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
+.rv .kv span:nth-child(odd){color:var(--ink-3)}
+
+
+/* steppers (family) */
+.o.ct{cursor:default}
+.o.ct.has{color:var(--ink)}
+.ck.on{background:var(--wine);border-color:var(--wine)}
+.cnt{display:flex;align-items:center;gap:14px;font-family:var(--sans);color:var(--ink)}
+.cnt .n{min-width:18px;text-align:center;font-size:16px;font-weight:400;font-variant-numeric:tabular-nums}
+.st{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-size:18px;line-height:1;color:var(--ink-2);text-align:center;transition:box-shadow .2s,color .2s}
+.st:hover{box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+.st[disabled]{opacity:.28;pointer-events:none}
+.hb{font-size:13px}
+.why{margin-top:12px;max-width:380px;font-size:14px;line-height:1.5;color:var(--ink-3)}
+.talkline{margin-top:28px;font-size:13px;color:var(--ink-3)}
+.talkline .tlink{font-size:13px}
+.kick{margin-bottom:20px;font-size:13px;color:var(--wine);font-weight:500}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,6vw,96px);margin-top:48px}
+.incl div{padding:24px 0;border-top:1px solid var(--line)}
+.incl b{display:block;font-family:var(--serif);font-weight:300;font-size:22px;line-height:1.25;margin-bottom:8px}
+.incl p{font-size:15px;color:var(--ink-2);max-width:460px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:48px}
+.gal figure{margin:0}
+.gal figure div{height:clamp(240px,27vw,400px);border-radius:2px;background:#d9d3c8 var(--img) center/cover}
+.gal figcaption{margin-top:8px;font-size:12px;color:var(--ink-3)}
+
+/* brochure teaser and book */
+.bk-teaser{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:clamp(32px,6vw,80px);align-items:center;margin-top:48px}
+.bk-cover{display:block;width:100%}
+.bk-cover img{display:block;width:100%;border-radius:2px;box-shadow:0 18px 44px -22px rgba(0,0,0,.5);transition:transform .4s var(--ease)}
+.bk-cover:hover img{transform:translateY(-3px)}
+#book{border:0;background:#25211d;color:#e9e3d6;width:min(1260px,94vw);height:min(86vh,780px);padding:0;margin:auto;overflow:hidden;border-radius:4px;box-shadow:0 40px 100px -30px rgba(0,0,0,.7)}
+#book.bk-fit{height:fit-content}
+#book.bk-fit .bk-stage{height:calc(var(--ph) + 72px)}
+#book.bk-fit .bk{height:auto;grid-template-rows:auto auto auto}
+#book::backdrop{background:rgba(18,15,12,.84)}
+.bk{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+.bk-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;font-size:13px}
+.bk-top b{font-family:var(--serif);font-weight:400;font-size:20px;color:#f1ede5}
+.bk-count{color:#9b9488;font-variant-numeric:tabular-nums}
+.bk-actions{display:flex;gap:24px}
+#book .tlink{color:#cfc8bb;text-decoration-color:rgba(255,255,255,.25);font-size:13px}
+#book .tlink:hover{color:#fff;text-decoration-color:#f1ede5}
+.bk-rotbtn{display:none}
+.bk-stage{position:relative;display:grid;place-items:center;perspective:2600px;min-height:0;overflow:hidden;cursor:pointer;padding:4px}
+.bk-book{position:relative;width:calc(var(--pw)*2);height:var(--ph);transition:transform .8s var(--ease),opacity .16s;transform-style:preserve-3d}
+.bk-book.single{width:var(--pw)}
+.bk-book.fade{opacity:0}
+.bk-book.two::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:48px;margin-left:-24px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.3) 50%,transparent);z-index:2;pointer-events:none}
+.pg{position:absolute;top:0;width:var(--pw);height:var(--ph)}
+.pg.l{left:0}.pg.r{left:var(--pw)}.pg.one{left:0}
+.pg img,.leaf .face img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.pg img{box-shadow:0 24px 50px -22px #000}
+.leaf{position:absolute;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;transition:transform .8s var(--ease);z-index:3}
+.leaf.fwd{left:var(--pw);transform-origin:left center}
+.leaf.bwd{left:0;transform-origin:right center}
+.leaf.fwd.turn{transform:rotateY(-180deg)}
+.leaf.bwd.turn{transform:rotateY(180deg)}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 24px 50px -22px #000}
+.leaf .face.b{transform:rotateY(180deg)}
+.bk-arrow{position:absolute;top:50%;z-index:5;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#25211d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);display:grid;place-items:center;color:#f1ede5;transition:box-shadow .2s}
+.bk-arrow:hover{box-shadow:inset 0 0 0 1px #f1ede5}
+.bk-arrow.prev{left:16px}.bk-arrow.next{right:16px}
+.bk-arrow[disabled]{opacity:.25;pointer-events:none}
+.bk-stage.bk-rot .bk-arrow{top:auto;bottom:8px;margin:0}
+.bk-stage.bk-rot .bk-book{position:absolute;left:50%;top:calc(50% - 30px)}
+.bk-hint{display:none}
+.bk-foot{padding:10px 24px 14px;font-size:12px;color:#9b9488}
+
+/* ---------- phone and narrow ---------- */
+@media (max-width:899px){
+  .stage{grid-template-columns:1fr;grid-template-rows:56px 32svh minmax(0,1fr)}
+  .hdr{position:relative;grid-row:1;grid-column:1;width:auto;padding:0 var(--pad)}
+  .lock span{display:none}
+  .photo{grid-column:1;grid-row:2;margin:0;border-radius:0}
+  .cap{padding-left:var(--pad)}
+  .view{grid-column:1;grid-row:3}
+  .stage[data-s="result"] .view{grid-row:2/4}
+  .stage[data-s="result"] .hdr{grid-column:1;width:auto;position:relative}
+  .route{width:100%;top:56px}
+  .pane{align-items:flex-start;padding:28px var(--pad) 48px}
+  .screen{max-width:none}
+  h1{font-size:32px}h2{font-size:27px}
+  .o{font-size:20px;padding:15px 0}
+  .opts{margin-top:24px}
+  .row{margin-top:28px}
+  .fine{margin-top:24px}
+  .foot{display:none}
+  .noted{margin-bottom:16px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-p{order:-1;margin:0;border-radius:0;height:44svh}
+  .hero-t{padding:32px var(--pad) 56px;display:block}
+  .pil{grid-template-columns:1fr;gap:24px}
+  .pil:nth-child(even) .pimg{order:0}
+  .pimg.tall,.pil:nth-child(even) .pimg.tall{justify-self:stretch;width:100%;max-height:none;aspect-ratio:4/5}
+  .fact{grid-template-columns:1fr;gap:4px}
+  .say{grid-template-columns:1fr;gap:8px}
+  .incl{grid-template-columns:1fr}
+  .stepno{display:none}
+  .gal{grid-template-columns:1fr 1fr}
+  .gal figure{grid-column:span 1 !important}
+  .gal figure div{height:200px}
+  .bk-teaser{grid-template-columns:1fr;gap:24px}
+  .bk-cover{max-width:320px}
+  .bk-hint{display:inline}
+  #book{width:calc(100vw - 20px);height:calc(100dvh - 32px);max-width:none}
+  .bk-rotbtn{display:inline}
+  .bk-arrow{top:auto;bottom:8px;margin:0}
+  .bk-actions{gap:12px}
+  .bk-top{padding:12px 16px}
+  .bk-top b{font-size:15px;white-space:nowrap}
+  #book .tlink{white-space:nowrap;font-size:12px}
+  .bk-count{display:none}
+  .bk-arrow.prev{left:8px}.bk-arrow.next{right:8px}
+  .rv-chip{right:12px;top:auto;bottom:12px}
+  .stage[data-s="result"] ~ .rv-chip{bottom:76px}
+  .rv{left:12px;right:12px;width:auto;top:auto;bottom:56px}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" data-s="home">
+  <header class="hdr" id="hdr">
+    <div class="lock">Da Gama<span>by Magnify</span></div>
+    <div class="hdr-r">
+      <button class="tlink hb" id="hbook">Brochure</button>
+      <button class="hcta" id="hcta">Talk to us</button>
+      <span class="stepno" id="stepno"></span>
+      <button class="back" id="back" hidden>Back</button>
+    </div>
+  </header>
+  <div class="route" id="route" aria-hidden="true"></div>
+  <div class="photo"><div id="bg"></div><div class="cap" id="cap"></div></div>
+  <main class="view" id="view"></main>
+  <footer class="foot" id="foot">Introduced by Valence Growth Partners. Internal review build. Photography and video &copy; Magnify Partners, used for internal review only.</footer>
+</div>
+<header class="nb" id="nb"><button class="mn" id="nbmenu" aria-label="Menu"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 1h34M0 7h34M0 13h34"/></svg><span>Menu</span></button><div class="logo">Da Gama</div><button class="go" id="nbgo">Begin</button></header>
+<nav class="menu" id="menu" aria-label="Menu"><button class="x" id="menux">Close</button><a href="#estate">The estate</a><a href="#cellar">The cellar</a><a href="#family">The family</a><a href="#hotels">The hotels</a><a href="#price">The price</a><a href="#begin">Begin</a></nav>
+<div class="dock" id="dock"><button class="btn" id="dockbtn">Speak with Magnify</button></div>
+
+<dialog id="film"><button class="x" id="filmx" aria-label="Close overview"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><video id="filmv" controls playsinline preload="none" poster="img/brochure/estate.jpg"><source src="media/da-gama-film.mp4" type="video/mp4"></video></dialog>
+
+<dialog id="book" aria-label="The Da Gama brochure"><div class="bk">
+  <div class="bk-top"><b>The Da Gama brochure</b><span class="bk-count" id="bk-count"></span><span class="bk-actions"><button class="tlink bk-rotbtn" id="bk-rotate">Rotate</button><button class="tlink" id="bk-mode">One page at a time</button><button class="tlink" id="bkx">Close</button></span></div>
+  <div class="bk-stage" id="bk-stage"><button class="bk-arrow prev" id="bk-prev" aria-label="Previous page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bk-book" id="bk-book"></div><button class="bk-arrow next" id="bk-next" aria-label="Next page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="bk-foot">Magnify’s brochure. Confidential, shown here for internal review only.<span class="bk-hint"> Use Rotate for a larger page, or turn your phone sideways.</span></div>
+</div></dialog>
+
+<button class="rv-chip" id="rvchip" aria-expanded="false" aria-controls="rv">Review notes</button>
+<div class="rv" id="rv" role="region" aria-label="Reviewer notes"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   MEDIA
+   ========================================================= */
+var B='img/brochure/',P='img/pin/',V='img/villa/',X='img/lux/'
+var IMG={sunset:B+'sunset.jpg',estate:B+'estate.jpg',vineyard:B+'vineyard.jpg',porto:B+'porto.jpg',facade:B+'facade.jpg',
+  pool:B+'pool.jpg',restaurant:B+'restaurant.jpg',lobby:B+'lobby.jpg',resort:B+'resort.jpg',cellar:B+'cellar.jpg',
+  glass:B+'glass.jpg',pour:B+'pour.jpg',shelf:B+'shelf.jpg',bottles:B+'bottles.jpg',grapes:B+'grapes.jpg',family:B+'family.jpg',
+  flight:P+'flight.jpg',library:P+'library.jpg',library2:P+'library2.jpg',algarve:P+'algarve.jpg',algarve2:P+'algarve2.jpg',
+  children:P+'children.jpg',douro:P+'douro.jpg',douro2:P+'douro2.jpg',douro3:P+'douro3.jpg',estate2:P+'estate2.jpg',
+  estate3:P+'estate3.jpg',poolview:P+'poolview.jpg',lisbon:P+'lisbon.jpg',lisbon2:P+'lisbon2.jpg',olive:P+'olive.jpg',
+  pergola:P+'pergola.jpg',table:P+'table.jpg',tram:P+'tram.jpg',
+  villa:V+'villa.jpg',hall:X+'hall.jpg',wall:X+'wall.jpg',manor:X+'manor.jpg',house:X+'house.jpg',basket:X+'basket.jpg',toast:X+'toast.jpg',tp_drone:X+'tp_drone.jpg',tp_pool:X+'tp_pool.jpg',tp_tower:X+'tp_tower.jpg',tp_gate:X+'tp_gate.jpg',tp_lounge:X+'tp_lounge.jpg',tp_suite:X+'tp_suite.jpg',lx_barrels:X+'barrels.jpg',lx_hills:X+'hills.jpg',lx_rows:X+'rows.jpg',lx_aerial:X+'aerial.jpg',lx_grapes:X+'grapes.jpg',lx_garden:X+'garden.jpg',lx_douro:X+'douro.jpg',lx_algarve:X+'algarve.jpg',lx_lisbon:X+'lisbon.jpg',lx_facade:X+'facade.jpg',villa2:V+'villa2.jpg',garden:V+'garden.jpg',hills:V+'hills.jpg',rows:V+'rows.jpg',aerial:V+'aerial.jpg',grapes2:V+'grapes2.jpg',barrels:X+'barrels.jpg'};
+var POS={porto:'62% 30%',facade:'center 35%',estate:'center 55%',sunset:'center 62%',pool:'center 60%',restaurant:'center 50%',lobby:'center 50%',
+  poolview:'center 55%',estate3:'center 45%',flight:'center 40%',library:'center 30%',children:'center 40%',olive:'center 35%',tram:'center 40%',villa:'center 45%',villa2:'center 40%',garden:'center 50%',hills:'center 40%',rows:'center 55%',aerial:'center 50%',grapes2:'center 45%',barrels:'center 50%'};
+var CAPS={sunset:'Alentejo',estate:'The estate, Alentejo',vineyard:'The vineyard',porto:'Portugal',facade:'An Editory hotel',pool:'Editory, courtyard',
+  restaurant:'Editory, restaurant',lobby:'Editory, lobby',resort:'Editory, resort',cellar:'The cellar',glass:'From the estate',pour:'From the estate',
+  shelf:'From the estate',bottles:'From the estate',grapes:'The harvest',family:'Room to grow',
+  flight:'Europe, within reach',library:'Coimbra',library2:'Coimbra',algarve:'The Algarve coast',algarve2:'The Algarve coast',children:'Room to grow',
+  douro:'The Douro',douro2:'The Douro',douro3:'The Douro',estate2:'Alentejo',estate3:'Alentejo',poolview:'Evening at the pool',lisbon:'Lisbon',lisbon2:'Lisbon',
+  olive:'Olive groves',pergola:'Dinner among the vines',hall:'The cellar, illustrative',wall:'Evening light, illustrative',manor:'A manor among the vines, illustrative',house:'A stone house among the vines, illustrative',basket:'A picnic, illustrative',toast:'A glass at harvest, illustrative',table:'Long lunches',tram:'Lisbon',
+  villa:'Portuguese wine country, illustrative',villa2:'A stone house among the vines, illustrative',garden:'A garden by the vines, illustrative',hills:'Harvest light, illustrative',rows:'Harvest, illustrative',aerial:'Rows of vines, illustrative',grapes2:'The harvest, illustrative',barrels:'The cellar, illustrative'};
+
+/* =========================================================
+   THE QUESTION TREE
+   Each answer decides what is asked next and what is pitched back.
+   ========================================================= */
+var N={};
+function node(id,o){o.id=id;N[id]=o}
+node('root',{key:'intent',h:'What brings you to Da Gama?',vis:'villa2',opts:[
+  {k:'investor',l:'A sound investment'},{k:'visa',l:'A Golden Visa for my family'},
+  {k:'passport',l:'A path to an EU passport'},{k:'planb',l:'A safe place to park capital abroad'}]});
+/* investor */
+node('inv1',{key:'inv1',h:'What would make it a good investment for you?',vis:'garden',opts:[
+  {k:'safe',l:'My capital, safe in real assets'},{k:'steady',l:'A steady return'},
+  {k:'growth',l:'Real growth'},{k:'spread',l:'Diversifying beyond one country'}]});
+node('steady6',{key:'steady6',h:'The target is steady, about 6% a year. Does that work?',vis:'hills',opts:[
+  {k:'yes',l:'Yes, steady suits me'},{k:'more',l:'I want more than that'}]});
+node('eight',{key:'eight',h:function(s){return ({safe:'Your capital is committed for eight years, in real assets. How does that sit?',steady:'The target runs over eight years. How does that sit?',spread:'Eight years, in euros, outside one country. How does that sit?'})[s.inv1]||({safe:'Parked for eight years, in real assets. How does that sit?',working:'Working for eight years. How does that sit?',family:'Held for eight years, for the family. How does that sit?'})[s.prk1]||'Your capital is committed for eight years. How does that sit?'},vis:'vineyard',opts:[
+  {k:'ok',l:'Fine, if it comes back at the end'},{k:'exit',l:'I’d want an early exit option'},{k:'long',l:'Longer than I’d like'}]});
+node('eightwhy',{key:'eightwhy',h:'What would make eight years work?',vis:'barrels',opts:[
+  {k:'exit',l:'A way out early if I need it'},{k:'run',l:'Seeing exactly how it is run'},{k:'no',l:'Nothing. It is too long'}]});
+node('stays',{key:'stays',h:function(s){return s.intent==='planb'?'Would you use a week a year at an estate in Portugal?':(s.inv1==='safe'||s.inv1==='steady'?'On top of the investment, would you use time in Portugal?':'How do you feel about time in Portugal?')},vis:function(s){return s.intent==='planb'?'table':'pool'},opts:[
+  {k:'love',l:'I’d love it'},{k:'little',l:'A little'},{k:'not',l:'Not for me'}]});
+/* visa */
+node('vis1',{key:'vis1',h:'What does your family need from Europe?',vis:'grapes2',opts:[
+  {k:'mobility',l:'Freedom to travel'},{k:'safe',l:'A safe place to land'},
+  {k:'business',l:'A European base for business'},{k:'family',l:'Time in Europe, together'}]});
+node('routes',{key:'routes',type:'multi',h:'What else have you looked at?',vis:'lisbon',exclusive:'none',opts:[
+  {k:'greece',l:'Greece'},{k:'hungary',l:'Hungary'},{k:'italy',l:'Italy'},{k:'malta',l:'Malta'},
+  {k:'uae',l:'A UAE or other residency'},{k:'none',l:'Nothing yet'}]});
+node('vstays',{key:'stays',h:'The residence asks for about a week a year in Portugal. Does that work?',vis:'cellar',opts:[
+  {k:'love',l:'Easily, we’d love it'},{k:'little',l:'With some planning'},{k:'not',l:'Not really'}]});
+/* passport */
+node('pas1',{key:'pas1',h:'What would a European passport mean to you?',vis:'flight',opts:[
+  {k:'travel',l:'Travel without limits'},{k:'security',l:'Security for my family'},{k:'live',l:'The right to live in Europe'}]});
+node('havepass',{key:'havepass',h:'Do you already hold a passport besides your home country’s?',vis:'flight',opts:[
+  {k:'yes',l:'Yes, I hold another'},{k:'no',l:'No, just one'}]});
+node('pas2',{key:'pas2',h:'It is a long road, about ten years for most. How does that sit?',vis:'aerial',opts:[
+  {k:'patient',l:'I’m patient'},{k:'meanwhile',l:'I want benefits along the way'},{k:'fast',l:'I need it sooner'}]});
+/* park */
+node('prk1',{key:'prk1',h:'What should this money be?',vis:'rows',opts:[
+  {k:'safe',l:'Safe, and out of one country'},{k:'working',l:'Working, not idle'},{k:'family',l:'A fallback for my family'}]});
+/* everyone */
+node('home',{key:'home',h:'Where is your family based?',vis:'tram',two:true,opts:[
+  {k:'india',l:'India'},{k:'uae',l:'The UAE'},{k:'us',l:'The United States'},{k:'other',l:'Elsewhere'}]});
+node('fam',{key:'fam',type:'counts',h:'Who would be on the application?',vis:'children'});
+node('study',{key:'study',h:'Do your children have study plans in Europe?',vis:'library',opts:[
+  {k:'yes',l:'Yes, Europe is the plan'},{k:'maybe',l:'Maybe, we’re open to it'},{k:'no',l:'No, they’ll study elsewhere'}]});
+node('dual',{key:'dual',h:'Does a second citizenship matter to you?',vis:'lisbon2',opts:[
+  {k:'me',l:'Yes, for me'},{k:'kids',l:'Yes, mainly for my children',show:function(s){return kidsN(s.fam)>0}},{k:'no',l:'Not a priority'}]});
+node('decide',{key:'decide',h:'Who will you decide with?',vis:'manor',two:true,opts:[
+  {k:'me',l:'Just me',w:30},{k:'couple',l:'Me and my partner',w:25},{k:'family',l:'The whole family',w:15},{k:'advisor',l:'My advisor too',w:15}]});
+var WHY={"root": "One tap. Everything after is shaped by it.", "inv1": "So we lead with what you value.", "steady6": "We would rather be straight now than later.", "eight": "It is a closed fund, so this matters.", "eightwhy": "So we know what to show you.", "stays": "There are optional stays at the estate and at Editory hotels.", "vis1": "So we speak to what your family needs.", "routes": "So we compare honestly.", "vstays": "The permit asks for about 7 days a year on average.", "pas1": "So we are clear about what a passport can and cannot do.", "havepass": "It changes what a second passport means for you.", "pas2": "Citizenship is a separate process from residence.", "prk1": "So we know what you want it to do.", "home": "So the right person at Magnify speaks with you.", "fam": "Add everyone who would be on the application.", "study": "So we only talk about schools if it matters to you.", "dual": "Some countries do not allow it, so it changes the advice.", "decide": "So we bring the right people into the conversation."};Object.keys(WHY).forEach(function(k){N[k].why=WHY[k]});
+var FAMROWS=[
+  {k:'partner',l:'My partner',max:1},
+  {k:'c0',l:'Children',s:'0 to 12',max:8},{k:'c13',l:'Children',s:'13 to 18',max:8},{k:'c19',l:'Children',s:'19 and over',max:8},
+  {k:'parents',l:'My parents',s:'dependent',max:4}];
+
+/* where each answer leads. Nobody is ever turned away: every answer continues to the result and the call */
+function nxt(id,s){
+  var inv=s.intent==='investor';
+  switch(id){
+    case 'root': return {investor:'inv1',visa:'vis1',passport:'pas1',planb:'prk1'}[s.intent]||'inv1';
+    case 'inv1': return s.inv1==='growth'?'steady6':'eight';
+    case 'steady6': return 'eight';
+    case 'eight': return s.eight==='long'?'eightwhy':(inv?'stays':'home');
+    case 'eightwhy': return inv?'stays':'home';
+    case 'stays': return inv?'home':'eight';
+    case 'vis1': return 'routes';
+    case 'routes': return 'vstays';
+    case 'vstays': return 'home';
+    case 'pas1': return 'havepass';
+    case 'havepass': return 'pas2';
+    case 'pas2': return 'home';
+    case 'study': return afterStudy(s);
+    case 'dual': return 'decide';
+    case 'prk1': return 'stays';
+    case 'home': return 'fam';
+    case 'fam': return kidsN(s.fam)>0?'study':afterStudy(s);
+    case 'decide': return 'result';
+  }
+  return 'result';
+}
+function afterStudy(s){return (s.intent==='visa'||s.intent==='planb')?'dual':'decide'}
+/* the path this person would walk, given the answers so far */
+function pathIds(s){
+  var out=['root'],id='root',n=0;
+  while(n++<20){id=nxt(id,s);if(id==='result')break;out.push(id)}
+  return out;
+}
+
+/* what is pitched back after each answer: the value, in the person's own terms */
+function beat(id,s){
+  var v=s[N[id].key],f=s.fam,n,kids;
+  switch(id){
+    case 'root': return {
+      investor:'A real-asset fund, regulated in Portugal, with a Golden Visa for your family as a bonus.',
+      visa:'Golden Visa residence through a regulated fund, with your capital invested rather than spent.',
+      passport:'Residence first, citizenship later. We will be straight about the timeline.',
+      planb:'Euro real assets in a regulated fund, with residence in Portugal and a week at the estate each year.'}[v];
+    case 'inv1': return {
+      safe:'Your capital goes into real assets: a wine estate and hotel units for a SONAE-run brand, through a CMVM-regulated fund.',
+      steady:'About 6% a year is the target, with real assets behind it. A target, not a promise.',
+      growth:'Honest answer: this is a steady real-asset fund, not a growth bet.',
+      spread:'Euro assets in a Portuguese regulated fund: a different currency and jurisdiction from home.'}[v];
+    case 'steady6': return v==='yes'?'Good. Steady is exactly what it is built for.':'Understood. Here is exactly what it is: a target of about 6%, with capital at risk, plus the residence and the stays. We will walk you through it.';
+    case 'eight': return {
+      ok:'The capital comes back as the fund realises its investments at the end of the term. That is the aim, not a guarantee.',
+      exit:'Early exit is supported by Magnify. Not guaranteed, so we will walk through how it works.',
+      long:'Fair. Let us see what would make it work.'}[v];
+    case 'eightwhy': return {
+      exit:'Early exit is supported by Magnify, though nobody should promise one.',
+      run:'You will see who runs it and how it is regulated, with the CMVM numbers, in your itinerary.',no:'Understood. We will show you how an early exit is supported and how the fund is run.'}[v];
+    case 'stays':
+      if(s.intent==='planb') return {
+        love:'A week at the estate and a week at an Editory hotel, every year, with the wine, the food and the culture.',
+        little:'The stays are there whenever you want them, with 100 bottles a year and an investors’ club.',
+        not:'Then it is a place to park capital in euro real assets. The stays and the residence are options you never have to use.'}[v];
+      return {
+        love:'On top: a week at the estate and a week at an Editory hotel every year, 100 bottles and an investors’ club.',
+        little:'The stays are there when you want them. Nobody is counting.',
+        not:'Then think of it as the investment, with a Golden Visa residence as an option on top.'}[v];
+    case 'vis1': return {
+      mobility:'Residence in Portugal brings Schengen travel for the whole family, subject to the rules.',
+      safe:'Portugal is a stable, family-friendly base. Magnify’s brochure ranks it the 4th safest country.',
+      business:'A European base: Schengen travel, and a place to be when you need to be.',
+      family:'Time together in Europe, with Schengen travel and a week at the estate each year.'}[v];
+    case 'routes': return (s.routes.length&&s.routes.indexOf('none')<0)?'Good company. We will be honest: Da Gama is not the cheapest route.':'A clean start.';
+    case 'vstays': return {
+      love:'Good. About seven days a year on average is all the residence asks.',
+      little:'The permit asks for 14 days across the first two years, then 21 across years three to five.',
+      not:'Understood. We will go through exactly how it works, so you can see what it asks.'}[v];
+    case 'pas1': return {
+      travel:'Schengen travel comes with the residence from early on. The passport is a separate process.',
+      security:'A second passport is a long game. The residence is the first step.',
+      live:'Residence lets you live in Portugal. Living elsewhere in the EU is not included.'}[v];
+    case 'havepass': return {
+      yes:'Good. We will check how a Portuguese route sits alongside the passport you hold.',
+      no:'Then residence is the first step, and we will be clear about what comes next.'}[v];
+    case 'study': return {
+      yes:'Residence opens Portugal’s schools and universities. Study elsewhere in the EU is separate, and citizenship changes the picture.',
+      maybe:'Fine. It is there if you want it, and we will not pretend it is a reason on its own.',
+      no:'Then the children are not the reason here, and we will not pretend otherwise.'}[v];
+    case 'dual': return {
+      me:'It takes about ten years for most non-EU nationals, and your home country’s rules come first.'+(s.home==='india'?' India does not allow dual citizenship. An OCI card is the usual alternative, so speak to counsel early.':''),
+      kids:'Each child’s citizenship follows its own route and rules, so counsel should map it child by child.'+(s.home==='india'?' India does not allow dual citizenship.':''),
+      no:'Then the residence is the whole point, and we will build the rest around that.'}[v];
+    case 'pas2': return {
+      patient:'Then this fits: residence now, and citizenship as a separate process, about ten years on for most.',
+      meanwhile:'The permit renews, and permanent residence may be possible from year five.',fast:'Understood. Citizenship is a separate process, so we will show what residence gives you in the meantime.'}[v];
+    case 'prk1': return {
+      safe:'Euro real assets in a regulated fund, held outside any single country.',
+      working:'Not idle: the target is about 6% a year. A target, not a promise.',
+      family:'Residence in Portugal gives the family a place to land, with Schengen travel, subject to the rules.'}[v];
+    case 'home': return {
+      india:'From India, we flag the foreign-asset rules early.',
+      uae:'Portugal adds European residence. It does not replace your UAE base.',
+      us:'For US persons, the fund is FATCA-compliant.',
+      other:'Magnify works with investors across many jurisdictions.'}[v];
+    case 'fam':
+      n=famN(f);kids=kidsN(f);
+      if(n===1) return 'Just you for now. A family can be added.';
+      return n+' people on one application, subject to '+(kids?'age and dependency rules.':'the rules.')+
+        (kids&&s.stays==='love'?' A week at the estate with the children, every year.':(kids&&s.stays==='not'?' We will keep the stays optional.':''))+
+        ((f.c13+f.c19)>0&&s.intent==='visa'?' We check each child’s age early.':'')+(f.parents?' Dependent parents are included, subject to the rules.':'');
+    case 'decide': return {me:'You decide alone, so we keep it direct.',couple:'Two decision-makers, so we make it easy to share.',family:'A family decision. We make it easy to bring everyone in'+(kidsN(s.fam)?', children included.':'.'),advisor:'We will gladly work with your advisor'+(s.home==='india'?' and your CA.':'.')}[v];
+  }
+  return '';
+}
+function famN(f){return 1+f.partner+f.c0+f.c13+f.c19+f.parents}
+function kidsN(f){return f.c0+f.c13+f.c19}
+
+/* ---------- investor-facing content ---------- */
+var HERO={
+  investor:{h:'Capital that works, with Europe as the bonus.',s:'A regulated Portuguese fund investing in a wine estate and hotels. A Golden Visa for your family comes with it.'},
+  visa:{h:'Europe, for your whole family.',s:'Portuguese residence through a regulated fund, asking for about a week a year in Portugal.'},
+  passport:{h:'The long road to a European passport starts here.',s:'Residence comes first. For most non-EU nationals, citizenship is a separate process, about ten years on.'},
+  planb:{h:'A safe place for your capital, with a home in Europe.',s:'Euro real assets in a regulated fund, a week at the estate each year, and residence in Portugal if you want it.'}
+};
+var HERO_VIS={investor:'estate3',visa:'olive',passport:'flight',planb:'poolview'};
+var BRANCH={
+  visa:{n:'Residency-first',rows:['A','VOI','TIME']},
+  investor:{n:'Investor-first',rows:['B','VOI','OPP']},
+  passport:{n:'Citizenship-minded',rows:['C','V','T']},
+  planb:{n:'Plan B family',rows:['A','AB','AD']}
+};
+var TILES={
+  cost:{t:'What does it cost?',a:'A 1% subscription fee and 1.5% a year on subscribed capital. Investors receive 70% of profit above a 3% hurdle, with 30% going to the manager. The full fee waterfall is in the fund documents. Visa and legal costs are separate.'},
+  lock:{t:'Is my money locked in?',a:'The fund runs for 8 years and can be extended by investor vote, 2 years at a time. Magnify supports early exits, but nobody should promise one. The exact mechanics are in the fund documents.'},
+  returns:{t:'What could it return?',a:'The target is about 6% a year (IRR). It is a target, not a promise, and your capital is at risk. Ask for the downside case, not just the headline.'},
+  visa:{t:'Residence, citizenship, timing',a:'Residence is not citizenship. Permanent residence may be possible from year 5. For most non-EU nationals, naturalisation is a separate process after about ten years, under the rules at the time. Timelines depend on processing, so immigration counsel gives the current picture. Residence in Portugal gives short-stay Schengen travel, not the right to live elsewhere in the EU.'},
+  stays:{t:'What do we actually get?',a:'7 days a year at the wine estate, 7 days at an Editory hotel, 100 personalised bottles and an investors’ club. Travel is not included. Treat the lifestyle as a bonus: the fund has to work as an investment on its own.'},
+  tax:{t:'What about tax?',a:'Residency and tax residency are separate questions, and this is not a tax product. Your own adviser should look at your position, whether you are in India, the UAE, the US or elsewhere.'}
+};
+var CMP={
+  greece:{n:'Greece',f:'€400k to €800k in property, with special routes from €250k. No stay requirement. Citizenship generally needs about 7 years of actual residence plus language and integration.',d:'Greece is a genuine competitor, and a good one if you want the property itself. Da Gama is a fund, not a property, with a very low stay requirement.'},
+  hungary:{n:'Hungary',f:'About €250k in an approved real-estate fund, a 10-year residence permit and no minimum stay. Not a citizenship route.',d:'Hungary is cheaper, and we will not pretend otherwise. Da Gama costs more and is a different exposure: a wine estate and hospitality.'},
+  italy:{n:'Italy',f:'€250k in a start-up, €500k in a company, €2m in government bonds or a €1m donation. It asks for a more active economic connection.',d:'Italy has real alternatives and a strong lifestyle for people who genuinely move. Da Gama is a fund and asks far less of your time.'},
+  malta:{n:'Malta',f:'Property plus contributions and a €50k administrative fee. Permanent residence, broad family cover, but substantial non-refundable costs.',d:'Malta is credible if permanent residence is the goal. The difference is that Da Gama is an investment you own, not a contribution.'},
+  uae:{n:'UAE and other residencies',f:'A UAE residence solves for the UAE.',d:'Portugal solves for European optionality. They answer different questions, and many families hold both.'}
+};
+var CMP_SRC='From Valence’s comparison sheet. To be verified against current rules before launch.';
+
+/* The decision tree (from "DaGama - GVs.xlsx") */
+var TREE={
+ A:{say:'I’m mainly interested in the Golden Visa.',ask:'Is Da Gama a good way to obtain it?',do:'Explain the €500k qualifying fund route and the low presence requirement, then compare alternatives if needed.',dont:'“This is the best Golden Visa.”',fu:'Is your priority lowest cost, lowest presence, investment return, or long-term optionality?'},
+ B:{say:'I don’t care about residency.',ask:'Is the investment independently attractive?',do:'Treat it as an investment. If the case does not work independently, do not force it.',dont:'“But you’ll get a Golden Visa too.”',fu:'Would you consider it purely as a private-market investment?'},
+ C:{say:'I want an EU passport.',ask:'How quickly can I get citizenship?',do:'Residence is not citizenship. Current naturalisation threshold for most non-EU nationals is 10 years plus conditions.',dont:'“You’ll get a passport in 5 years.”',fu:'Is speed to citizenship more important than investment structure?'},
+ D:{say:'Why Portugal rather than Greece?',ask:'Which route is economically superior?',do:'Greece is a genuine competitor. Distinguish the fund route from property-led routes.',dont:'“Portugal is better.”',fu:'Would you rather own property or invest through a fund?'},
+ E:{say:'Why Portugal rather than Hungary?',ask:'Why pay €500k vs €250k?',do:'Admit Hungary is cheaper. Da Gama is not competing purely on entry price.',dont:'“Hungary isn’t as good.”',fu:'Are you optimising for lowest capital requirement or the overall investment proposition?'},
+ F:{say:'Why not Malta?',ask:'Why not permanent residence?',do:'Malta is credible if permanent residence is the objective. Compare cost structure, investment nature and lifestyle.',dont:'“Malta is too expensive.”',fu:'Do you want an investment asset or are you comfortable with a contribution/property-led model?'},
+ G:{say:'Why not Italy?',ask:'Italy has €250k/€500k routes.',do:'Acknowledge Italy’s genuine alternatives. Compare investment exposure and jurisdiction.',dont:'“Italy’s programme is worse.”',fu:'Are you interested in startup/company exposure or a fund?'},
+ H:{say:'Why not UAE?',ask:'Why add Europe when I already have UAE residence?',do:'UAE solves UAE residence. Portugal solves European optionality.',dont:'“UAE isn’t enough.”',fu:'Are you looking for another residence or specifically a European one?'},
+ J:{say:'I can buy property in Greece for less.',ask:'Why deploy €500k?',do:'Agree. Da Gama is not competing on cheapest residency.',dont:'“Property is a bad investment.”',fu:'Do you want the property itself, or is the residence benefit the main objective?'},
+ K:{say:'Why lock up €500k?',ask:'Liquidity risk.',do:'Explain the fund term and ask them to assess opportunity cost.',dont:'“You can exit whenever you want.”',fu:'What liquidity horizon would you be comfortable with?'},
+ L:{say:'What return do I get?',ask:'Is this a real investment?',do:'Deck states a target of 6% IRR. Explain target vs realised return.',dont:'“You get 6%.”',fu:'Would you like to go through the return assumptions?'},
+ M:{say:'Is 6% guaranteed?',ask:'Investment risk.',do:'No. It is a target.',dont:'“It’s very safe.”',fu:'Would you like to look at downside assumptions?'},
+ O:{say:'When do I get it back?',ask:'Exit mechanics.',do:'Fund is stated as 8 years, potentially extendable. Exact redemption mechanics need the fund docs.',dont:'“At the end, guaranteed.”',fu:'Would you like to review the liquidity and exit provisions?'},
+ P:{say:'Can I exit early?',ask:'Is capital liquid?',do:'Deck references liquidity support. Do not describe it as guaranteed redemption until the contractual mechanics are verified.',dont:'“Yes, anytime.”',fu:'How important is early liquidity to you?'},
+ Q:{say:'What are the fees?',ask:'Is this expensive?',do:'1% subscription, 1.5% annual management, 70/30 above a 3% hurdle per the brochure. The sheet says 40% carry. Confirm before quoting.',dont:'“The fees are standard.”',fu:'Would you like to see the full fee waterfall?'},
+ T:{say:'What if Portugal changes GV rules?',ask:'Policy risk.',do:'Genuine risk. Immigration counsel should explain treatment of existing investors.',dont:'“You’re grandfathered.”',fu:'Would you like the legal analysis on this?'},
+ V:{say:'Is passport guaranteed after 5/10 years?',ask:'Guaranteed citizenship?',do:'No. Naturalisation is a separate legal process.',dont:'“Yes.”',fu:'Would residence itself meet your objective?'},
+ X:{say:'What about Portuguese taxes?',ask:'Tax exposure.',do:'Separate residency from tax residency. Refer to adviser.',dont:'“Portugal has no tax.”',fu:'Where are you currently tax resident?'},
+ Y:{say:'I live in Dubai and pay almost no tax.',ask:'Will Portugal undermine that?',do:'Do not sell tax savings. Assess whether they would actually become Portuguese tax resident.',dont:'“You won’t pay Portuguese tax.”',fu:'Are you looking for European residency without changing your UAE base?'},
+ Z:{say:'I’m American. US taxes?',ask:'Worldwide taxation and compliance.',do:'Flag US worldwide taxation and require US tax advice.',dont:'“Portugal is tax-free.”',fu:'Do you already have US tax counsel handling international investments?'},
+ AA:{say:'I’m Indian. What about Indian tax and citizenship?',ask:'Foreign investment and residency consequences.',do:'Flag Indian tax and foreign-asset implications. Refer to Indian counsel.',dont:'“You can just move the money.”',fu:'Are you currently Indian tax resident?'},
+ AB:{say:'Can my whole family come?',ask:'Family coverage.',do:'Family reunification is available, subject to rules.',dont:'“Everyone automatically gets it.”',fu:'Who would you want included?'},
+ AC:{say:'Can children study anywhere in Europe?',ask:'EU mobility.',do:'Portuguese residence does not itself confer unrestricted study or residence rights across the EU. Citizenship changes the picture.',dont:'“Yes, anywhere.”',fu:'Are you thinking Portugal specifically or another EU country?'},
+ AD:{say:'Can I live in France, Germany, Spain?',ask:'Does Schengen equal EU residence?',do:'No, not merely with a Portuguese GV.',dont:'“Yes, Europe is open.”',fu:'Are you looking for travel access or actual relocation rights?'},
+ DUAL:{say:'Can I hold a second citizenship?',ask:'Do I keep my passport and gain a Portuguese one?',do:'Check the home country’s rules first. India does not allow dual citizenship (OCI is the usual alternative). Portuguese naturalisation is a separate process after about ten years for most non-EU nationals. Refer to counsel.',dont:'“You’ll have two passports.”',fu:'Which passports do you hold today, and do you want to keep them?'},
+ TIME:{say:'How long does it take?',ask:'Execution risk.',do:'Do not give a guaranteed timeline. Use current counsel and AIMA processing information.',dont:'“Six months guaranteed.”',fu:'Are you working to a specific deadline?'},
+ ASSET:{say:'What exactly does Da Gama invest in?',ask:'Underlying asset risk.',do:'Explain the strategy, then move to the current investment memorandum.',dont:'“It’s wine and hotels, so it’s safe.”',fu:'Would you like to go into the underlying assets?'},
+ VOI:{say:'Is this really an investment or a Golden Visa product?',ask:'Is immigration disguising a weak fund?',do:'It needs to work as an investment independently. Residency is an additional benefit.',dont:'“It’s basically a Golden Visa.”',fu:'Would you assess it as an investment first?'},
+ OPP:{say:'Why not invest €500k elsewhere?',ask:'Opportunity cost.',do:'“That’s exactly the right question.” Compare risk, return and liquidity plus residency value.',dont:'“Because you get the visa.”',fu:'What would you normally compare this allocation against?'}
+};
+var TILE_ROWS={cost:['Q'],lock:['O','K'],returns:['L','M'],visa:['TIME','AD'],stays:['ASSET'],tax:['X']};
+var ROUTE_ROWS={greece:['D','J'],hungary:['E'],italy:['G'],malta:['F'],uae:['H']};
+
+
+var NOTES={
+ hook:{t:'Hook',m:'Sets the promise and the trust signals before any question. Consent line. Source, device and time of day are noted.',r:'none'},
+ root:{t:'What brings you here',m:'The one direct question that picks the branch: investment, Golden Visa, passport, or parking capital. Everything after depends on it.',r:'A, B, C, VOI, OPP'},
+ inv1:{t:'What makes it a good investment',m:'Investor branch. Finds the key motivator: safety, steady return, growth or diversification. "Growth" leads to an honest check on the 6% target.',r:'L, M'},
+ steady6:{t:'Is steady enough',m:'Only asked if they want growth. "I want more" ends the tree with an honest "may not be the right fit".',r:'L, M'},
+ eight:{t:'Eight years',m:'Direct comfort with the term. Pitches that capital comes back as the fund exits, not guaranteed. "Longer than I would like" asks what would make it work.',r:'K, O, P'},
+ eightwhy:{t:'What would make eight years work',m:'Only asked if eight years is too long. "Nothing" ends the tree with an honest note.',r:'K, P'},
+ stays:{t:'Time in Portugal',m:'If "not for me": investor branch frames it as the investment with a visa option; the parking branch frames it as a place to park capital with optional stays.',r:'ASSET'},
+ vis1:{t:'What the family needs',m:'Visa branch. Finds the key motivator: travel, education, safety or a European base.',r:'AC, AD'},
+ routes:{t:'What else they have looked at',m:'Greece, Hungary, Italy, Malta, UAE. Pulls in the honest comparison and the matching tree rows.',r:'D, E, F, G, H, J'},
+ vstays:{t:'The week a year',m:'Visa branch. About 7 days a year on average. "Not really" ends the tree with an honest note.',r:'TIME'},
+ pas1:{t:'What the passport means',m:'Passport branch. Travel, children, or the right to live in Europe. Each is answered honestly: residence is not citizenship.',r:'C, V, AD'},
+ havepass:{t:'Other passports',m:'Passport branch. Whether they already hold a second passport. India does not allow dual citizenship, so this decides how the citizenship talk goes.',r:'DUAL, C'},
+ study:{t:'Study plans',m:'Asked only if there are children. Having children does not mean they will study in Europe, so we ask. Yes pulls in the education row.',r:'AC'},
+ dual:{t:'Second citizenship',m:'Visa and parking branches. Do they care about dual citizenship, for themselves or the children. Adds the home-country rules, which for India means no dual citizenship.',r:'DUAL, C, V'},
+ pas2:{t:'The long road',m:'About ten years for most. "I need it sooner" ends the tree with an honest note.',r:'C, V'},
+ prk1:{t:'What the money should be',m:'Parking branch. Safe and out of one country, working, or a fallback for the family.',r:'L, A'},
+ home:{t:'Where you are based',m:'Decides which compliance rows apply: India (AA), UAE (H, Y), US (Z). Not tax residency: the call confirms.',r:'AA, H, Y, Z'},
+ fam:{t:'Who is on the application',m:'Counts of partner, children by age band, and parents. Sets the application size and the education and family rows.',r:'AB, AC'},
+ decide:{t:'Who decides',m:'Decision structure. Shapes who is on the call and how long it takes.',r:'AB'},
+ result:{t:'The itinerary',m:'Tailored hero, three pillars ordered by what matters, trust, straight talk, comparison, questions, the brochure. €500,000 appears only after the value. Tiles opened, the brochure and the button chosen set readiness.',r:'branch rows + opened tiles'}
+};
+var FAM0={partner:0,c0:0,c13:0,c19:0,parents:0};
+var PRESETS={
+ 'Indian investor, steady return':{intent:'investor',inv1:'steady',eight:'exit',stays:'not',home:'india',fam:{partner:1,c0:2,c13:0,c19:0,parents:0},routes:[],decide:'couple'},
+ 'UAE family, children to study in Europe':{intent:'visa',vis1:'mobility',routes:['none'],stays:'love',home:'uae',fam:{partner:1,c0:0,c13:2,c19:0,parents:0},study:'yes',dual:'kids',decide:'family'},
+ 'US, passport-minded':{intent:'passport',pas1:'security',havepass:'no',pas2:'patient',home:'us',fam:{partner:1,c0:0,c13:1,c19:0,parents:0},routes:[],decide:'advisor'},
+ 'Indian, parking capital, three children':{intent:'planb',prk1:'safe',stays:'not',eight:'ok',home:'india',fam:{partner:1,c0:3,c13:0,c19:0,parents:0},routes:[],study:'maybe',dual:'kids',decide:'couple'},
+ 'Growth-seeker':{intent:'investor',inv1:'growth',steady6:'more',home:null,fam:{partner:0,c0:0,c13:0,c19:0,parents:0},routes:[],decide:null}
+};
+
+/* =========================================================
+   STATE
+   ========================================================= */
+var S,cur,hist,shownAt,startedAt,drawer=/[?&](debug|review=1)\b/.test(location.search);
+function fresh(){
+  S={intent:null,inv1:null,steady6:null,eight:null,eightwhy:null,stays:null,vis1:null,routes:[],pas1:null,havepass:null,pas2:null,prk1:null,study:null,dual:null,talked:null,
+     home:null,fam:JSON.parse(JSON.stringify(FAM0)),decide:null,stop:null,t:{},tiles:[],cta:null,backs:0,elapsed:null,
+     code:'DG-'+Math.floor(1000+Math.random()*9000),source:sourceOf()};
+  hist=[];cur='home';startedAt=null;
+}
+function sourceOf(){
+  try{var u=new URLSearchParams(location.search).get('utm_source');if(u)return u;if(document.referrer)return new URL(document.referrer).hostname}catch(e){}
+  return 'direct';
+}
+function has(a,k){return a.indexOf(k)>-1}
+function hOf(n){return typeof n.h==='function'?n.h(S):n.h}
+function opt(id,k){var o=N[id].opts||[];for(var i=0;i<o.length;i++)if(o[i].k===k)return o[i];return null}
+function label(id,k){var o=opt(id,k);return o?o.l:null}
+function median(a){a=a.filter(function(x){return x!=null}).sort(function(x,y){return x-y});if(!a.length)return null;var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function famText(f){
+  var a=['me'];if(f.partner)a.push('partner');
+  if(f.c0)a.push(f.c0+(f.c0>1?' children':' child')+' aged 0-12');
+  if(f.c13)a.push(f.c13+(f.c13>1?' children':' child')+' aged 13-18');
+  if(f.c19)a.push(f.c19+(f.c19>1?' children':' child')+' aged 19+');
+  if(f.parents)a.push(f.parents+(f.parents>1?' parents':' parent'));
+  return a.join(', ');
+}
+
+/* =========================================================
+   SCORING  (spec: 03-funnel-and-flow-spec.md)
+   ========================================================= */
+function score(s){
+  var f=s.fam,kids=kidsN(f)>0,teens=(f.c13+f.c19)>0;
+  var comparing=s.routes.filter(function(k){return k!=='none'});
+  var m={mobility:0,safety:0,education:0,lifestyle:0};
+  if(s.intent==='visa'){m.mobility+=2;m.safety+=1}
+  if(s.intent==='planb'){m.safety+=3;m.mobility+=1}
+  if(s.intent==='passport')m.mobility+=3;
+  if(s.study==='yes')m.education+=3; if(s.pas1==='security')m.safety+=1; if(s.dual==='me'||s.dual==='kids')m.mobility+=2;
+  if(s.vis1==='mobility'||s.pas1==='travel')m.mobility+=2;
+  if(s.vis1==='safe'||s.prk1==='safe'||s.prk1==='family')m.safety+=2;
+  if(s.stays==='love')m.lifestyle+=3; if(s.stays==='little')m.lifestyle+=1;
+  if(teens)m.education+=2; if(f.c0>0){m.education+=1;m.safety+=1}
+  if(f.parents>0)m.safety+=1;
+  var motive=Object.keys(m).sort(function(x,y){return m[y]-m[x]})[0];
+  var flags={liquidity:s.eight==='exit'||s.eight==='long',tooLong:s.eight==='long',noStays:s.stays==='not',comparing:comparing,kids:kids,teens:teens,home:s.home,stopped:!!s.stop};
+
+  var ip={visa:25,investor:25,planb:20,passport:10}[s.intent]||0;
+  var fp=(f.partner||kids||f.parents)?15:5;
+  var ep=s.eight?{ok:25,exit:15,long:(s.eightwhy==='exit'||s.eightwhy==='run')?8:0}[s.eight]:15;
+  var hp={india:10,uae:10,us:8,other:5}[s.home]||0;
+  var rp=!comparing.length?5:(comparing.length<=2?10:5);
+  var sp=s.stays?{love:10,little:7,not:7}[s.stays]:7;
+  var fit=ip+fp+ep+hp+rp+sp;
+  
+  var dp=((opt('decide',s.decide))||{w:0}).w;
+  var ts=['intent','home','stays','eight','decide'].map(function(k){return s.t[k]});
+  var med=median(ts),dec=0; if(med!=null) dec=med<3500?20:(med<6000?12:5);
+  var tl=s.tiles.length,tp=tl===0?0:(tl<3?10:20);
+  var cp={now:30,later:20,guide:10}[s.cta]||0;
+  var readiness=dp+dec+tp+cp;
+
+  var route=fit<40?'Cool':((fit>=60&&readiness>=55&&s.cta==='now')?'Hot':'Warm');
+  return {motive:motive,flags:flags,fit:fit,readiness:readiness,route:route,medianMs:med};
+}
+var BRANCH_ROWS={visa:['A','VOI','TIME'],investor:['B','VOI','OPP'],passport:['C','V','T'],planb:['A','AB','AD']};
+function rowIds(s,r){
+  var ids=(BRANCH_ROWS[s.intent]||BRANCH_ROWS.visa).slice();
+  if(s.inv1==='growth'||s.inv1==='steady')ids.push('L','M');
+  if(s.study==='yes')ids.push('AC'); if(s.pas1==='live'||s.vis1==='mobility')ids.push('AD'); if(s.dual==='me'||s.dual==='kids'||s.havepass)ids.push('DUAL');
+  if(s.home==='india')ids.push('AA'); if(s.home==='uae')ids.push('H','Y'); if(s.home==='us')ids.push('Z');
+  r.flags.comparing.forEach(function(k){(ROUTE_ROWS[k]||[]).forEach(function(x){ids.push(x)})});
+  if(s.eight==='exit')ids.push('O','P'); if(s.eight==='long')ids.push('K','P');
+  if(r.flags.kids)ids.push('AB');
+  s.tiles.forEach(function(k){(TILE_ROWS[k]||[]).forEach(function(x){ids.push(x)})});
+  var seen={};return ids.filter(function(x){if(seen[x])return false;seen[x]=1;return true}).slice(0,11);
+}
+var MOT={mobility:'Mobility',safety:'A place to land',education:'Education',lifestyle:'Lifestyle'};
+var KEYQ={investor:'inv1',visa:'vis1',passport:'pas1',planb:'prk1'};
+function brief(s){
+  var r=score(s),Bn=BRANCH[s.intent]||BRANCH.visa;
+  var hm=label('home',s.home)||'not given';
+  var wg=(label('decide',s.decide)||'not answered').toLowerCase();
+  var cm=r.flags.comparing.map(function(k){return label('routes',k)}).join(', ')||'nothing asked or nothing yet';
+  var op=s.tiles.map(function(k){return TILES[k]?TILES[k].t:'Read the brochure'}).join('; ')||'none';
+  var ct={now:'Speak with Magnify this week',later:'Call once the family has seen it',guide:'Read the brochure first'}[s.cta]||'not chosen yet';
+  var when=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+  var fl=[];if(r.flags.noStays)fl.push('not interested in the stays: lead with the investment and the residence option');
+  if(r.flags.tooLong)fl.push('said eight years is too long'+(s.eightwhy?' ('+label('eightwhy',s.eightwhy).toLowerCase()+')':'')); else if(r.flags.liquidity)fl.push('wants to understand the exit');
+  if(r.flags.kids)fl.push('children in the plan ('+kidsN(s.fam)+')'); if(s.talked)fl.push('asked to speak with Magnify at: '+s.talked);
+  var path=pathIds(s).map(function(id){
+    var n=N[id],v=s[n.key],a;
+    if(id==='routes')a=r.flags.comparing.map(function(k){return label('routes',k)}).join(', ')||label('routes','none');
+    else if(id==='fam')a=famText(s.fam); else a=label(id,v)||'not answered';
+    return '  '+hOf(n)+'  ->  '+a}).join('\n');
+  var km=label(KEYQ[s.intent],s[KEYQ[s.intent]]);
+  var rows=rowIds(s,r).map(function(id){var x=TREE[id];return ['  ['+id+'] They may say: '+x.say,'      Really asking: '+x.ask,'      Do: '+x.do,'      Do not say: '+x.dont,'      Ask: '+x.fu].join('\n')}).join('\n');
+  return [
+   'DA GAMA ITINERARY. Ref '+s.code,'Introduced by Valence Growth Partners. '+when+' IST','',
+   'LEAD','Result: '+r.route+'   Fit '+r.fit+'/100   Readiness '+r.readiness+'/100','Next step chosen: '+ct,
+   'Source: '+s.source+'   Completed in '+(s.elapsed!=null?Math.round(s.elapsed/1000):'n/a')+' s','',
+   'WHAT BROUGHT THEM (stated directly)',Bn.n+' ('+(label('root',s.intent)||'n/a')+')','Key motivator: '+(km||'not reached')+'   Also drawn by: '+MOT[r.motive],'Flags: '+(fl.join('; ')||'none'),'',
+   'VALUE SHOWN TO THEM (what the itinerary led with)',readLine(lensOrder(s))+'  ['+lensOrder(s).slice(0,3).join(', ')+']','',
+   'PREPARED FOR THE CALL',prep(s).map(function(x){return '  - '+x.h+': '+x.p}).join('\n'),'',
+   'THE PATH THEY TOOK',path,'',
+   'HOME BASE (not tax residency: confirm on the call)',hm,'',
+   'FAMILY ON THE APPLICATION',famText(s.fam),'',
+   'STUDY PLANS IN EUROPE',label('study',s.study)||'not asked or no children','',
+   'PASSPORTS AND SECOND CITIZENSHIP','Holds another passport: '+(label('havepass',s.havepass)||'not asked')+'.  Second citizenship matters: '+(label('dual',s.dual)||'not asked')+'.','',
+   'WHO ELSE DECIDES',wg,'',
+   'ROUTES THEY HAVE LOOKED AT',cm,'',
+   'MONEY','Not asked. Probe on the call: amount, source and route of funds.','',
+   'WHAT THEY OPENED (their concerns)',op,'',
+   'WHAT THE TREE SAYS FOR THIS PERSON',rows
+  ].join('\n');
+}
+
+/* =========================================================
+   STAGE: photograph, header, progress
+   ========================================================= */
+var stage=document.getElementById('stage'),bg=document.getElementById('bg'),view=document.getElementById('view'),
+    back=document.getElementById('back'),route=document.getElementById('route'),stepno=document.getElementById('stepno'),
+    hdr=document.getElementById('hdr'),dock=document.getElementById('dock'),cap=document.getElementById('cap'),
+    rv=document.getElementById('rv'),rvchip=document.getElementById('rvchip');
+var layers={},curLayer=null;
+function layerFor(k){
+  if(layers[k])return layers[k];
+  var d=document.createElement('div');d.className='layer';d.style.backgroundImage='url("'+IMG[k]+'")';
+  if(POS[k])d.style.backgroundPosition=POS[k];
+  bg.appendChild(d);layers[k]=d;return d;
+}
+function showVisual(k){
+  if(!IMG[k]||curLayer===k)return;
+  var l=layerFor(k);
+  if(curLayer)layers[curLayer].classList.remove('on');
+  requestAnimationFrame(function(){l.classList.add('on')});curLayer=k;cap.textContent=CAPS[k]||'';cap.style.display=CAPS[k]?'':'none';
+}
+function paintRoute(){
+  var ids=pathIds(S),n=ids.indexOf(cur)+1,total=ids.length;
+  if(route.children.length!==total){route.innerHTML='';for(var i=0;i<total;i++)route.appendChild(document.createElement('i'))}
+  [].forEach.call(route.children,function(el,j){el.className=(j<n-1)?'done':(j===n-1?'now':'')});
+  stepno.textContent=n>0?n+' of '+total:'';
+}
+function el(html){var d=document.createElement('div');d.className='screen';d.innerHTML=html;[].forEach.call(d.children,function(c,i){c.style.setProperty('--d',i)});return d}
+function pane(node){var p=document.createElement('div');p.className='pane';p.appendChild(node);return p}
+function mountQ(node,vis,id){
+  view.innerHTML='';view.appendChild(pane(node));view.scrollTop=0;
+  stage.setAttribute('data-s',cur==='hook'?'hook':'q');
+  showVisual(typeof vis==='function'?vis(S):vis);paintRoute();
+  back.hidden=(cur==='hook');
+  hdr.classList.remove('solid');dock.classList.remove('on');
+  noted(node);
+  if(cur!=='hook'){var tl=document.createElement('p');tl.className='talkline';tl.innerHTML='Prefer to talk it through? <button class="tlink" type="button">Speak with Magnify</button>';tl.style.setProperty('--d',9);tl.querySelector('button').onclick=talkNow;node.appendChild(tl)}
+  shownAt=performance.now();paintDrawer();
+}
+function talkNow(){
+  S.cta=S.cta||'now';S.talked=cur;
+  var msg=encodeURIComponent('Hello, I am looking at Da Gama (ref '+S.code+') and would like to speak with someone at Magnify.');
+  window.open('https://wa.me/?text='+msg,'_blank','noopener');paintDrawer();
+}
+function noted(node){
+  var prev=hist[hist.length-1],line=(prev&&N[prev])?beat(prev,S):'';
+  if(!line)return;
+  var p=document.createElement('p');p.className='noted';p.textContent=line;node.insertBefore(p,node.firstChild);
+}
+function go(id,isBack){
+    if(!isBack&&cur&&cur!=='result')hist.push(cur);
+  clearInterval(window.__hookT);cur=id;render();
+}
+function render(){
+  if(cur==='home')return home();
+  if(cur==='hook')return hook();
+  if(cur==='result')return result();
+  var n=N[cur];
+  if(n.type==='multi')return multiScreen(n);
+  if(n.type==='counts')return countsScreen(n);
+  return singleScreen(n);
+}
+var CHECK='<span class="ck"></span>';
+var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
+
+function whyp(o){return o.why?'<p class="why">'+o.why+'</p>':''}
+function singleScreen(o){
+  var n=el('<h2>'+hOf(o)+'</h2>'+whyp(o)+
+    '<div class="opts'+(o.two?' two':'')+'">'+o.opts.filter(function(x){return !x.show||x.show(S)}).map(function(x){
+      return '<button class="o'+(S[o.key]===x.k?' sel':'')+'" data-k="'+x.k+'"><span>'+x.l+'</span>'+CHECK+'</button>'}).join('')+'</div>');
+  mountQ(n,o.vis,o.id);
+  n.querySelectorAll('.o').forEach(function(b){
+    b.onclick=function(){
+      if(o.id==='root'&&S.intent&&S.intent!==b.dataset.k){S.inv1=S.steady6=S.eight=S.eightwhy=S.stays=S.vis1=S.pas1=S.havepass=S.pas2=S.prk1=S.study=S.dual=null;S.routes=[]}
+      S[o.key]=b.dataset.k;S.t[o.key]=Math.round(performance.now()-shownAt);S.stop=null;
+      n.querySelectorAll('.o').forEach(function(x){x.classList.toggle('sel',x===b)});
+      if(o.id==='decide')S.elapsed=startedAt?Math.round(performance.now()-startedAt):null;
+      var next=nxt(o.id,S);
+      setTimeout(function(){go(next)},320);
+    };
+  });
+}
+
+/* =========================================================
+   HOME: pictures first, then the price, then onboarding
+   ========================================================= */
+var HS=[['estate','The estate, Alentejo',''],['villa','Portuguese wine country, illustrative','Do you want mornings among the vines?'],['hall','The cellar, illustrative','Do you want a cellar with your name on it?'],['pool','An Editory hotel','Do you want a second week, by the sea or in the city?'],['vineyard','The vineyard','Do you want a European home for your family?']];
+function nudge(q,l){return '<div class="nudge reveal"><p>'+q+'</p><button class="bj" data-bj>'+(l||'Begin the journey')+' '+ARROW+'</button></div>'}
+function hband(k,h,p,id,q){return '<section class="hb2 slim dark"'+(id?' id="'+id+'"':'')+'><img src="'+IMG[k]+'" alt="" decoding="async" style="object-position:'+(POS[k]||'center')+'"><div class="t"><h2 class="reveal">'+h+'</h2>'+(p?'<p class="reveal">'+p+'</p>':'')+(q?'<p class="nq reveal">'+q+'</p><button class="bj reveal" data-bj>Begin the journey '+ARROW+'</button>':'')+'</div></section>'}
+function heroMotion(){
+  var hs=view.querySelector('#hs');if(!hs)return;
+  var r=hs.getBoundingClientRect(),vh=window.innerHeight,tot=Math.max(1,hs.offsetHeight-vh),p=Math.max(0,Math.min(1,-r.top/tot));
+  var imgs=hs.querySelectorAll('.hs-img img'),n=imgs.length,pos=p*(n-1);
+  imgs.forEach(function(im,i){var d=Math.abs(pos-i),o=d<=.3?1:Math.max(0,1-(d-.3)/.7);im.style.opacity=o;
+    im.style.transform='scale('+(1.03+.08*Math.max(0,Math.min(1,(pos-i+1)/2)))+')'});
+  var t=hs.querySelector('.hs-txt'),f=Math.max(0,1-p*10);t.style.opacity=f;t.style.transform='translate(-50%,calc(-50% - '+((1-f)*36)+'px))';t.style.pointerEvents=f<.3?'none':'auto';
+  var ci=Math.round(pos),cap=hs.querySelector('.hs-cap'),q=hs.querySelector('.hs-q');
+  if(cap.dataset.i!=ci){cap.dataset.i=ci;cap.textContent=HS[ci][1];q.querySelector('p').textContent=HS[ci][2]}
+  var d=Math.abs(pos-ci),o=HS[ci][2]?(d<.2?1:Math.max(0,1-(d-.2)/.1)):0;q.style.opacity=o;q.style.transform='translateY('+((1-o)*14)+'px)';q.style.pointerEvents=o>.5?'auto':'none';
+  hs.querySelector('.hs-bar i').style.width=(p*100)+'%';
+  hs.querySelector('.hs-cue').style.opacity=p<.04?.9:0;
+}
+function home(){
+  view.onscroll=null;view.innerHTML='';stage.setAttribute('data-s','home');back.hidden=true;dock.classList.remove('on');
+  var nb=document.getElementById('nb'),menu=document.getElementById('menu');
+  var html=
+  '<section class="hs dark" id="hs"><div class="hs-in"><div class="hs-img">'+HS.map(function(h){return '<img src="'+IMG[h[0]]+'" alt="" decoding="async" style="object-position:'+(POS[h[0]]||'center')+'">'}).join('')+'</div>'+
+    '<div class="hs-txt"><h1>Two weeks a year in Portugal’s wine country.</h1><p>And a European home for your family.</p><button class="wbtn" data-bj>Begin the journey '+ARROW+'</button></div>'+
+    '<div class="hs-q" style="opacity:0"><p></p><button class="bj" data-bj>Begin the journey '+ARROW+'</button></div>'+
+    '<div class="hs-cap" data-i="0">'+HS[0][1]+'</div><div class="hs-cue">Scroll</div><div class="hs-bar"><i></i></div></div></section>'+
+  '<section class="intro"><div class="in"><p class="lab reveal">Da Gama</p><h2 class="reveal">A palace and a winery in the Alentejo, a week at an Editory hotel, and a European home for your family. One private fund.</h2>'+nudge('Do you want this for your family?')+'</div></section>'+
+  '<section class="sp" id="estate"><figure class="pic reveal"><img src="'+IMG.house+'" alt="" decoding="async"><figcaption>Illustrative. A stone house among the vines.</figcaption></figure><div class="tx reveal"><p class="lab">The estate</p><h2>A palace, a winery and an olive grove.</h2><p class="b">Seven days a year, yours to stay in. Six and a half hectares in the Alentejo, an hour and forty minutes from Lisbon, with a nineteenth-century palace that is being restored into twelve suites and six apartments.</p>'+nudge('Do you want somewhere to return to every year?')+'</div></section>'+
+  '<section class="sp port" id="cellar"><figure class="pic reveal"><img src="'+IMG.lx_barrels+'" alt="" decoding="async"><figcaption>Illustrative. A stone cellar.</figcaption></figure><div class="tx reveal"><p class="lab">The cellar</p><h2>A hundred bottles a year, made for you.</h2><p class="b">Personalised, and joined by a Private Investors Clube with a cellar, a lounge and a dining room.</p>'+nudge('Do you want a cellar with your name on it?')+'</div></section>'+
+  '<section class="places" id="hotels"><div class="hd reveal"><p class="lab">The hotels</p><h2>A second week, at an Editory hotel.</h2><p class="b">Seven days a year, travel not included. Lisbon, Porto, the Algarve, Madeira, the Azores.</p>'+nudge('Do you want a second week, by the sea or in the city?')+'</div>'+
+    '<div class="tri"><figure class="reveal"><img src="'+IMG.lx_lisbon+'" alt="" decoding="async" style="object-position:'+(POS.lx_lisbon||'center')+'"><figcaption>Lisbon</figcaption></figure><figure class="reveal"><img src="'+IMG.lx_douro+'" alt="" decoding="async"><figcaption>Porto and the Douro</figcaption></figure><figure class="reveal"><img src="'+IMG.lx_algarve+'" alt="" decoding="async"><figcaption>The Algarve</figcaption></figure></div><p class="legend">Photography is illustrative of Portugal and Editory hotels.</p></section>'+
+  hband('manor','And Europe, for the whole family.','Residence for you, your partner, your children and your parents, subject to the rules.','family','Do you want Europe open to your whole family?')+
+  '<section class="price" id="price"><div class="wrap"><p class="kick reveal">The price</p><div class="big reveal">€500,000</div><p class="sub reveal">One private fund. Everything above comes with it.</p><div style="margin-top:48px">'+
+    '<details><summary>How the fund works</summary><div class="dd"><p>Da Gama is a closed-end fund run by Magnify Capital Partners and registered with the Portuguese regulator, the CMVM. It invests in a wine estate in the Alentejo and in hotel units for the Editory Collection.</p><p>The term is 8 years, and investors can vote to extend it by 2. The target return is about 6% a year. It is a target, not a promise, and your capital is at risk.</p></div></details>'+
+    '<details><summary>What it comes with</summary><div class="dd"><p>Seven days a year at the wine estate and seven at an Editory hotel, with travel not included. A hundred personalised bottles a year. A Private Investors Clube with a cellar, a lounge and a dining room.</p><p>The estate is still being built out, with 12 suites and 6 apartments planned.</p></div></details>'+
+    '<details><summary>The Golden Visa</summary><div class="dd"><p>The fund qualifies for Portugal’s residence-by-investment route, with two legal opinions on eligibility. The residence permit covers you, your partner, your children and dependent parents, subject to the rules.</p><p>About seven days a year in Portugal on average. Residence is not citizenship, and no timeline is promised. Magnify coordinates the paperwork, from legal documents to a bank account.</p></div></details>'+
+    '<details><summary>Who runs it</summary><div class="dd"><p>Magnify Capital Partners, a team with experience managing funds totalling over €1.3 billion.</p><div class="ppl2"><div><b>António Vieira da Silva</b>Chairman and founder</div><div><b>João Barata</b>Founder and board director</div><div><b>Pedro Ortigão Correia</b>Board member</div><div><b>Joaquim Chambel</b>Board member</div></div><p style="margin-top:16px">Custodian: Bison Bank. Auditor: BDO. Regulator: the CMVM. You can speak with the team by video before you decide.</p></div></details>'+
+    '<details><summary>The costs</summary><div class="dd"><p>A 1% subscription fee and a 1.5% annual management fee on subscribed capital, plus a performance share above a 3% hurdle, set out in the fund documents. Legal and visa costs are separate.</p></div></details>'+
+    '<details><summary>The risks</summary><div class="dd"><p>Capital is at risk. The 6% is a target. Leaving early is possible with Magnify’s support but is not guaranteed. This page is an introduction, not advice or an offer.</p></div></details>'+
+  '</div></div></section>'+
+  '<section class="begin dark" id="begin"><img src="'+IMG.sunset+'" alt="" decoding="async"><div class="t"><h2>Begin the journey.</h2><p>Four taps, under a minute. We shape the rest around you, and set up your call.</p><button class="wbtn" data-bj>Begin the journey '+ARROW+'</button></div></section>'+
+  '<p class="hfoot">Introduced by Valence Growth Partners. Internal review build. Targets are not guarantees. Photography and video &copy; Magnify Partners and other owners, used for internal review only.</p>';
+  view.innerHTML=html;view.scrollTop=0;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{root:view,threshold:.12});
+  view.querySelectorAll('.reveal').forEach(function(x){io.observe(x)});
+  function nbState(){var y=48,dark=false;view.querySelectorAll('.dark').forEach(function(d){var r=d.getBoundingClientRect();if(r.top<=y&&r.bottom>=y)dark=true});nb.classList.toggle('solid',!dark)}
+  function tick(){heroMotion();motion();nbState();
+    view.querySelectorAll('.hb2 img,.begin img').forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;var p=Math.max(0,Math.min(1,(window.innerHeight-r.top)/(window.innerHeight+r.height)));im.style.transform='translate3d(0,'+((p-.5)*-9)+'%,0)'})}
+  view.onscroll=tick;window.onresize=tick;tick();
+  function begin(){startedAt=performance.now();go('root')}
+  view.querySelectorAll('[data-bj]').forEach(function(x){x.onclick=begin});document.getElementById('nbgo').onclick=begin;
+  document.getElementById('nbmenu').onclick=function(){menu.classList.add('on')};
+  document.getElementById('menux').onclick=function(){menu.classList.remove('on')};
+  menu.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();menu.classList.remove('on');var t=view.querySelector(a.getAttribute('href'));if(t)view.scrollTo({top:t.offsetTop,behavior:'smooth'})}});
+  shownAt=performance.now();paintDrawer();
+}
+function hook(){
+  var n=el('<h1>A door to Europe, on a Portuguese vineyard.</h1>'+
+   '<p class="lede">More than an investment: Golden Visa residence for your family, a wine estate, and a club that comes with it.</p>'+
+   '<div class="row"><button class="btn" id="go">Begin '+ARROW+'</button><button class="tlink" id="film-open">Watch the overview</button><button class="tlink" id="book-open">Read the brochure</button></div>'+
+   '<p class="trust">CMVM-registered fund &middot; Magnify Capital Partners &middot; Editory Hotels</p>'+
+   '<p class="fine">An introduction, not advice or an offer. Capital is at risk. We note how you move through these screens to tailor what you see.</p>');
+  mountQ(n,'villa','hook');
+  var hk=['villa','house','lx_hills','manor','lx_rows','hall','lx_grapes','estate'],hi=0;
+  clearInterval(window.__hookT);window.__hookT=setInterval(function(){hi=(hi+1)%hk.length;showVisual(hk[hi])},3000);
+  n.querySelector('#go').onclick=function(){startedAt=performance.now();go('root')};
+  n.querySelector('#film-open').onclick=openFilm;
+  n.querySelector('#book-open').onclick=openBook;
+}
+function multiScreen(o){
+  var n=el('<h2>'+hOf(o)+'</h2>'+whyp(o)+
+    '<div class="opts two">'+o.opts.map(function(x){return '<button class="o'+(has(S[o.key],x.k)?' sel':'')+'" data-k="'+x.k+'"><span>'+x.l+'</span>'+CHECK+'</button>'}).join('')+'</div>'+
+    '<div class="row"><button class="btn" id="next">Continue '+ARROW+'</button></div>');
+  mountQ(n,o.vis,o.id);
+  var btn=n.querySelector('#next');function upd(){btn.disabled=S[o.key].length===0}upd();
+  n.querySelectorAll('.o').forEach(function(b){
+    b.onclick=function(){
+      var k=b.dataset.k,a=S[o.key],i=a.indexOf(k);
+      if(o.exclusive&&k===o.exclusive){S[o.key]=i>-1?[]:[k]}
+      else{ if(o.exclusive)a=S[o.key]=a.filter(function(x){return x!==o.exclusive}); if(i>-1)a.splice(a.indexOf(k),1);else a.push(k) }
+      n.querySelectorAll('.o').forEach(function(x){x.classList.toggle('sel',has(S[o.key],x.dataset.k))});
+      upd();paintDrawer();
+    };
+  });
+  btn.onclick=function(){S.t[o.key]=Math.round(performance.now()-shownAt);go(nxt(o.id,S))};
+}
+function countsScreen(o){
+  var rows='<div class="o ct has"><span>Me<small>always on the application</small></span><span class="ck on"></span></div>'+
+    FAMROWS.map(function(r){
+      return '<div class="o ct" data-k="'+r.k+'"><span>'+r.l+(r.s?'<small>'+r.s+'</small>':'')+'</span>'+
+       '<span class="cnt"><button class="st" data-d="-1" aria-label="Fewer: '+r.l+' '+(r.s||'')+'">&minus;</button><b class="n" aria-live="polite">0</b><button class="st" data-d="1" aria-label="More: '+r.l+' '+(r.s||'')+'">+</button></span></div>'}).join('');
+  var n=el('<h2>'+hOf(o)+'</h2>'+whyp(o)+'<div class="opts">'+rows+'</div><div class="row"><button class="btn" id="next">Continue '+ARROW+'</button></div>');
+  mountQ(n,o.vis,o.id);
+  function paint(){
+    n.querySelectorAll('.o.ct[data-k]').forEach(function(row){
+      var r=FAMROWS.filter(function(x){return x.k===row.dataset.k})[0],v=S.fam[r.k];
+      row.querySelector('.n').textContent=v;row.classList.toggle('has',v>0);
+      row.querySelector('[data-d="-1"]').disabled=v<=0;row.querySelector('[data-d="1"]').disabled=v>=r.max;
+    });
+  }
+  n.querySelectorAll('.st').forEach(function(b){
+    b.onclick=function(){
+      var k=b.closest('.o').dataset.k,r=FAMROWS.filter(function(x){return x.k===k})[0];
+      S.fam[k]=Math.max(0,Math.min(r.max,S.fam[k]+(+b.dataset.d)));paint();paintDrawer();
+    };
+  });
+  paint();
+  n.querySelector('#next').onclick=function(){S.t.fam=Math.round(performance.now()-shownAt);go(nxt('fam',S))};
+}
+
+/* =========================================================
+   RESULT: the itinerary
+   ========================================================= */
+function famWords(){var n=famN(S.fam);return n+(n===1?' person':' people')}
+/* =========================================================
+   VALUE LENSES: the offer stays the same, the seen value changes.
+   Answers add weight to seven lenses. The top three set the hero, the pillars,
+   the year, the proof, the straight talk, the call prep and the ask.
+   ========================================================= */
+var PREF={investor:['capital','spread','belonging','mobility','sanctuary','legacy','horizon'],
+  visa:['mobility','sanctuary','legacy','belonging','horizon','capital','spread'],
+  passport:['horizon','mobility','sanctuary','legacy','belonging','capital','spread'],
+  planb:['spread','sanctuary','capital','belonging','mobility','legacy','horizon']};
+var LENS={capital:{read:'Capital first'},sanctuary:{read:'A place to land'},mobility:{read:'Freedom to move'},legacy:{read:'The children’s future'},
+  belonging:{read:'The estate and the table'},horizon:{read:'The long road to a passport'},spread:{read:'Beyond one country'}};
+function lensScores(s){
+  var L={capital:0,sanctuary:0,mobility:0,legacy:0,belonging:0,horizon:0,spread:0},f=s.fam,teens=f.c13+f.c19;
+  function a(k,n){L[k]+=n}
+  function m(map,v){var x=map[v];if(x)for(var k in x)a(k,x[k])}
+  m({investor:{capital:2},visa:{mobility:2},passport:{horizon:3},planb:{spread:2,sanctuary:1}},s.intent);
+  m({safe:{capital:3},steady:{capital:2},spread:{spread:3}},s.inv1);
+  m({yes:{capital:1}},s.steady6);
+  m({ok:{capital:1},exit:{capital:1}},s.eight);
+  m({love:{belonging:3},little:{belonging:1},not:{capital:1}},s.stays);
+  m({mobility:{mobility:3},safe:{sanctuary:3},business:{mobility:2},family:{belonging:2,legacy:1}},s.vis1);
+  m({travel:{mobility:2,horizon:1},security:{sanctuary:2,horizon:2},live:{mobility:1,horizon:2}},s.pas1);
+  m({no:{horizon:1},yes:{mobility:1}},s.havepass);
+  m({patient:{horizon:1},meanwhile:{mobility:1,belonging:1}},s.pas2);
+  m({safe:{spread:3,sanctuary:1},working:{capital:3},family:{sanctuary:3,legacy:1}},s.prk1);
+  m({yes:{legacy:4},maybe:{legacy:1},no:{legacy:-1}},s.study);
+  m({me:{horizon:3},kids:{horizon:2,legacy:2}},s.dual);
+  if(f.c0>0){a('legacy',1);a('sanctuary',1)} if(teens>0)a('legacy',2); if(f.parents>0)a('sanctuary',1);
+  m({india:{spread:1},uae:{mobility:1},us:{horizon:1}},s.home);
+  if(s.routes.filter(function(k){return k!=='none'}).length)a('capital',1);
+  var pf=PREF[s.intent]||PREF.visa;pf.forEach(function(k,i){L[k]+=(7-i)*0.001});
+  return L;
+}
+function lensOrder(s){var L=lensScores(s);return Object.keys(L).sort(function(x,y){return L[y]-L[x]})}
+
+var LH={
+ capital:{h:'Capital that works, with Europe as the bonus.',s:'A regulated Portuguese fund backing a wine estate and new hotels, with a Golden Visa for your family on top.'},
+ sanctuary:{h:'A place to land, for the people you love.',s:'Residence in Portugal for the family, with your capital invested in real assets rather than spent.'},
+ mobility:{h:'Europe, on your terms.',s:'Portuguese residence through a regulated fund, with Schengen travel and about a week a year in Portugal.'},
+ legacy:{h:'A European start for the children.',s:'Residence for the family, with your capital invested rather than spent. What it opens is theirs to use.'},
+ belonging:{h:'A home in Portugal, one week at a time.',s:'Two weeks a year at a wine estate and an Editory hotel, with an investment and a residence behind them.'},
+ horizon:{h:'The long road to a European passport starts here.',s:'Residence comes first. For most non-EU nationals, citizenship is a separate process, about ten years on.'},
+ spread:{h:'Beyond one country, with a home in Europe.',s:'Euro real assets in a regulated fund, held outside any single country, with residence in Portugal if you want it.'}
+};
+function weave(q,s){
+  var fam=famN(s.fam)>1;
+  return {capital:'Behind it, a regulated fund with real assets and a clear term.',
+   sanctuary:fam?'And a safe place for the family to land, if you ever need one.':'And a safe place to land, if you ever need one.',
+   mobility:'And Schengen travel'+(fam?' for the family':'')+', subject to the rules.',
+   legacy:'And, for the children, an address in Portugal to grow into.',
+   belonging:s.stays==='not'?'And two weeks a year at the estate and an Editory hotel, only if you want them.':'And two weeks a year at the estate and an Editory hotel.',
+   horizon:'And a long road to citizenship, separate from the residence.',
+   spread:'And euro assets outside any one country.'}[q];
+}
+function heroFor(s,o){
+  var p=o[0],q=o[1],f=s.fam,kids=kidsN(f),teens=f.c13+f.c19,h=LH[p].h;
+  if(p==='capital')h=s.eight==='exit'?'Capital that works, with a way out if you need one.':(s.inv1==='safe'?'Real assets first. Europe second.':((s.inv1==='steady'||s.prk1==='working')?'A steady target, in real assets, with Europe on top.':h));
+  if(p==='sanctuary')h=kids?'A place to land, for the whole family.':(f.parents?'A place to land for the whole household.':(f.partner?'A place to land, for the two of you.':'A place to land, whenever you need one.'));
+  if(p==='mobility')h=s.vis1==='business'?'A European base for business, and for home.':(kids?'Europe, open to the whole family.':(f.partner?'Europe, for the two of you.':h));
+  if(p==='legacy')h=s.study==='yes'?'Europe is the plan for the children.':(teens?'A European start for the teenagers.':(f.c0?'Room for the children to grow into Europe.':h));
+  if(p==='belonging')h=s.stays==='love'?'Two weeks a year, yours.':(s.stays==='not'?'Two weeks a year, if you ever want them.':h);
+  if(p==='horizon')h=s.pas2==='meanwhile'?'Benefits along the way, and a passport at the end of a long road.':(s.havepass==='yes'?'A second route, alongside the passport you hold.':h);
+  if(p==='spread')h=s.home==='india'?'A euro asset and a European address, beyond India.':(s.home==='uae'?'Europe, alongside your UAE base.':(s.home==='us'?'A euro asset, outside the United States.':h));
+  return {h:h,s:LH[p].s+' '+weave(q,s)};
+}
+var HV={capital:'villa',sanctuary:'villa2',mobility:'flight',legacy:'children',belonging:'rows',horizon:'lisbon2',spread:'poolview'};
+
+/* What we heard: the dossier line, said back to them, with what we did about it */
+function famSay(f){
+  var a=['you'];if(f.partner)a.push('your partner');
+  if(f.c0)a.push(f.c0+(f.c0>1?' children':' child')+' under 13');
+  if(f.c13)a.push(f.c13+(f.c13>1?' teenagers':' teenager'));
+  if(f.c19)a.push(f.c19+(f.c19>1?' adult children':' adult child'));
+  if(f.parents)a.push(f.parents+(f.parents>1?' dependent parents':' dependent parent'));
+  return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:'just you';
+}
+var HEARD={
+ intent:{investor:['You came for a sound investment.','So we show the fund first, and the visa as a bonus.'],
+   visa:['You came for a Golden Visa for the family.','So we show the residence first, and what funds it.'],
+   passport:['You came for a path to an EU passport.','So we are straight about the road: residence first, citizenship later.'],
+   planb:['You came to place capital safely abroad.','So we show where it sits, and what comes with it.']},
+ inv1:{safe:['Capital, safe in real assets.','So we start with what the fund owns and who regulates it.'],steady:['A steady return.','So we put the target and the term side by side.'],spread:['Diversifying beyond one country.','So we show where it sits, in euros, and under whom.']},
+ vis1:{mobility:['Freedom to travel.','So we lead with Schengen and the week a year.'],safe:['A safe place to land.','So we lead with the residence and the people on it.'],business:['A European base for business.','So we lead with travel, and the freedom to come and go.'],family:['Time in Europe, together.','So we lead with the stays and the family on one application.']},
+ pas1:{travel:['Travel without limits.','So we explain what Schengen covers now, and what a passport adds later.'],security:['Security for the family.','So we show the residence now, and the long road after it.'],live:['The right to live in Europe.','So we are clear that residence is Portugal first, not all of the EU.']},
+ prk1:{safe:['Safe, and out of one country.','So we show the assets, the regulator and the euro exposure.'],working:['Working, not idle.','So we show the target, the term and what it is invested in.'],family:['A fallback for the family.','So we show the residence and the people it covers.']},
+ eight:{ok:['Eight years is fine if it comes back.','So we explain how capital returns: an aim, not a guarantee.'],exit:['You would want an early exit option.','So we show how Magnify supports exits, and that none is guaranteed.']},
+ stays:{love:['You would love the time in Portugal.','So we draw your year around the estate and the hotels.'],little:['A little time in Portugal.','So the stays stay in the background, ready when you are.'],not:['Time in Portugal is not for you.','So we lead with the investment, and keep the stays optional.']},
+ study:{yes:['The children plan to study in Europe.','So we show the schools, and each child’s route.'],maybe:['Study in Europe is a maybe.','So it stays an option, not a reason.'],no:['The children will study elsewhere.','So we do not lean on schools at all.']},
+ havepass:{yes:['You already hold another passport.','So we check how the two sit together.'],no:['One passport so far.','So we show how residence and citizenship differ.']},
+ home:{india:['Your family is based in India.','So the foreign-asset rules come early, with your CA.'],uae:['Your family is based in the UAE.','So we show Portugal beside your UAE base, not instead of it.'],us:['Your family is based in the United States.','So the FATCA and PFIC details come early.'],other:['Your family is based elsewhere.','So the right person at Magnify joins the call.']},
+ decide:{me:['You decide alone.','So we keep it direct and short.'],couple:['You decide with your partner.','So we make it easy to share.'],family:['The whole family decides.','So we make a walkthrough everyone can join.'],advisor:['Your advisor weighs in.','So we send papers your advisor can read.']}
+};
+function heard(s){
+  var R=[],d=0,f=s.fam,k=kidsN(f),teens=f.c13+f.c19;
+  function add(p,pair){if(pair)R.push({p:p,d:d++,a:pair[0],b:pair[1]})}
+  add(0,(HEARD.intent||{})[s.intent]);
+  var kq={investor:'inv1',visa:'vis1',passport:'pas1',planb:'prk1'}[s.intent];
+  if(kq)add(0,HEARD[kq][s[kq]]);
+  if(s.eight==='long'){add(2,['Eight years is longer than you would like.',s.eightwhy==='exit'?'So we open with the supported early exit, and its limits.':(s.eightwhy==='run'?'So we show exactly how it is run.':'So we say plainly what it asks.')])}
+  else add(2,HEARD.eight[s.eight]);
+  add(2,HEARD.stays[s.stays]);
+  if(s.havepass)add(1,HEARD.havepass[s.havepass]);
+  if(famN(f)===1)add(2,['It is just you for now.','So we plan for you, and leave room for the family later.']);
+  else add(2,['On the application: '+famSay(f)+'.',teens?'So we plan around each age, with schools and timing in view.':(k?'So we plan the stays and the timing around the children.':(f.parents?'So we include your parents, subject to the rules.':'So we plan for two.'))]);
+  add(1,HEARD.study[s.study]);
+  if(s.dual==='me')add(1,['A second citizenship matters to you.','So we are clear on the road, and on your home country’s rules.'+(s.home==='india'?' For India, that means counsel first.':'')]);
+  if(s.dual==='kids')add(1,['A second citizenship matters, mainly for the children.','So we map each child’s route separately.'+(s.home==='india'?' For India, counsel first.':'')]);
+  if(s.dual==='no')add(1,['A second citizenship is not a priority.','So the residence is the whole point.']);
+  var cs=s.routes.filter(function(x){return x!=='none'});
+  if(cs.length)add(3,['You have looked at '+cs.map(function(x){return label('routes',x)}).join(' and ').replace('A UAE or other residency','a UAE residency')+'.','So we compare honestly, and say where they are cheaper.']);
+  add(3,HEARD.home[s.home]);add(4,HEARD.decide[s.decide]);
+  R.sort(function(x,y){return x.p-y.p||x.d-y.d});R=R.slice(0,7);R.sort(function(x,y){return x.d-y.d});
+  return R;
+}
+
+/* the pillars: seven stories about the same offer */
+function pillarFor(l,s){
+  var f=s.fam,k=kidsN(f),teens=f.c13+f.c19,n=famN(f),li=[],h,img;
+  var fund='<b>€500,000</b> goes into a CMVM-registered fund. It is not a fee or a donation.';
+  switch(l){
+  case 'capital':
+    h=s.inv1==='safe'?'Your capital sits in real assets.':((s.inv1==='steady'||s.prk1==='working')?'A steady target, with real assets behind it.':'Your capital is invested, not spent.');img=IMG.vineyard;
+    li.push(fund);
+    li.push(s.inv1==='safe'?'Behind it: a <b>6.5-hectare wine estate</b> in the Alentejo and <b>new hotel units</b> for a Portuguese brand, two already under construction.':'The fund backs a <b>wine estate</b> and <b>hotel units</b> for a brand in the SONAE group: five planned, two under construction.');
+    li.push(s.eight==='ok'?'<b>8 years</b>, then the capital comes back as the fund realises its investments. That is the aim, not a guarantee.':
+      (s.eight==='exit'?'<b>8 years</b>, with early exit supported by Magnify. Supported, not guaranteed.':
+      (s.eight==='long'?(s.eightwhy==='run'?'<b>8 years</b>, with the running of it open to you: who manages it, and how it is regulated.':'<b>8 years</b>, with a supported early exit. Not guaranteed.'):'<b>8-year term</b>, extendable by investor vote.')));
+    if(s.inv1==='steady'||s.prk1==='working'||s.steady6==='yes')li.push('About <b>6% a year</b> is the target. A target, not a guarantee.');
+    break;
+  case 'sanctuary':
+    h=k?'A place to land, for the whole family.':(f.parents?'A place to land for the whole household.':'A place to land, when you need one.');img=n>1?IMG.family:IMG.olive;
+    li.push('<b>Golden Visa</b> residence through the ARI fund route, with <b>two legal opinions</b> on eligibility.');
+    li.push(n>1?'On one application: '+famSay(f).replace(/^you and /,'you and ').replace(/^you, /,'you, ')+', subject to the rules.':'You first. Your family can be added later, subject to the rules.');
+    li.push((s.intent==='planb'||s.vis1==='safe'||s.prk1==='family'||s.pas1==='security')?'Magnify’s brochure ranks Portugal the <b>4th safest country</b> in the world. That is their claim.':'<b>Schengen travel</b> comes with the permit, so the family can move freely for short stays.');
+    if(s.home==='india')li.push('A European address and a euro asset beyond India. The foreign-asset rules come first.');
+    break;
+  case 'mobility':
+    h=s.vis1==='business'?'A European base for business.':(k?'Europe, open to the whole family.':'Europe, on your terms.');img=IMG.flight;
+    li.push('Residence in Portugal brings <b>Schengen travel</b>'+(n>1?' for the family':'')+', from early on and subject to the rules.');
+    li.push('About <b>7 days a year</b> in Portugal on average is all the permit asks.');
+    li.push(s.vis1==='business'?'A base in Europe: a place to be when you need to be.':'Short stays across Schengen. It is not the right to live elsewhere in the EU.');
+    if(s.havepass==='yes')li.push('Alongside the passport you already hold.');
+    break;
+  case 'legacy':
+    h=s.study==='yes'?'Europe is the plan for the children.':(teens?'A European start for the teenagers.':(f.c0?'Room for the children to grow into Europe.':'Their Europe, if they want it.'));img=(s.study==='yes'||teens)?IMG.library:IMG.children;
+    if(f.c0)li.push('The young ones: summers at the estate, with Lisbon and the coast within reach.');
+    if(teens)li.push('The teenagers: residence opens Portugal’s schools and universities. Places are subject to each school’s admissions.');
+    if(f.c19)li.push('Adult children can join only if they count as dependants under the rules, so counsel checks each one.');
+    li.push(s.study==='yes'?'You said Europe is the plan, so counsel maps each child’s route.':(s.study==='no'?'They may study elsewhere. The residence stays a family base either way.':'Study in Europe stays an option, not a reason.'));
+    if(s.dual==='kids')li.push('Each child’s citizenship follows its own route, mapped child by child.');
+    break;
+  case 'belonging':
+    h=s.stays==='love'?'Two weeks a year, yours.':(s.stays==='not'?'Two weeks a year, if you ever want them.':'Two weeks a year, whenever you like.');img=IMG.pool;
+    li.push('<b>7 days</b> at the wine estate and <b>7 days</b> at an Editory hotel. Travel is not included.');
+    li.push('<b>100 personalised bottles</b> a year, harvest and blending days, and a Private Investors Clube with a cellar, lounge and dining room.');
+    li.push(s.stays==='not'?'Entirely optional. The investment and the residence stand without them.':(k?'Harvest and the tread of the grapes are things to do together.':'Use them as often as you like.'));
+    break;
+  case 'horizon':
+    h='The long road to a European passport.';img=IMG.lisbon2;
+    li.push('Residence first. <b>Permanent residence</b> may be possible from year five.');
+    li.push('For most non-EU nationals, <b>citizenship</b> is a separate process after about ten years, under the rules at the time.');
+    li.push(s.home==='india'&&(s.dual==='me'||s.dual==='kids'||s.havepass||s.intent==='passport')?'India does not allow dual citizenship. An OCI card is the usual alternative, so counsel comes first.':(s.havepass==='yes'?'You already hold another passport, so we check how the two sit together.':'We will not promise a timeline. Processing times change.'));
+    if(s.pas2==='meanwhile')li.push('Along the way: Schengen travel, a renewable permit and the family on one application.');
+    break;
+  case 'spread':
+    h=s.home==='india'?'A euro asset and a European address, beyond India.':(s.home==='uae'?'Europe, alongside your UAE base.':(s.home==='us'?'A euro asset, outside the United States.':'Beyond one country.'));img=IMG.estate3;
+    li.push('Euro real assets in a <b>CMVM-regulated</b> fund, held outside any single country.');
+    li.push('Managed by Magnify in Lisbon, with two legal opinions on Golden Visa eligibility.');
+    li.push(s.home==='us'?'FATCA-compliant, with a QEF-elected PFIC for US persons.':(s.home==='india'?'Outward-investment rules apply from India. Please check with your CA first.':(s.home==='uae'?'Portugal adds European residence. It does not replace your UAE base.':'Euro exposure, separate from your home market.')));
+    if(s.prk1==='working')li.push('About <b>6% a year</b> is the target, so it is not idle.');
+    break;
+  }
+  return {h:h,img:img,li:li,tall:(l==='sanctuary'&&n>1),dim:(l==='belonging'&&s.stays==='not')};
+}
+function pillars(){
+  var o=lensOrder(S).slice(0,3);
+  return o.map(function(l){var p=pillarFor(l,S);
+    return '<article class="pil reveal'+(p.dim?' dim':'')+'"><div class="pimg'+(p.tall?' tall':'')+'" style="--img:url(\''+p.img+'\')"></div><div><h3>'+p.h+'</h3>'+p.li.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div></article>'}).join('');
+}
+
+/* the year: moments drawn from the brochure, picked by what you said */
+var MOM=[
+ {id:'estate',ord:3,when:'Every year',h:'A week at the wine estate',p:'Harvest, tasting and a blend of your own. The estate is being built out with 12 suites, 6 apartments and the Clube.',img:'villa',w:{belonging:3,spread:1}},
+ {id:'harvest',ord:4,when:'At harvest',h:'Treading the grapes',p:'Harvest and the tread of the grapes, then a table under the vines.',img:'grapes2',w:{belonging:2,legacy:1}},
+ {id:'lisbon',ord:5,when:'Every year',h:'A week at an Editory hotel in Lisbon',p:'The Editory Artist Baixa, Garden Baixa or Riverside Santa Apolónia. A city week, with Schengen at your door.',img:'lisbon',w:{mobility:2,sanctuary:1,legacy:1,horizon:1}},
+ {id:'porto',ord:5,when:'Every year',h:'A week in Porto, at a palace hotel',p:'Porto Palácio by The Editory, then the river and the cellars.',img:'porto',w:{belonging:2,capital:1,horizon:1}},
+ {id:'lagos',ord:5,when:'Every year',h:'A week by the sea, in Lagos',p:'Aqualuz Lagos by The Editory, or The Editory Residence Lagos.',img:'algarve',w:{belonging:1,legacy:2,sanctuary:1}},
+ {id:'coimbra',ord:6,when:'When it is time to choose a school',h:'Coimbra, for the university',p:'An idea, not part of the offer: Portugal’s oldest university town, a short way from Lisbon.',img:'library',w:{legacy:4},need:function(s){return s.study==='yes'||(s.fam.c13+s.fam.c19)>0}},
+ {id:'papers',ord:1,when:'Year one',h:'The paperwork, handled',p:'Legal coordination, documents, tax registration, certified translations and a bank account, through Magnify’s 360-degree support.',img:'lobby',w:{horizon:2,capital:1,mobility:1,spread:1,sanctuary:1}},
+ {id:'permit',ord:2,when:'The first months',h:'Schengen travel begins',p:'Once the residence permit is issued, short stays across Schengen, subject to the rules.',img:'flight',w:{mobility:3,sanctuary:1},need:function(s){return s.intent==='visa'||s.intent==='passport'}},
+ {id:'club',ord:4,when:'Any visit',h:'The Private Investors Clube',p:'A wine cellar, a lounge and a dining room, at the estate.',img:'cellar',w:{belonging:2,capital:1}},
+ {id:'y5',ord:7,when:'Year five',h:'Permanent residence may open',p:'If the rules and your stays allow it. Counsel gives the current picture.',img:'douro2',w:{horizon:3,sanctuary:1}},
+ {id:'y8',ord:8,when:'Year eight',h:'The term ends, or investors vote',p:'The fund is realised and capital returns as it is, or investors vote to extend by two years. An aim, not a guarantee.',img:'vineyard',w:{capital:3,spread:2},need:function(s){return !s.eight||s.eight!=='long'||s.eightwhy!=='no'}},
+ {id:'opt',ord:9,when:'Any year, if you want it',h:'Two weeks, if you ever want them',p:'7 days at the estate and 7 at an Editory hotel. Entirely optional: the investment and residence stand without them.',img:'pool',w:{},need:function(s){return s.stays==='not'},bonus:3},
+ {id:'base',ord:2,when:'Any month',h:'A base for work',p:'Residence brings Schengen travel, subject to the rules, so European cities are within reach.',img:'tram',w:{mobility:1},need:function(s){return s.vis1==='business'},bonus:5}
+];
+function year(s){
+  var L=lensScores(s);
+  return MOM.map(function(m){
+    if(m.need&&!m.need(s))return null;
+    if(s.stays==='not'&&({estate:1,harvest:1,lisbon:1,porto:1,lagos:1,club:1})[m.id])return null;
+    var sc=m.bonus||0;for(var k in m.w)sc+=Math.max(0,L[k])*m.w[k];
+    return {m:m,sc:sc}}).filter(Boolean).sort(function(a,b){return b.sc-a.sc}).slice(0,4)
+    .sort(function(a,b){return a.m.ord-b.m.ord}).map(function(x){return x.m});
+}
+function yearHTML(s){
+  return year(s).map(function(m){
+    return '<article class="pil reveal"><div class="pimg" style="--img:url(\''+IMG[m.img]+'\')"></div><div><small class="when">'+m.when+'</small><h3>'+m.h+'</h3><p>'+m.p+'</p></div></article>'}).join('');
+}
+function strands(s){
+  var f=s.fam;if(famN(f)<2||s.stays==='not')return '';
+  var rows=[['You','Wine tasting, and a blend of your own in the cellar.']];
+  if(f.partner)rows.push(['Your partner','The Wine Experiences Centre, then lunch at the Clube.']);
+  if(f.c0)rows.push(['The children','Harvest, and the tread of the grapes.']);
+  if(f.c13)rows.push(['The teenagers','A day in Lisbon, 1h40m from the estate.']);
+  if(f.c19)rows.push(['The adult children','The cellar, and the lounge at the Clube.']);
+  if(f.parents)rows.push(['Your parents','The palace, the centenary olive orchard and a quiet table.']);
+  rows.push(['Together','Dinner at the Clube.']);
+  return '<section class="sec alt"><div class="wrap"><div class="eyebrow reveal">Together, and apart</div><h2 class="reveal">One estate, a different day for each of you.</h2><div class="incl">'+
+    rows.map(function(r){return '<div class="reveal"><b>'+r[0]+'</b><p>'+r[1]+'</p></div>'}).join('')+'</div></div></section>';
+}
+
+/* proof, in the order that answers your question first */
+var FACTS={reg:['Regulated','A closed-end fund registered with Portugal’s regulator, the CMVM (nos. 2304.001 and 2304.002).'],
+ mag:['Managed by Magnify','A Lisbon manager with experience across private equity, venture capital and real estate.'],
+ elig:['Eligibility reviewed','Two legal opinions on Golden Visa eligibility.'],
+ hot:['Hotels you can visit','The stays are at Editory hotels, part of the SONAE group.'],
+ fat:['Built for investors abroad','FATCA-compliant, with a QEF-elected PFIC for US persons.']};
+var FW={capital:{reg:5,mag:4,elig:3},sanctuary:{elig:5,reg:3,mag:2},mobility:{elig:5,reg:2},legacy:{elig:4,mag:3},belonging:{hot:5,reg:2},horizon:{elig:5,reg:1},spread:{fat:5,reg:4}};
+function facts(s){
+  var o=lensOrder(s),sc={};Object.keys(FACTS).forEach(function(k){sc[k]=0});
+  o.slice(0,2).forEach(function(l,i){var w=FW[l]||{};for(var k in w)sc[k]+=w[k]*(i?0.5:1)});
+  if(s.home==='us')sc.fat+=6;
+  return Object.keys(FACTS).sort(function(a,b){return sc[b]-sc[a]}).map(function(k){return '<div class="fact reveal"><b>'+FACTS[k][0]+'</b><p>'+FACTS[k][1]+'</p></div>'}).join('');
+}
+
+/* straight talk: the honest limit that matters to this person */
+function straight(){
+  var o=lensOrder(S),top=function(k){return o.indexOf(k)<2},cs=score(S).flags.comparing;
+  var list=[
+   {h:'It is an eight-year commitment.',p:'The fund runs 8 years, extendable by investor vote. Magnify supports early exits, but nobody should promise one.',w:(S.eight==='long'||S.eight==='exit')?4:(top('capital')?3:1)},
+   {h:'About 6% is a target.',p:'It is not a promise, and your capital is at risk.',w:(top('capital')||top('spread'))?3:1},
+   {h:'Residence is not citizenship.',p:'For most non-EU nationals, citizenship is a separate process after about ten years.',w:top('horizon')?5:(S.dual&&S.dual!=='no'?3:1)},
+   {h:'We will not promise a timeline.',p:'Processing times change. Immigration counsel gives the current picture.',w:top('mobility')?2:1},
+   {h:'Residence is not a school place.',p:'It lets your children live in Portugal. Admission is each school’s own decision.',w:(S.study==='yes'||top('legacy'))?4:0},
+   {h:'The stays are a benefit, not the case.',p:'The fund has to work as an investment on its own. Travel to Portugal is not included.',w:(top('belonging')||S.stays==='love')?3:0},
+   {h:'Schengen is short stays, not a move.',p:'Residence in Portugal does not give the right to live in another EU country.',w:(top('mobility')||S.pas1==='live')?3:0},
+   {h:'The safety ranking is Magnify’s claim.',p:'Their brochure ranks Portugal the 4th safest country. We would want a source before you rely on it.',w:(top('sanctuary')||S.intent==='planb')?3:0}
+  ];
+  if(cs.length)list.push({h:'It is not the cheapest route.',p:'Hungary and Greece cost less. Da Gama is a fund with a very low stay requirement.',w:3});
+  var hn={india:'Outward investment and foreign-asset rules apply. Please check with your CA first.',us:'US persons are taxed on worldwide income. Please speak to your US tax adviser.',uae:'Portugal adds European residence. It does not replace your UAE base.'}[S.home];
+  if(hn)list.push({h:'Your jurisdiction matters.',p:hn,w:3});
+  if(S.dual==='me'||S.dual==='kids'||S.havepass==='yes'||S.intent==='passport')list.push({h:'Dual citizenship depends on your home country.',p:(S.home==='india'?'India does not allow it, and an OCI card is the usual alternative. ':'Check your home country’s rules first. ')+'Please speak to counsel before you plan around a second passport.',w:S.home==='india'?4:2});
+  list=list.filter(function(x){return x.w>0});
+  list.sort(function(a,b){return b.w-a.w});
+  return list.slice(0,5).map(function(x){return '<div class="say reveal"><b>'+x.h+'</b><p>'+x.p+'</p></div>'}).join('');
+}
+
+/* what we will prepare before the call: anticipatory service */
+function prep(s){
+  var o=lensOrder(s),top=function(k){return o.indexOf(k)<2},cs=s.routes.filter(function(x){return x!=='none'}),k=kidsN(s.fam),I=[];
+  function add(w,h,p){if(w>0)I.push({w:w,h:h,p:p})}
+  add((s.eight==='exit'||s.eight==='long')?6:(top('capital')?4:0),'The downside case and the exit','How early exit works, what it costs, and what happens if it is not available. In writing.');
+  add(cs.length?5:0,'A side by side','Da Gama against '+cs.map(function(x){return label('routes',x)}).join(', ').replace('A UAE or other residency','a UAE residency')+', on cost, stay and exit.');
+  add((s.study==='yes'||(k&&top('legacy')))?5:0,'A child-by-child map','Residence, age limits and schooling for each child, from counsel.');
+  add((s.dual==='me'||s.dual==='kids'||s.havepass||top('horizon'))?(s.home==='india'?6:4):0,'Your home country’s citizenship rules',s.home==='india'?'India does not allow dual citizenship. Counsel on OCI and what each route means for you.':'Counsel on what a second citizenship means where you live.');
+  add(top('belonging')||s.stays==='love'?4:0,'The stay calendar','How the 7 days at the estate and 7 at an Editory hotel work, and when they can be booked.');
+  add(top('horizon')?4:0,'A plain timeline','Residence, permanent residence and citizenship, with no promises.');
+  add(top('mobility')?4:0,'What Schengen covers','What residence in Portugal does and does not allow across Europe.');
+  add(top('sanctuary')?3:0,'The sources behind the safety claims','Where the ranking comes from, so you can judge it.');
+  add(s.home==='india'?4:0,'The outward-investment steps','What to confirm with your CA before any money moves.');
+  add(s.home==='us'?5:0,'The FATCA and PFIC pack','The tax papers for your US adviser.');
+  add(s.home==='uae'?3:0,'Portugal beside the UAE','How the two residences sit together.');
+  add(s.decide==='advisor'?5:0,'A pack for your advisor','A one-page summary and the fund documents.');
+  add(s.decide==='couple'?4:0,'A summary to share','Two pages, for the two of you.');
+  add(s.decide==='family'?4:0,'A walkthrough for everyone','A call the whole family can join.');
+  add(s.decide==='me'?2:0,'A direct call','Short, with the numbers first.');
+  add(2,'The fund documents','The registered documents, before anything else.');
+  I.sort(function(a,b){return b.w-a.w});return I.slice(0,4);
+}
+function prepHTML(s){return prep(s).map(function(x){return '<div class="reveal"><b>'+x.h+'</b><p>'+x.p+'</p></div>'}).join('')}
+
+var CTA_H={me:'A direct conversation, at your pace.',couple:'A conversation for the two of you.',family:'A conversation the whole family can join.',advisor:'A conversation your advisor can join.'};
+var CTA_B={capital:'Walk through the numbers with Magnify',sanctuary:'Talk through your family’s plan with Magnify',mobility:'Plan your Europe with Magnify',legacy:'Talk through the children’s plan with Magnify',
+  belonging:'Plan your first week with Magnify',horizon:'Map the long road with Magnify',spread:'See where it sits, with Magnify'};
+var FAQ_ORD={capital:['returns','lock','cost','visa','stays','tax'],sanctuary:['visa','tax','lock','cost','returns','stays'],mobility:['visa','stays','cost','tax','lock','returns'],
+  legacy:['visa','cost','stays','tax','lock','returns'],belonging:['stays','cost','visa','lock','returns','tax'],horizon:['visa','tax','lock','cost','returns','stays'],spread:['tax','lock','returns','cost','visa','stays']};
+
+function readLine(o){var b=LENS[o[1]].read;return LENS[o[0]].read+', then '+b.charAt(0).toLowerCase()+b.slice(1)}
+function compare(){
+  var cs=score(S).flags.comparing;if(!cs.length)return '';
+  return '<section class="sec alt"><div class="wrap"><div class="eyebrow reveal">How it compares</div><h2 class="reveal">The routes you have looked at.</h2>'+
+   '<div class="cmp">'+cs.map(function(k){var c=CMP[k];return '<div class="reveal"><b>'+c.n+'</b><p>'+c.d+'</p></div>'}).join('')+'</div><p class="src">'+CMP_SRC+'</p></div></section>';
+}
+var STRIPS=[['villa','house','estate','manor','vineyard','lx_hills','wall','pool','lx_rows','resort'],
+  ['hall','lx_aerial','restaurant','lx_garden','lx_grapes','lobby','tp_tower','lx_barrels','toast','basket'],
+  ['lx_facade','lx_lisbon','lx_douro','lx_algarve','tp_pool','tp_lounge','tp_suite','tp_drone','lobby','resort']];
+function strip(i,dir,tall){return '<div class="strip'+(tall?' tall':'')+'" data-dir="'+dir+'" aria-hidden="true"><div class="trk">'+STRIPS[i].map(function(k){return '<img src="'+IMG[k]+'" alt="" decoding="async">'}).join('')+'</div></div>'}
+function band(k,line){return '<div class="band" aria-hidden="true"><img src="'+IMG[k]+'" alt="" decoding="async" style="object-position:'+(POS[k]||'center')+'"><div class="cap">'+(line||CAPS[k]||'')+'</div></div>'}
+function motion(){
+  var vh=window.innerHeight,still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;if(still)return;
+  view.querySelectorAll('.strip,.band').forEach(function(el){
+    var r=el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;
+    var p=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
+    if(el.classList.contains('strip')){var t=el.firstElementChild,m=Math.max(0,t.scrollWidth-el.clientWidth),d=+el.dataset.dir;
+      t.style.transform='translate3d('+(-(d>0?p:1-p)*m)+'px,0,0)'}
+    else{var im=el.firstElementChild;im.style.transform='translate3d(0,'+((p-.5)*-9)+'%,0)'}
+  });
+}
+function result(){
+  var r=score(S),LO=lensOrder(S),H=heroFor(S,LO),hv=HV[LO[0]]||'estate';
+  if(LO[0]==='legacy'&&(S.study==='yes'||S.fam.c13+S.fam.c19>0))hv='library';
+  var from=label('home',S.home)||'—';
+  var html=
+  '<section class="hero"><div class="hero-t"><div>'+'<p class="kick">More than €500,000 invested</p><h1>'+H.h+'</h1><p class="lede">'+H.s+'</p>'+
+    '<div class="row"><button class="btn" data-goto="final">Speak with Magnify '+ARROW+'</button><button class="tlink" id="book-open2">Read the brochure</button><button class="tlink" id="film-open2">Watch the overview</button></div>'+
+    '<div class="itin"><div><small>Travelling</small><b>'+famWords()+'</b></div><div><small>From</small><b>'+from+'</b></div>'+
+      '<div><small>Term</small><b>8 years</b></div><div><small>Your read</small><b>'+readLine(LO)+'</b></div></div>'+
+    '<p class="ref">Ref '+S.code+' &middot; Not an offer</p></div></div>'+
+    '<div class="hero-p" style="--img:url(\''+IMG[hv]+'\');background-position:'+(POS[hv]||'center')+'"><div class="cap">'+(CAPS[hv]||'')+'</div></div></section>'+
+  strip(0,1,true)+
+
+  ('<section class="sec"><div class="wrap"><div class="eyebrow reveal">What we heard</div><h2 class="reveal">Your brief, as we understood it.</h2><div class="talk">'+heard(S).map(function(x){return '<div class="say reveal"><b>'+x.a+'</b><p>'+x.b+'</p></div>'}).join('')+'</div></div></section>')+
+
+  band('estate','The estate, Alentejo')+
+  '<section class="sec alt"><div class="wrap"><div class="eyebrow reveal">Not just invested</div><h2 class="reveal">Three things, in your order.</h2><div class="pillars">'+pillars()+'</div></div></section>'+
+
+  strip(1,-1)+
+  '<section class="sec alt"><div class="wrap"><div class="eyebrow reveal">The full list</div><h2 class="reveal">What your €500,000 comes with.</h2><div class="tiles">'+
+    [['Real assets','A 6.5-hectare Alentejo wine estate being built out with 12 suites, 6 apartments, a Wine Experiences Centre and a Private Investors Clube, plus new hotel units: five planned, two already under construction.','estate'],
+     ['A Golden Visa, handled','360-degree support: legal coordination, document preparation, tax registration, certified translations, bank account set-up, and end-to-end help for you and your family.','lobby'],
+     ['Residence for the family','Partner, children and dependent parents on one application, subject to the rules. Schengen travel with the permit.','lx_lisbon'],
+     ['Two weeks a year','7 days at the wine estate and 7 days at an Editory hotel. Travel is not included.','pool'],
+     ['The wine and the club','100 personalised bottles a year, and a Private Investors Clube with a wine cellar, lounge and dining room.','hall'],
+     ['Checkable foundations','CMVM-registered, two legal opinions on eligibility, FATCA-compliant, with a QEF-elected PFIC.','lx_facade']
+    ].map(function(f){return '<button class="tile reveal" aria-expanded="false"><span class="ti" style="--img:url(\''+IMG[f[2]]+'\')"></span><b>'+f[0]+'</b><span class="more">Tap to read</span><p>'+f[1]+'</p></button>'}).join('')+'</div></div></section>'+
+  band('hall','The cellar, illustrative')+
+
+  '<section class="sec"><div class="wrap"><div class="eyebrow reveal">Your years with Da Gama</div><h2 class="reveal">'+(S.stays==='not'?'What the years look like, if you choose.':'The years ahead, drawn for you.')+'</h2><div class="pillars">'+yearHTML(S)+'</div></div></section>'+strands(S)+
+
+  strip(2,1)+
+  '<section class="sec"><div class="wrap"><div class="eyebrow reveal">Why you can trust it</div><h2 class="reveal">Regulated, named, and easy to check.</h2><div class="split">'+
+    '<div class="facts">'+facts(S)+
+    '</div><div class="ppl">'+
+      '<div class="person reveal"><div class="ph" style="--img:url(\'img/brochure/person-a.jpg\')"></div><div><b>Pedro Ortigão Correia</b><small>Board member</small><p>Started at Merrill Lynch in London in 1998. Now an independent investment banking adviser.</p></div></div>'+
+      '<div class="person reveal"><div class="ph" style="--img:url(\'img/brochure/person-b.jpg\')"></div><div><b>João Barata</b><small>Founder and board member</small><p>A finance career across Millennium BCP and ABN AMRO, including private banking in Geneva.</p></div></div>'+
+    '</div></div></div></section>'+
+
+  band('house','A stone house among the vines, illustrative')+
+  '<section class="sec alt"><div class="wrap"><div class="eyebrow reveal">Straight talk</div><h2 class="reveal">What we would rather tell you now.</h2><div class="talk">'+straight()+'</div></div></section>'+
+
+  compare()+
+
+  '<section class="sec"><div class="wrap"><div class="eyebrow reveal">The brochure</div><h2 class="reveal">Everything, in Magnify’s own words.</h2>'+
+    '<div class="bk-teaser reveal"><button class="bk-cover" id="book-open3" aria-label="Read the brochure"><img src="img/book/p-01.jpg" alt="Da Gama brochure cover" loading="lazy"></button>'+
+    '<div><p class="lede">22 pages: the fund, the wine estate, the hotels, the Golden Visa timeline, and the team.</p><div class="row"><button class="btn line" id="book-open4">Read the brochure</button></div></div></div></div></section>'+
+
+  '<section class="sec alt"><div class="wrap"><div class="eyebrow reveal">Questions families ask</div><h2 class="reveal">Open what matters to you.</h2><div class="faq" id="faq">'+
+    (FAQ_ORD[LO[0]]||['returns','lock','visa','cost','stays','tax']).map(function(k){return '<button class="fq reveal" data-k="'+k+'" aria-expanded="false"><span class="t">'+TILES[k].t+'</span><span class="a">'+TILES[k].a+'</span></button>'}).join('')+'</div></div></section>'+
+
+  '<section class="sec alt"><div class="wrap"><div class="eyebrow reveal">Before we speak</div><h2 class="reveal">What we will prepare for you.</h2><div class="incl">'+prepHTML(S)+'</div></div></section>'+
+
+  band('villa','Portuguese wine country, illustrative')+
+  '<section class="sec final" id="final"><div class="wrap"><div class="eyebrow reveal">Your next step</div><h2 class="reveal">'+(CTA_H[S.decide]||'Speak with the people behind it.')+'</h2><p class="lede reveal">With Magnify, at your pace. No commitment.</p>'+
+    '<div class="row reveal"><button class="btn" data-cta="now">'+(CTA_B[LO[0]]||'Speak with Magnify')+'</button><button class="tlink" data-cta="later">'+(S.decide==='me'?'Later this month':(S.decide==='advisor'?'Once my advisor has seen this':'Once we have all seen this'))+'</button><button class="tlink" data-cta="guide">Read the brochure first</button></div>'+
+    '<div id="outcome"></div>'+
+    '<p class="disc">An introduction, not advice or an offer. Targets are not guarantees and capital is at risk. Residence is not citizenship, timelines are not promised, and tax is a question for your own advisers. Please read the fund documents and speak with Magnify before deciding.</p></div></section>';
+
+  view.innerHTML='<div class="dossier">'+html+'</div>';view.scrollTop=0;
+  stage.setAttribute('data-s','result');
+  back.hidden=true;paintRoute();shownAt=performance.now();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{root:view,threshold:.12});
+  view.querySelectorAll('.reveal').forEach(function(x){io.observe(x)});
+  view.onscroll=function(){motion();hdr.classList.toggle('solid',view.scrollTop>40);dock.classList.toggle('on',view.scrollTop>view.clientHeight*.6&&!view.querySelector('#outcome').innerHTML)};
+  view.querySelectorAll('[data-goto]').forEach(function(b){b.onclick=function(){view.querySelector('#'+b.dataset.goto).scrollIntoView({behavior:'smooth'})}});
+  view.querySelector('#film-open2').onclick=openFilm;
+  view.querySelectorAll('.tile').forEach(function(t){t.onclick=function(){var o=t.classList.toggle('open');t.setAttribute('aria-expanded',o);t.querySelector('.more').textContent=o?'':'Tap to read'}});
+  motion();window.onresize=function(){motion()};
+  ['book-open2','book-open3','book-open4'].forEach(function(id){view.querySelector('#'+id).onclick=openBook});
+  view.querySelectorAll('.fq').forEach(function(t){t.onclick=function(){
+    var o=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',o?'false':'true');
+    if(!o&&S.tiles.indexOf(t.dataset.k)<0)S.tiles.push(t.dataset.k);paintDrawer()}});
+  view.querySelectorAll('[data-cta]').forEach(function(b){b.onclick=function(){finish(b.dataset.cta)}});
+  function finish(c){
+    S.cta=c;var out=view.querySelector('#outcome');
+    var msg=encodeURIComponent('Hello, I just completed my Da Gama itinerary (ref '+S.code+'). I’d like to speak with someone at Magnify.');
+    out.innerHTML=c==='guide'
+      ?'<div class="sent"><b>The brochure is open for you.</b><br>In the live build it also arrives on WhatsApp, followed by one quick question. Reference '+S.code+'.</div>'
+      :'<div class="sent"><b>'+(c==='now'?'Opening WhatsApp with your reference '+S.code+'.':'Noted, with your reference '+S.code+'.')+'</b><br>In the live build this goes to Magnify’s number, and the call brief goes with it. <a href="https://wa.me/?text='+msg+'" target="_blank" rel="noopener">Open the message</a></div>';
+    dock.classList.remove('on');paintDrawer();out.scrollIntoView({behavior:'smooth',block:'center'});
+    if(c==='guide')openBook();
+  }
+  document.getElementById('hcta').onclick=function(){view.querySelector('#final').scrollIntoView({behavior:'smooth'})};
+  document.getElementById('dockbtn').onclick=function(){view.querySelector('#final').scrollIntoView({behavior:'smooth'})};
+  paintDrawer();
+}
+
+/* film */
+var film=document.getElementById('film'),filmv=document.getElementById('filmv');
+function openFilm(){try{film.showModal();filmv.play&&filmv.play().catch(function(){})}catch(e){}}
+document.getElementById('filmx').onclick=function(){filmv.pause();film.close()};
+film.addEventListener('close',function(){filmv.pause()});
+film.addEventListener('click',function(e){if(e.target===film){filmv.pause();film.close()}});
+
+/* =========================================================
+   THE BROCHURE, AS A BOOK (22 slides, cover and back on their own)
+   ========================================================= */
+var book=document.getElementById('book'),bkBook=document.getElementById('bk-book'),bkStage=document.getElementById('bk-stage'),
+    bkCount=document.getElementById('bk-count'),bkMode=document.getElementById('bk-mode');
+var PAGES=[];for(var pi=1;pi<=22;pi++)PAGES.push('img/book/p-'+(pi<10?'0':'')+pi+'.jpg');
+var SPREADS=[[1]];for(var si=2;si<=20;si+=2)SPREADS.push([si,si+1]);SPREADS.push([22]);
+var bi=0,bsingle=0,bmode='spread',bbusy=false,pw=600,brot=false,rotOn=true;
+function pageImg(n){return n?'<img src="'+PAGES[n-1]+'" alt="Brochure page '+n+'" draggable="false">':''}
+function sizeBook(){
+  var w=bkStage.clientWidth-8,h=bkStage.clientHeight-8;
+  brot=bmode==='single'&&rotOn&&window.innerWidth<700&&window.innerHeight>window.innerWidth;
+  bkStage.classList.toggle('bk-rot',brot);
+  var fit=bmode==='spread';
+  book.classList.toggle('bk-fit',fit);
+  if(brot)pw=Math.floor(Math.min(h-60,w*16/9));
+  else if(fit)pw=Math.floor(Math.min(w/2,(window.innerHeight*.72)*16/9,600));
+  else pw=Math.floor(Math.min(w,h*16/9,960));
+  book.style.setProperty('--pw',pw+'px');book.style.setProperty('--ph',Math.round(pw*9/16)+'px');
+}
+function slotHTML(sp){
+  if(bmode==='single')return '<div class="pg one" style="left:0">'+pageImg(bsingle+1)+'</div>';
+  var l=sp.length===2?sp[0]:(sp[0]===22?22:0),r=sp.length===2?sp[1]:(sp[0]===1?1:0);
+  return '<div class="pg l">'+pageImg(l)+'</div><div class="pg r">'+pageImg(r)+'</div>';
+}
+function shiftFor(sp){return bmode==='single'?0:(sp.length===1?(sp[0]===1?-pw/2:pw/2):0)}
+function paintBook(){
+  sizeBook();var sp=SPREADS[bi];
+  bkBook.className='bk-book '+bmode+(bmode==='spread'&&sp.length===2?' two':'');bkBook.innerHTML=slotHTML(sp);
+  bkBook.style.transform=brot?'translate(-50%,-50%) rotate(90deg)':'translateX('+shiftFor(sp)+'px)';
+  bkCount.textContent=bmode==='single'?'Page '+(bsingle+1)+' of 22':(sp.length===2?'Pages '+sp[0]+' and '+sp[1]:'Page '+sp[0])+' of 22';
+  bkMode.textContent=bmode==='single'?'Show spreads':'One page at a time';
+  document.getElementById('bk-prev').disabled=bmode==='single'?bsingle===0:bi===0;
+  document.getElementById('bk-next').disabled=bmode==='single'?bsingle===21:bi===SPREADS.length-1;
+}
+function flip(dir){
+  if(bbusy)return;
+  if(bmode==='single'){var t=bsingle+dir;if(t<0||t>21)return;bsingle=t;bkBook.classList.add('fade');setTimeout(function(){paintBook();bkBook.classList.remove('fade')},160);return}
+  var t=bi+dir;if(t<0||t>=SPREADS.length)return;
+  var A=SPREADS[bi],Bs=SPREADS[t];bbusy=true;
+  var Al=A.length===2?A[0]:(A[0]===22?22:0),Ar=A.length===2?A[1]:(A[0]===1?1:0);
+  var Bl=Bs.length===2?Bs[0]:(Bs[0]===22?22:0),Br=Bs.length===2?Bs[1]:(Bs[0]===1?1:0);
+  var leaf=document.createElement('div');leaf.className='leaf '+(dir>0?'fwd':'bwd');
+  if(dir>0){
+    bkBook.querySelector('.pg.r').innerHTML=pageImg(Br);
+    leaf.innerHTML='<div class="face f">'+pageImg(Ar)+'</div><div class="face b">'+pageImg(Bl)+'</div>';
+  }else{
+    bkBook.querySelector('.pg.l').innerHTML=pageImg(Bl);
+    leaf.innerHTML='<div class="face f">'+pageImg(Al)+'</div><div class="face b">'+pageImg(Br)+'</div>';
+  }
+  bkBook.appendChild(leaf);
+  bkBook.style.transform='translateX('+shiftFor(Bs)+'px)';
+  leaf.getBoundingClientRect();
+  leaf.classList.add('turn');
+  setTimeout(function(){bi=t;bbusy=false;paintBook()},820);
+}
+function openBook(){
+  bmode=window.innerWidth<900?'single':'spread';bsingle=0;bi=0;rotOn=true;
+  try{book.showModal()}catch(e){return}
+  paintBook();
+  if(S&&S.tiles.indexOf('brochure')<0){S.tiles.push('brochure');paintDrawer()}
+}
+document.getElementById('bk-prev').onclick=function(){flip(-1)};
+document.getElementById('bk-next').onclick=function(){flip(1)};
+document.getElementById('bkx').onclick=function(){book.close()};
+document.getElementById('bk-rotate').onclick=function(){rotOn=!rotOn;bmode='single';paintBook()};
+bkMode.onclick=function(){
+  if(bmode==='single'){bmode='spread';for(var i=0;i<SPREADS.length;i++)if(SPREADS[i].indexOf(bsingle+1)>-1){bi=i;break}}
+  else{bmode='single';bsingle=SPREADS[bi][0]-1}
+  paintBook();
+};
+book.addEventListener('keydown',function(e){if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)});
+bkStage.addEventListener('click',function(e){
+  if(e.target.closest('button'))return;var r=bkStage.getBoundingClientRect();if(brot)flip(e.clientY>r.top+r.height/2?1:-1);else flip(e.clientX>r.left+r.width/2?1:-1);
+});
+window.addEventListener('resize',function(){if(book.open&&!bbusy)paintBook()});
+
+document.getElementById('hbook').onclick=openBook;
+document.getElementById('hcta').onclick=function(){if(cur==='result'){var f=view.querySelector('#final');if(f)f.scrollIntoView({behavior:'smooth'})}else talkNow()};
+document.getElementById('back').onclick=function(){
+  var p=hist.pop();if(!p)return;S.backs++;cur=p;render();
+};
+
+/* =========================================================
+   REVIEWER DRAWER (this build only)
+   ========================================================= */
+function paintDrawer(){
+  rvchip.setAttribute('aria-expanded',drawer?'true':'false');rv.classList.toggle('open',drawer);
+  if(!drawer)return;
+  var ids=pathIds(S),NT=NOTES[cur]||{t:'',m:'',r:''},r=score(S),idx=ids.indexOf(cur)+1;
+  var h='<h4>'+(idx?'Screen '+idx+' of '+(ids.length+1):'Result')+'</h4><p><b>'+NT.t+'</b><br>'+NT.m+'</p><p style="margin-top:6px">Tree rows fed: <b>'+NT.r+'</b></p>'+
+   '<h4>Live read</h4><div class="kv"><span>Branch</span><span>'+(label('root',S.intent)||'—')+'</span><span>Path</span><span>'+ids.join(' › ')+'</span><span>Fit</span><span>'+r.fit+' / 100</span><span>Readiness</span><span>'+r.readiness+' / 100</span><span>Route</span><span>'+r.route+'</span><span>Family</span><span>'+famText(S.fam)+'</span><span>Comparing</span><span>'+(r.flags.comparing.join(', ')||'—')+'</span><span>Time</span><span>'+(S.elapsed!=null?(S.elapsed/1000).toFixed(1)+' s':'n/a')+'</span></div>'+
+   '<h4>Jump to a sample itinerary</h4><div class="rw">'+Object.keys(PRESETS).map(function(k){return '<button data-p="'+k+'">'+k+'</button>'}).join('')+'<button data-act="restart">Restart</button></div>';
+  if(cur==='result')h+='<h4>Call brief for Magnify</h4><pre>'+brief(S).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre><div class="rw"><button data-act="copy">Copy brief</button></div>';
+  rv.innerHTML=h;
+  rv.querySelectorAll('button[data-p]').forEach(function(b){b.onclick=function(){
+    var p=JSON.parse(JSON.stringify(PRESETS[b.dataset.p]));delete p.stop;fresh();
+    Object.keys(p).forEach(function(k){if(p[k]!==null)S[k]=p[k]});
+    S.t={intent:2100,home:1800,stays:2400,eight:2600,decide:2000};S.elapsed=52000;
+    cur='result';render()}});
+  var rs=rv.querySelector('[data-act="restart"]');if(rs)rs.onclick=function(){fresh();render()};
+  var cp=rv.querySelector('[data-act="copy"]');if(cp)cp.onclick=function(){try{navigator.clipboard.writeText(brief(S))}catch(e){}cp.textContent='Copied'};
+}
+rvchip.onclick=function(){drawer=!drawer;paintDrawer()};
+
+window.__dg={setDebug:function(v){drawer=!!v;paintDrawer()},score:score,brief:brief,lensOrder:lensOrder,lensScores:lensScores,heard:heard,prep:prep,year:year,heroFor:heroFor,rowIds:rowIds,pathIds:pathIds,nxt:nxt,
+  get state(){return S},set state(v){S=v},go:go,fresh:fresh,render:render,presets:PRESETS,openBook:openBook,
+  setCur:function(c){cur=c}};
+fresh();render();
+})();
+</script>
+</body>
+</html>

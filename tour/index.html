@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The estate · Da Gama (internal preview)</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F1EDE5;--paper-2:#E8E3D8;--ink:#1B1916;--ink-2:#5B554C;--ink-3:#766F64;--wine:#6E1D2A;--line:rgba(27,25,22,.14);
+  --serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.1,1);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(40px,7.2vw,104px)}
+h2{font-size:clamp(32px,4.6vw,64px)}
+.eyebrow{font-size:13px;letter-spacing:.01em;opacity:.8;margin-bottom:18px}
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);color:#fff;mix-blend-mode:normal;transition:background .4s,color .4s}
+.hdr.solid{background:rgba(241,237,229,.92);color:var(--ink);backdrop-filter:blur(8px)}
+.hdr .mark{font-family:var(--serif);font-size:22px;text-decoration:none}
+.hdr nav{display:flex;gap:24px;font-size:14px}
+.hdr nav a{text-decoration:none;opacity:.85}.hdr nav a:hover{opacity:1}
+.flag{position:fixed;left:var(--pad);bottom:16px;z-index:50;max-width:min(440px,calc(100vw - 2*var(--pad)));font-size:12px;line-height:1.4;color:#fff;background:rgba(27,25,22,.78);backdrop-filter:blur(6px);padding:10px 14px;border-radius:2px;transition:opacity .4s}
+.flag.hide{opacity:0;pointer-events:none}
+.pin{position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.fill{position:absolute;inset:0}
+.fill img{width:100%;height:100%;object-fit:cover;will-change:transform}
+img.fill{width:100%;height:100%;max-width:none;object-fit:cover}
+.descent figure img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,9,.45) 0%,rgba(15,12,9,0) 38%,rgba(15,12,9,.6) 100%)}
+.cap{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(56px,9vh,96px);color:#fff;max-width:620px}
+.cap small{display:block;font-size:13px;opacity:.8;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.cap p{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.6vw,48px);line-height:1.12}
+
+.stick>.shade{z-index:20}.descent .caps,.rail,.enter .caps,.enter .count,.enter .title,.enter .bar,.copy,.cue{z-index:21}
+/* hero */
+.hero{height:190vh}
+.hero .fill img{transform-origin:50% 60%}
+.hero .copy{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(64px,12vh,130px);color:#fff;max-width:900px}
+.hero .copy .eyebrow{opacity:.85}
+.hero .copy h1{max-width:12ch}
+.hero .copy p{margin-top:24px;max-width:460px;font-size:17px;opacity:.9}
+.cue{position:absolute;right:var(--pad);bottom:clamp(64px,12vh,130px);color:#fff;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cue i{display:block;width:1px;height:56px;background:linear-gradient(#fff,transparent);transform-origin:top;animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.rise{opacity:0;transform:translateY(24px);animation:rise 1.2s var(--ease) forwards}
+.rise.d1{animation-delay:.15s}.rise.d2{animation-delay:.3s}.rise.d3{animation-delay:.5s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* facts */
+.facts{padding:clamp(88px,12vw,160px) var(--pad)}
+.facts .wrap{max-width:1120px;margin:0 auto}
+.facts h2{max-width:720px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px;margin-top:72px;border-top:1px solid var(--line)}
+.nums div{padding:28px 0}
+.nums b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.4vw,76px);line-height:1;font-variant-numeric:tabular-nums}
+.nums span{display:block;margin-top:10px;font-size:14px;color:var(--ink-2);max-width:200px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* descent */
+.descent{height:560vh}
+.descent figure{position:absolute;inset:0;will-change:opacity}
+.descent .caps{position:absolute;left:var(--pad);bottom:clamp(56px,9vh,96px);color:#fff;max-width:620px;height:140px;width:calc(100% - 2*var(--pad))}
+.descent .caps div{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.descent .caps div.on{opacity:1;transform:none}
+.descent .caps small{display:block;font-size:13px;opacity:.8;margin-bottom:10px}
+.descent .caps p{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.6vw,48px);line-height:1.12}
+.rail{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.rail i{display:block;width:2px;height:28px;background:rgba(255,255,255,.3);transition:background .4s,height .4s var(--ease)}
+.rail i.on{background:#fff;height:44px}
+
+/* horizontal */
+.hs{position:relative;background:var(--paper-2)}
+.hs .stick{display:flex;flex-direction:column;justify-content:center}
+.hs .head{padding:0 var(--pad) 32px}
+.hs .head h2{max-width:640px}
+.track{display:flex;gap:clamp(16px,2vw,28px);padding:0 var(--pad);will-change:transform}
+.card{flex:none;width:clamp(260px,34vw,520px)}
+.card .ph{aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#d9d3c8}
+.card .ph img{width:125%;max-width:none;height:100%;object-fit:cover;will-change:transform}
+.card small{display:block;margin-top:10px;font-size:13px;color:var(--ink-3)}
+.card.wide{width:clamp(300px,48vw,740px)}
+.card.wide .ph{aspect-ratio:4/3}
+.hs .bar{margin:28px var(--pad) 0;height:1px;background:var(--line);position:relative}
+.hs .bar i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+
+/* enter */
+.enter{height:1100vh}
+.enter figure{position:absolute;inset:0;will-change:clip-path}
+.enter figure img{will-change:transform}
+.enter .count{position:absolute;right:var(--pad);bottom:clamp(56px,9vh,96px);color:#fff;font-family:var(--serif);font-weight:300;font-size:clamp(40px,6vw,88px);line-height:1;font-variant-numeric:tabular-nums}
+.enter .count small{font-family:var(--sans);font-size:13px;display:block;opacity:.7;margin-top:8px;text-align:right}
+.enter .title{position:absolute;left:var(--pad);top:clamp(88px,13vh,130px);color:#fff;font-size:13px;opacity:.85}
+.enter .bar{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;height:1px;background:rgba(255,255,255,.3)}
+.enter .bar i{position:absolute;inset:-1px auto -1px 0;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.enter .caps{position:absolute;left:var(--pad);bottom:clamp(56px,9vh,96px);color:#fff;width:min(620px,calc(100% - 2*var(--pad)));height:130px}
+.enter .caps div{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.enter .caps div.on{opacity:1;transform:none}
+.enter .caps small{display:block;font-size:13px;opacity:.8;margin-bottom:8px}
+.enter .caps p{font-family:var(--serif);font-weight:300;font-size:clamp(24px,3.2vw,42px);line-height:1.12}
+
+/* 3d and plans */
+.walk{padding:clamp(88px,12vw,160px) var(--pad);background:var(--paper)}
+.walk .wrap{max-width:1180px;margin:0 auto}
+.walk h2{max-width:640px}
+.walk .lede{margin-top:20px;max-width:480px;color:var(--ink-2)}
+.vf{position:relative;margin-top:56px;aspect-ratio:16/9;background:#1b1916;border-radius:2px;overflow:hidden}
+.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vf .poster{position:absolute;inset:0;cursor:pointer;display:grid;place-items:center;border:0;background:none;color:#fff;transition:opacity .6s}
+.vf .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55);transition:transform 1.4s var(--ease)}
+.vf .poster:hover img{transform:scale(1.04)}
+.vf .poster span{position:relative;display:flex;align-items:center;gap:16px;font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.4vw,44px)}
+.vf .poster span::before{content:"";width:68px;height:68px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);background:no-repeat center/22px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.4'%3E%3Cpath d='M5 3l15 9-15 9z'/%3E%3C/svg%3E")}
+.vf.on .poster{opacity:0;pointer-events:none}
+.credit{margin-top:12px;font-size:12px;color:var(--ink-3)}
+.plans{margin-top:clamp(64px,9vw,120px)}
+.tabs{display:flex;gap:28px;margin:28px 0 20px;border-bottom:1px solid var(--line)}
+.tabs button{padding:10px 0;font:inherit;font-size:14px;color:var(--ink-3);background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.plan{position:relative;background:#fff;border-radius:2px;aspect-ratio:16/10;display:none;place-items:center;overflow:hidden}
+.plan.on{display:grid}
+.plan img{max-height:100%;max-width:100%;object-fit:contain;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--ease)}
+.plan.on.draw img{clip-path:inset(0 0 0 0)}
+
+/* land */
+.land{position:relative;overflow:hidden;background:#13110f;color:#fff;padding:clamp(88px,12vw,160px) 0}
+.land .head{padding:0 var(--pad);max-width:1120px;margin:0 auto 72px}
+.land .head h2{max-width:660px}
+.land .head p{margin-top:20px;max-width:440px;opacity:.75}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,28px);padding:0 var(--pad);max-width:1400px;margin:0 auto;align-items:start}
+.cols .c{display:grid;gap:clamp(12px,2vw,28px);will-change:transform}
+.cols img{width:100%;border-radius:2px;aspect-ratio:3/2;object-fit:cover}
+.cols .c:nth-child(2) img{aspect-ratio:4/5}
+.cols .c:nth-child(3) img:first-child{aspect-ratio:4/5}
+
+/* close */
+.close{padding:clamp(100px,14vw,200px) var(--pad);text-align:left}
+.close .wrap{max-width:1120px;margin:0 auto}
+.close h2{max-width:720px}
+.close .row{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:44px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;background:var(--ink);color:var(--paper);font:500 15px var(--sans);text-decoration:none;border-radius:2px;transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.tl{font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(27,25,22,.3)}
+.tl:hover{text-decoration-color:var(--ink)}
+footer{padding:0 var(--pad) 120px;font-size:12px;color:var(--ink-3);max-width:1260px;margin:0 auto}
+footer p{max-width:720px}
+
+@media (max-width:760px){
+  .nums{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:1fr 1fr}
+  .cols .c:nth-child(3){display:none}
+  .hdr nav a:first-child{display:none}
+  .rail{display:none}
+  .plan{aspect-ratio:4/5}
+  .cue{display:none}
+  .enter .count{font-size:40px}
+  .enter .caps{width:calc(100% - 2*var(--pad) - 64px)}
+  .hero .copy p{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rise{animation:none;opacity:1;transform:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .cue i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr"><a class="mark" href="../index.html">Da Gama</a><nav><a href="../index.html">Your itinerary</a><a href="../index.html" id="talk">Talk to us</a></nav></header>
+<div class="flag" id="flag">Internal preview. Images are from Magnify’s brochure and Pinterest, not licensed. The floor plans come from a public listing and are not confirmed.</div>
+
+<main>
+
+<!-- 1. arrival -->
+<section class="pin hero" id="hero">
+  <div class="stick">
+    <div class="fill"><img src="img/g-sunset.jpg" alt="Vine rows at sunset in the Alentejo" fetchpriority="high"></div>
+    <div class="shade"></div>
+    <div class="copy" id="heroCopy">
+      <p class="eyebrow rise">The estate</p>
+      <h1 class="rise d1">Six and a half hectares of the Alentejo.</h1>
+      <p class="rise d2">A palace, a farmhouse, a winery and four hectares of vines, an hour and forty minutes from Lisbon.</p>
+    </div>
+    <div class="cue rise d3"><span>Scroll</span><i></i></div>
+  </div>
+</section>
+
+<!-- 2. numbers -->
+<section class="facts">
+  <div class="wrap">
+    <p class="eyebrow rv">From Magnify’s brochure</p>
+    <h2 class="rv">An estate with a palace at its heart.</h2>
+    <div class="nums">
+      <div class="rv"><b data-n="6.5" data-d="1">0</b><span>hectares of estate in the Alentejo wine region</span></div>
+      <div class="rv"><b data-n="4">0</b><span>hectares of vineyard, with a centenary olive orchard</span></div>
+      <div class="rv"><b data-n="12">0</b><span>new suites in the palace, plus 6 apartments in the farmhouse</span></div>
+      <div class="rv"><b data-n="100">0</b><span>personalised bottles a year, from a blend of your choice</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. descent: land to cellar -->
+<section class="pin descent" id="descent">
+  <div class="stick">
+    <figure><img src="img/g-vineyard.jpg" alt="Vineyard and olive trees from above" loading="lazy"></figure>
+    <figure><img src="img/g-estate.jpg" alt="The palace and farmhouse among gardens" loading="lazy"></figure>
+    <figure><img src="img/g-grapes.jpg" alt="Grapes on the vine at harvest" loading="lazy"></figure>
+    <figure><img src="img/g-cellar.jpg" alt="Oak barrels and tables in the cellar" loading="lazy"></figure>
+    <figure><img src="img/g-shelf.jpg" alt="A glass of red, a bottle and grapes" loading="lazy"></figure>
+    <div class="shade"></div>
+    <div class="caps" id="dcaps">
+      <div><small>The land</small><p>Vines and olive trees, rolling to the horizon.</p></div>
+      <div><small>The palace</small><p>A 19th-century palace and an Alentejo farmhouse.</p></div>
+      <div><small>The harvest</small><p>Pick, and tread the grapes.</p></div>
+      <div><small>The cellar</small><p>A Wine Experiences Centre and a Private Investors Clube.</p></div>
+      <div><small>The glass</small><p>A blend of your own, bottled for you.</p></div>
+    </div>
+    <div class="rail" id="drail"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- 4. experiences carousel -->
+<section class="hs" id="hs">
+  <div class="stick">
+    <div class="head"><p class="eyebrow rv">One week a year</p><h2 class="rv">What the week holds.</h2></div>
+    <div class="track" id="track">
+      <div class="card wide"><div class="ph"><img src="img/g-glass.jpg" alt="A glass of red above the vines" loading="lazy"></div><small>Wine tasting</small></div>
+      <div class="card"><div class="ph"><img src="img/g-pour.jpg" alt="Red wine poured into a glass" loading="lazy"></div><small>Custom blends</small></div>
+      <div class="card"><div class="ph"><img src="img/g-bottles.jpg" alt="Bottles racked in a cellar" loading="lazy"></div><small>100 personalised bottles a year</small></div>
+      <div class="card wide"><div class="ph"><img src="img/g-table.jpg" alt="A long table set among the vines" loading="lazy"></div><small>Long lunches</small></div>
+      <div class="card"><div class="ph"><img src="img/g-olive.jpg" alt="A family among olive trees" loading="lazy"></div><small>Room to run</small></div>
+      <div class="card"><div class="ph"><img src="img/g-children.jpg" alt="Children running through a meadow" loading="lazy"></div><small>For the whole family</small></div>
+      <div class="card wide"><div class="ph"><img src="img/g-pergola.jpg" alt="Dinner at sunset among the vines" loading="lazy"></div><small>Dinner among the vines</small></div>
+    </div>
+    <div class="bar"><i id="hbar"></i></div>
+  </div>
+</section>
+
+<!-- 5. the second week -->
+<section class="pin enter" id="enter">
+  <div class="stick">
+    <figure data-t="The second week" data-c="An Editory hotel, anywhere in Portugal."><img class="fill" src="img/g-facade.jpg" alt="An Editory hotel facade" loading="lazy"></figure>
+    <figure data-t="Editory" data-c="A courtyard, a pergola and a quiet pool."><img class="fill" src="img/g-pool.jpg" alt="An Editory courtyard" loading="lazy"></figure>
+    <figure data-t="Editory" data-c="A lobby made for lingering."><img class="fill" src="img/g-lobby.jpg" alt="An Editory lobby" loading="lazy"></figure>
+    <figure data-t="Editory" data-c="Long lunches by the window."><img class="fill" src="img/g-restaurant.jpg" alt="An Editory restaurant" loading="lazy"></figure>
+    <figure data-t="Editory" data-c="Or a resort, with the lagoon below."><img class="fill" src="img/g-resort.jpg" alt="An Editory resort" loading="lazy"></figure>
+    <figure data-t="Porto" data-c="The river, the bridge, the old town."><img class="fill" src="img/g-porto.jpg" alt="A view over Porto" loading="lazy"></figure>
+    <figure data-t="Lisbon" data-c="Rooftops in evening light."><img class="fill" src="img/g-lisbon.jpg" alt="Lisbon at sunset" loading="lazy"></figure>
+    <figure data-t="Coimbra" data-c="An old library, for the children who may study here."><img class="fill" src="img/g-library2.jpg" alt="The old library in Coimbra" loading="lazy"></figure>
+    <figure data-t="The Algarve" data-c="And the coast, when you want the sea."><img class="fill" src="img/g-algarve.jpg" alt="The Algarve coast at sunset" loading="lazy"></figure>
+    <div class="shade"></div>
+    <div class="title">Beyond the estate</div>
+    <div class="caps" id="ecaps"></div>
+    <div class="count"><span id="ecount">01</span><small id="etot">of 9</small></div>
+    <div class="bar"><i id="ebar"></i></div>
+  </div>
+</section>
+
+<!-- 6. plans -->
+<section class="walk" id="walk">
+  <div class="wrap">
+    <p class="eyebrow rv">On paper</p>
+    <h2 class="rv">The palace, floor by floor.</h2>
+    <p class="lede rv">Plans of a tower manor in Sousel, from a public property listing. The brochure’s aerial shows what looks like the same building. Magnify has to confirm it.</p>
+    <div class="plans rv" id="plans">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-t="0">First floor</button>
+        <button role="tab" aria-selected="false" data-t="1">Second floor</button>
+        <button role="tab" aria-selected="false" data-t="2">Architect’s drawings</button>
+        <button role="tab" aria-selected="false" data-t="3">All levels</button>
+      </div>
+      <div class="plan on" data-p="0"><img src="img/fp-1.jpg" alt="First floor plan" loading="lazy"></div>
+      <div class="plan" data-p="1"><img src="img/fp-2.jpg" alt="Second floor plan" loading="lazy"></div>
+      <div class="plan" data-p="2"><img src="img/fp-3.jpg" alt="Architect's drawings, ground floor and first floor" loading="lazy"></div>
+      <div class="plan" data-p="3"><img src="img/fp-4.jpg" alt="Architect's drawings, all levels and roof" loading="lazy"></div>
+      <p class="credit">Floor plans: Matterport and the listing’s architectural drawings (idealista 34943843). Sizes are approximate, per the listing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. wine country -->
+<section class="land" id="land">
+  <div class="head"><p class="eyebrow rv">Portugal’s wine country</p><h2 class="rv">Light on the vines.</h2><p class="rv">Pictures for the mood. Not all of them are the estate.</p></div>
+  <div class="cols">
+    <div class="c" data-speed="-60"><img src="img/g-estate3.jpg" alt="A wine estate seen from the air" loading="lazy"><img src="img/g-douro3.jpg" alt="Terraced vineyards above the Douro" loading="lazy"></div>
+    <div class="c" data-speed="40"><img src="img/g-douro.jpg" alt="The Douro river among terraces" loading="lazy"><img src="img/g-estate2.jpg" alt="A white estate above its vineyard" loading="lazy"></div>
+    <div class="c" data-speed="-30"><img src="img/g-douro2.jpg" alt="The Douro at dusk" loading="lazy"><img src="img/g-poolview.jpg" alt="A white house reflected in a pool at dusk" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- 8. close -->
+<section class="close">
+  <div class="wrap">
+    <p class="eyebrow rv">Your next step</p>
+    <h2 class="rv">Ask Magnify to show you the estate.</h2>
+    <div class="row rv"><a class="btn" href="../index.html">Back to your itinerary</a><a class="tl" href="../index.html">Talk to us</a></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <p>Internal review build, not approved by Magnify. Estate facts are from Magnify’s Da Gama brochure (confidential). Photographs are from the brochure and from Pinterest, which are not licensed for this use, and not every Pinterest picture shows the estate. Floor plans and drawings are from idealista listing 34943843 (“Quinta in Sousel”), marked all rights reserved, and are not confirmed as the Da Gama estate. Do not publish or share outside Valence.</p>
+</footer>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+var hdr=$('#hdr'),flag=$('#flag');
+
+/* reveal on view + counters */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');var n=$('[data-n]',e.target);if(n&&!n.dataset.done)count(n);io.unobserve(e.target)})},{threshold:.2});
+$$('.rv').forEach(function(x){io.observe(x)});
+function count(el){el.dataset.done=1;var to=parseFloat(el.dataset.n),d=+el.dataset.d||0;
+  if(reduce){el.textContent=to.toLocaleString('en',{minimumFractionDigits:d});return}
+  var t0=performance.now(),dur=1600;(function f(t){var k=clamp((t-t0)/dur,0,1),e=1-Math.pow(1-k,4);el.textContent=(to*e).toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d});if(k<1)requestAnimationFrame(f)})(t0)}
+
+/* helpers: progress through a pinned section */
+function prog(el){var r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return h<=0?0:clamp(-r.top/h,0,1)}
+
+/* hero */
+var hero=$('#hero'),heroImg=$('img',hero),heroCopy=$('#heroCopy');
+function tHero(){var p=prog(hero);if(reduce)return;heroImg.style.transform='scale('+(1.18-.18*p)+') translateY('+(p*-3)+'%)';heroCopy.style.opacity=clamp(1-p*2.2,0,1);heroCopy.style.transform='translateY('+(p*-40)+'px)'}
+
+/* descent */
+var desc=$('#descent'),dFig=$$('figure',desc),dCap=$$('#dcaps div'),dRail=$$('#drail i'),N=dFig.length;
+function tDescent(){var p=prog(desc),pp=p*N;
+  dFig.forEach(function(f,i){var op=i===0?1:clamp((pp-i+.4)/.4,0,1);f.style.opacity=reduce?(i===clamp(Math.floor(pp),0,N-1)?1:0):op;f.style.zIndex=i;
+    var s=1.16-.16*clamp((pp-(i-.4))/1.4,0,1);$('img',f).style.transform=reduce?'none':'scale('+s+')'});
+  var ci=clamp(Math.floor(pp),0,N-1);dCap.forEach(function(c,i){c.classList.toggle('on',i===ci)});dRail.forEach(function(r,i){r.classList.toggle('on',i===ci)})}
+
+/* horizontal gallery */
+var hs=$('#hs'),track=$('#track'),hbar=$('#hbar'),hsMax=0;
+function sizeHS(){hsMax=Math.max(0,track.scrollWidth-innerWidth+parseFloat(getComputedStyle(track).paddingLeft));hs.style.height=(hsMax+innerHeight*1.1)+'px'}
+function tHS(){var p=prog(hs);track.style.transform='translate3d('+(-p*hsMax)+'px,0,0)';hbar.style.transform='scaleX('+p+')';
+  if(reduce)return;$$('.card',track).forEach(function(c){var r=c.getBoundingClientRect(),k=clamp((r.left+r.width/2)/innerWidth,0,1);$('img',c).style.transform='translate3d('+((k-.5)*-14)+'%,0,0)'})}
+
+/* enter: clip-path reveals */
+var ent=$('#enter'),eFig=$$('figure',ent),EN=eFig.length,eCaps=$('#ecaps');
+eFig.forEach(function(f,i){var d=document.createElement('div');d.innerHTML='<small>'+f.dataset.t+'</small><p>'+f.dataset.c+'</p>';eCaps.appendChild(d)});
+var eCapEls=$$('div',eCaps);$('#etot').textContent='of '+EN;
+function tEnter(){var p=prog(ent),pp=p*EN;
+  eFig.forEach(function(f,i){var k=i===0?1:clamp((pp-i+.5)/.5,0,1),img=$('img',f);f.style.zIndex=i;
+    if(reduce){f.style.clipPath='none';f.style.opacity=(i===clamp(Math.floor(pp),0,EN-1))?1:0}
+    else{var inset=(1-k)*40;f.style.visibility=k<=0?'hidden':'visible';f.style.clipPath=k>=1?'none':'inset('+inset+'% '+(inset*.9)+'% round '+(1-k)*6+'px)';
+      var s=1.12-.12*clamp((pp-(i-.5))/1.5,0,1);img.style.transform='scale('+s+')'}});
+  var ci=clamp(Math.floor(pp),0,EN-1);eCapEls.forEach(function(c,i){c.classList.toggle('on',i===ci)});
+  $('#ecount').textContent=String(ci+1).padStart(2,'0');$('#ebar').style.transform='scaleX('+p+')'}
+
+/* land parallax */
+var cols=$$('.land .c'),land=$('#land');
+function tLand(){if(reduce)return;var r=land.getBoundingClientRect(),k=clamp(1-(r.top+r.height)/(innerHeight+r.height),0,1)-.5;cols.forEach(function(c){c.style.transform='translate3d(0,'+(k*+c.dataset.speed*2.2)+'px,0)'})}
+
+/* header + flag */
+function tChrome(){var y=scrollY;hdr.classList.toggle('solid',y>innerHeight*1.15&&!inDark());flag.classList.toggle('hide',y>innerHeight*.25)}
+function inDark(){var pins=[desc,ent,hero,$('#land')];return pins.some(function(el){var r=el.getBoundingClientRect();return r.top<=48&&r.bottom>=48})}
+
+/* plans */
+var tabs=$$('.tabs button'),plans=$$('.plan');
+function showPlan(i){tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});plans.forEach(function(p,j){p.classList.toggle('on',j===i);p.classList.remove('draw')});requestAnimationFrame(function(){requestAnimationFrame(function(){plans[i].classList.add('draw')})})}
+tabs.forEach(function(b,i){b.onclick=function(){showPlan(i)}});
+var pio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){showPlan(0);pio.disconnect()}})},{threshold:.3});pio.observe($('#plans'));
+
+/* loop */
+var ticking=false;
+function frame(){ticking=false;tHero();tDescent();tHS();tEnter();tLand();tChrome()}
+function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',req,{passive:true});
+addEventListener('resize',function(){sizeHS();req()});
+addEventListener('load',function(){sizeHS();req()});
+sizeHS();frame();
+})();
+</script>
+</body>
+</html>
