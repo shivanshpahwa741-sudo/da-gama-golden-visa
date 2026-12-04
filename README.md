@@ -46,5 +46,5 @@ The earlier Unsplash stock and the website's text-overlaid collages were removed
 ## Home page, Aman-style pass (4 Dec 2026)
 The first home was too crowded with pictures. Now: a five-picture pinned hero (380vh), each picture carrying a quiet question that nudges to "Begin the journey" ("Do you want mornings among the vines?", "a cellar with your name on it?", "a second week, by the sea or in the city?", "a European home for your family?"). After it, paper-coloured sections with real paragraphs and one picture each (estate, cellar), three portrait places (Lisbon, Porto and the Douro, the Algarve), one full-bleed family band, the price accordions, and a closing "Begin the journey". No strips, no mosaic, no auto-motion on the home beyond the hero and two parallax bands. Every section ends with a question and a "Begin the journey" link. The result page keeps its strips and bands.
 
-## Public copy
-The full brochure pages (`img/book/`) and the overview video (`media/`) are left out of this public repo because the brochure is marked confidential. The brochure viewer and the overview player will show nothing until they are added back.
+## Trees v2 (5 Dec 2026)
+New opening question ("What are you imagining?"), four different trees plus a "looking around" route, one price question, and an ending ("We understand your plan.") with three calls to action and a confirmation screen. See `../10-decision-trees-v2.md`. The review-notes button is removed; the developer panel opens only with `?debug`.

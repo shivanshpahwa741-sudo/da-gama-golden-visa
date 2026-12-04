@@ -1,0 +1,44 @@
+# Decision trees v2 (5 Dec 2026)
+
+One top question, five different trees. Every tree walks the same triangle: **what you imagine, what matters most, what gives you pause, how the price feels**, then who and where, then one ending.
+
+## Offerings
+Da Gama only. Greece, Hungary, Italy, Malta and the other routes in `DaGama - GVs.xlsx` are comparisons used to answer "why not X" inside the trees (the `routes` screen and the comparison section). Nobody is sent to another programme.
+
+## The top layer
+"What are you imagining?" It does not ask whether someone wants a visa, a passport or an investment. It asks what they picture.
+
+| Tap | Tree |
+|---|---|
+| Long summers in Portugal's wine country | Summers |
+| A second home in Europe for my family | Second home |
+| Something lasting for my children | For the children |
+| A calm, well-kept place for my capital | Capital |
+| I'm still looking around | Looking around: "What caught your eye?" sends them into one of the four |
+
+## The trees
+| Layer | Summers | Second home | For the children | Capital |
+|---|---|---|---|---|
+| What matters most | Best week: harvest, long lunches, family together, nothing planned | Family does what: summers, safe place, move freely, base for work | Gives them: education, freedom to choose, a second passport, a family place | Capital should: stay safe, earn steadily, grow, sit outside one country |
+| What gives you pause | Too far, same place every year, finding the weeks, nothing | Paperwork, rules changing, being there too often, trusting a fund | Ten years, rules changing, giving up a passport, they may not want it | Eight years, fees, not seeing where it goes, a target not a guarantee |
+| The price | €500,000 invested in the fund that owns the estate | €500,000 invested, not spent | €500,000 invested once for the family | €500,000 minimum for eight years, against where you usually place capital |
+| Extra | | Other routes looked at (only if the price felt like a lot or needs proof); study plans if children; second citizenship | | "Grow" gets an honest check on the 6% target. Nobody is turned away |
+
+Then for everyone: where the family is based, who is on the application, who decides. Then the ending.
+
+## The ending
+"We understand your plan." says back what was heard (what you imagine, what gives you pause, the price, who is involved), then three ways to speak: **Speak with Magnify** (WhatsApp with the reference), **Connect with us on a call**, **Speak with the team** (video). The two calls ask for a window of the day in India time. The last screen confirms the reference, what happens next and what is being prepared. It does not go back to the home page. A full itinerary is available from it.
+
+## Bug fixed on the way
+The question "Where is your family based?" and the landing page both used the id `home`, so answering it could drop the visitor back on the home page. The question is now `where`.
+
+## Copy rules (from Aman's own pages)
+Four Seasons returned a 403 and Loro Piana timed out, so only Aman was read. Rules taken from it: headlines of a few words; body of one to three sentences that state a place, a distance or a number; no exclamation marks; no discounts or urgency; low-pressure verbs ("begin", "speak with"); the price appears after the value, calmly; "luxury" is never written. Add Four Seasons and Loro Piana once someone can read them.
+
+## The hundred bottles
+Wording everywhere: 100 personalised bottles of wine are **given to you** each year of the subscription. You receive them, you never supply them.
+
+## Still open
+- How the stay weeks are booked (answers on the call for now).
+- A real calendar link for the two call options. Today they log a request and the reference.
+- Better pictures: every picture is still from the brochure, Quinta da Torre, Pinterest or Torre de Palma. Magnify's own estate photography is the real fix.
