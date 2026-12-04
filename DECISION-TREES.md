@@ -42,3 +42,11 @@ Wording everywhere: 100 personalised bottles of wine are **given to you** each y
 - How the stay weeks are booked (answers on the call for now).
 - A real calendar link for the two call options. Today they log a request and the reference.
 - Better pictures: every picture is still from the brochure, Quinta da Torre, Pinterest or Torre de Palma. Magnify's own estate photography is the real fix.
+
+## Storytelling rules (5 Dec 2026, after "just help them imagine")
+No more "Do you want...?" nudges. Instead, short imagined moments in the second person, present tense, anchored to a real place and time:
+- Arrival arc: land, road, arrive, table, glass. Real anchors only: Lisbon, an hour and forty minutes, olive groves, vines, the cellar, Lagos, Porto.
+- One sensory detail per sentence, no stacked adjectives, no superlatives.
+- Nothing described as finished that is not: the palace is "being brought back to life", the hotels "going up".
+- The home hero, the home sections and the closing screen all use it. The closing screen picks a different short story for each tree and answer.
+- Da Gama is in Portugal. Spain is not offered, so no Spanish scenes.
