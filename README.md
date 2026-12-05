@@ -48,3 +48,6 @@ The first home was too crowded with pictures. Now: a five-picture pinned hero (3
 
 ## Trees v2 (5 Dec 2026)
 New opening question ("What are you imagining?"), four different trees plus a "looking around" route, one price question, and an ending ("We understand your plan.") with three calls to action and a confirmation screen. See `../10-decision-trees-v2.md`. The review-notes button is removed; the developer panel opens only with `?debug`.
+
+## Copy pass
+Home, scene lines, beats and result-page copy rewritten with the copywriting and copy-editing skills. Rules and open flags are in `../10-decision-trees-v2.md`, section "Copy pass".

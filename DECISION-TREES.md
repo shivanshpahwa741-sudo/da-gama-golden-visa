@@ -50,3 +50,20 @@ No more "Do you want...?" nudges. Instead, short imagined moments in the second 
 - Nothing described as finished that is not: the palace is "being brought back to life", the hotels "going up".
 - The home hero, the home sections and the closing screen all use it. The closing screen picks a different short story for each tree and answer.
 - Da Gama is in Portugal. Spain is not offered, so no Spanish scenes.
+
+## Copy pass (copywriting + copy-editing skills)
+
+Diagnosis: situation B. The page already had a voice (Aman-style, sensory), with execution tells: contrast reveals ("an aim, not a guarantee", "an option, not a promise"), a stock phrase ("360-degree support") and a few over-long sentences.
+
+What changed:
+- Hero headline now states the offer: "Return every year to a wine estate in the Alentejo." The subhead gives the facts: 7 + 7 days, route to residence, one regulated fund. Microcopy under the button: "A few taps, under a minute."
+- Intro, estate, cellar, family and price copy rewritten from the brochure facts. The 100 bottles stay phrased as given to the subscriber.
+- Scene nudges no longer open with "Picture" or "Imagine". They are plain scenes.
+- Contrast reveals replaced with the direct statement (returns can fall short of target; capital return is a target and carries risk).
+- "Real assets" and "A Golden Visa, handled" tiles split into shorter sentences and named the actual services.
+- Compliance lines kept as written ("Residence is not citizenship", "Targets are not guarantees"). These are disclosures, not style.
+
+Open flags `[NEED: ...]`:
+- [NEED: how the stay weeks are booked] The estate line says "Magnify confirms which parts are open in your first year."
+- [NEED: confirmation the hero should leave out the €500,000 price] It now sits in the entry section and the full list.
+- Scene lines ("nothing is scheduled until morning") are imagined, not claims. Magnify should confirm none contradicts the real stay.
