@@ -82,3 +82,14 @@ Rule from the user: the survey asks nothing that makes a visitor doubt the fund.
 
 Kept on purpose, because they are legal or factual disclosures and not survey questions: the result page "Straight talk", the risk accordion, the footer disclaimer, and the India dual-citizenship note after the "second citizenship" question.
 Not claimed, because the documents do not support it: guaranteed returns, "never locked in beyond ten years" (the term is 8 years, extendable by investor vote), capital back.
+
+## Aman voice pass (Dec 6)
+
+Feedback: the survey read like an AI form, the opening photo showed a place but no feeling, and the copy was generic. Changes:
+
+- **Voice.** Place first, one sensory verb, third person, no "I" or "my" in answer options. Questions are short and formal, in the way Aman asks: "How may we welcome you?", "How would you spend a first morning?", "Whom will you consult?". Subtext lines under questions are removed.
+- **One action.** Every primary button reads "Reserve"; the end screen reads "Reserve a conversation". It never implies a place in the fund is reserved.
+- **Look.** Every photograph and the hero video carry one colour grade (warm, faded, film-like). The opening is a full-screen video, with the headline and the offering after it, then a five-frame scroll sequence of what an investor receives.
+- **Residence wording.** The Golden Visa is described as the right to live in Portugal, a permit and not a property. Citizenship is a separate application, about ten years on for most non-EU nationals, and is not promised.
+- **Removed.** "A blend of your own" (not confirmed by the brochure).
+- **Still open.** The long body of the results page is in the earlier voice. The video clips are AI-generated and should be captioned illustrative. Permission from Magnify for brochure imagery is outstanding.
