@@ -67,3 +67,18 @@ Open flags `[NEED: ...]`:
 - [NEED: how the stay weeks are booked] The estate line says "Magnify confirms which parts are open in your first year."
 - [NEED: confirmation the hero should leave out the €500,000 price] It now sits in the entry section and the full list.
 - Scene lines ("nothing is scheduled until morning") are imagined, not claims. Magnify should confirm none contradicts the real stay.
+
+## Trust-only questions (Dec 5 correction)
+Rule from the user: the survey asks nothing that makes a visitor doubt the fund. No question about lock-in, fees, "not guaranteed" targets or "it feels like a lot". Each worry question now asks what the visitor is tired of in the wider market, and the fund's real features answer it.
+
+| Tree | Old question | New question (options) |
+|---|---|---|
+| Summers | What might keep you from using it? | What do holidays usually leave you wanting? (new plan every year / nothing to show for the money / hurried weeks) |
+| Second home | What would worry you? | What frustrates you most about routes to a second base in Europe? (endless paperwork / waiting years / rules that expect you to move there / funds you cannot check) |
+| Children | What would hold you back? | What do most plans for children leave out? (a place to return to / a start that outlasts a short-term visa / someone to carry the paperwork / people you can check) |
+| Capital | What would put you off? | What are you tired of in how capital is usually put to work? (money tied up with nothing to enjoy / returns that are only a figure / funds that never show what they own / everything in one country) |
+| Capital, growth | The target is about 6%. Does that work? | Beyond growth, what else should your capital give you? (stays and wine / a route to Europe) |
+| Everyone | The entry is €500,000. How does that feel? | What would you like to see first? (ready to talk / what it brings back / how the fund works / how it compares) |
+
+Kept on purpose, because they are legal or factual disclosures and not survey questions: the result page "Straight talk", the risk accordion, the footer disclaimer, and the India dual-citizenship note after the "second citizenship" question.
+Not claimed, because the documents do not support it: guaranteed returns, "never locked in beyond ten years" (the term is 8 years, extendable by investor vote), capital back.

@@ -515,16 +515,16 @@ node('lk1',{key:'lk1',h:'What caught your eye?',vis:'lx_hills',on:function(k,s){
 node('st1',{key:'st1',h:'What would your best week there look like?',vis:'rows',on:function(k,s){s.stays='love'},opts:[
   {k:'harvest',l:'Harvest, and a blend of my own'},{k:'table',l:'Long lunches, and a cellar to match'},
   {k:'together',l:'My family, all in one place'},{k:'quiet',l:'Nothing planned at all'}]});
-node('st2',{key:'st2',h:'What might keep you from using it?',vis:'lobby',opts:[
-  {k:'far',l:'It is a long way to go'},{k:'same',l:'The same place, every year'},
-  {k:'time',l:'Finding the weeks'},{k:'none',l:'Nothing. I would use it'}]});
+node('st2',{key:'st2',h:'What do holidays usually leave you wanting?',vis:'lobby',opts:[
+  {k:'strange',l:'A new hotel and a new plan every year'},{k:'nothing',l:'Nothing left to show for the money'},
+  {k:'rush',l:'Weeks that feel hurried'},{k:'none',l:'None of these'}]});
 /* ---- tree 2: a second home ---- */
 node('vis1',{key:'vis1',h:'What would your family do with it?',vis:'olive',opts:[
   {k:'family',l:'Spend long summers together'},{k:'safe',l:'Have a safe place if plans change'},
   {k:'mobility',l:'Move freely across Europe'},{k:'business',l:'Keep a base for work and travel'}]});
-node('bs2',{key:'worry',h:'What would worry you about an arrangement like this?',vis:'lobby',opts:[
-  {k:'paper',l:'The paperwork and the process'},{k:'rules',l:'Rules that could change'},
-  {k:'presence',l:'Having to be there too often'},{k:'trust',l:'Trusting a fund I cannot judge'}]});
+node('bs2',{key:'worry',h:'What frustrates you most about routes to a second base in Europe?',vis:'lobby',opts:[
+  {k:'paper',l:'Endless paperwork, and no one to hand it to'},{k:'wait',l:'Waiting years for an answer'},
+  {k:'presence',l:'Rules that expect you to move there'},{k:'trust',l:'Funds and agents you cannot check'}]});
 node('routes',{key:'routes',type:'multi',h:'Which other European routes have you looked at?',vis:'lisbon',exclusive:'none',opts:[
   {k:'greece',l:'Greece'},{k:'hungary',l:'Hungary'},{k:'italy',l:'Italy'},{k:'malta',l:'Malta'},
   {k:'uae',l:'A UAE or other residency'},{k:'none',l:'None really'}]});
@@ -532,27 +532,27 @@ node('routes',{key:'routes',type:'multi',h:'Which other European routes have you
 node('lg1',{key:'lg1',h:'What do you want it to give them?',vis:'children',opts:[
   {k:'study',l:'An education in Europe'},{k:'choice',l:'The freedom to choose where to live'},
   {k:'passport',l:'A second passport, one day'},{k:'home',l:'A family place that stays ours'}]});
-node('lg2',{key:'worry',h:'What would hold you back?',vis:'library',opts:[
-  {k:'slow',l:'It takes about ten years'},{k:'rules',l:'Rules that could change'},
-  {k:'dual',l:'Giving up a passport'},{k:'unsure',l:'They may not want it'}]});
+node('lg2',{key:'worry',h:'What do most plans for children leave out?',vis:'library',opts:[
+  {k:'nothing',l:'A place they can actually return to'},{k:'short',l:'A start that outlasts a short-term visa'},
+  {k:'paper',l:'Someone to carry the paperwork'},{k:'trust',l:'People you can name and check'}]});
 /* ---- tree 4: capital ---- */
 node('inv1',{key:'inv1',h:'What should this capital do?',vis:'garden',opts:[
   {k:'safe',l:'Stay safe, in real assets'},{k:'steady',l:'Earn steadily, without drama'},
   {k:'growth',l:'Grow meaningfully'},{k:'spread',l:'Sit outside one country'}]});
-node('steady6',{key:'steady6',h:'The target is steady, about 6% a year. Does that work?',vis:'hills',opts:[
-  {k:'yes',l:'Yes, steady suits me'},{k:'more',l:'I want more than that'}]});
-node('cp2',{key:'worry',h:'What would put you off?',vis:'barrels',on:function(k,s){s.eight=(k==='tied')?'exit':null},opts:[
-  {k:'tied',l:'Being tied up for eight years'},{k:'fees',l:'The fees'},
-  {k:'blind',l:'Not seeing where it goes'},{k:'target',l:'A target that is not guaranteed'}]});
+node('steady6',{key:'steady6',h:'Beyond growth, what else should your capital give you?',vis:'hills',opts:[
+  {k:'yes',l:'Stays and wine I can enjoy each year'},{k:'more',l:'A route to Europe for the family'}]});
+node('cp2',{key:'worry',h:'What are you tired of in how capital is usually put to work?',vis:'barrels',on:function(k,s){s.eight=null},opts:[
+  {k:'idle',l:'Money tied up, with nothing to enjoy meanwhile'},{k:'number',l:'Returns that are only a figure on a statement'},
+  {k:'opaque',l:'Funds that never show you what they own'},{k:'onecountry',l:'Everything sitting in one country'}]});
 /* ---- the doubt every branch meets: the price ---- */
 var PRICEQ={
-  stay:'The entry is €500,000, invested in the fund that owns the estate. How does that feel?',
-  base:'The entry is €500,000, invested in a regulated fund, not spent. How does that feel?',
-  legacy:'The entry is €500,000, invested once for the whole family. How does that feel?',
-  capital:'The minimum is €500,000, for eight years. How does it sit against where you would usually place capital?'};
+  stay:'The entry is €500,000, invested in the fund that owns the estate. What would you like to see first?',
+  base:'The entry is €500,000, invested in a regulated fund and not spent. What would you like to see first?',
+  legacy:'The entry is €500,000, invested once for the whole family. What would you like to see first?',
+  capital:'The minimum is €500,000, held in real assets. What would you like to see first?'};
 node('price',{key:'price',h:function(s){return PRICEQ[s.intent]||PRICEQ.capital},vis:function(s){return {stay:'estate',base:'olive',legacy:'house',capital:'vineyard'}[s.intent]||'estate'},opts:[
-  {k:'ok',l:'Comfortable'},{k:'worth',l:'I would want to see what it brings'},
-  {k:'much',l:'It feels like a lot'},{k:'how',l:'I would want to understand it first'}]});
+  {k:'ok',l:'I am ready to talk it through'},{k:'worth',l:'What it brings back each year'},
+  {k:'how',l:'How the fund works'},{k:'much',l:'How it compares with my other options'}]});
 /* ---- everyone ---- */
 node('where',{key:'home',h:'Where is your family based?',vis:'tram',two:true,opts:[
   {k:'india',l:'India'},{k:'uae',l:'The UAE'},{k:'us',l:'The United States'},{k:'other',l:'Elsewhere'}]});
@@ -563,7 +563,7 @@ node('dual',{key:'dual',h:'Does a second citizenship matter to you?',vis:'lisbon
   {k:'me',l:'Yes, for me'},{k:'kids',l:'Yes, mainly for my children',show:function(s){return kidsN(s.fam)>0}},{k:'no',l:'Not a priority'}]});
 node('decide',{key:'decide',h:'Who will you decide with?',vis:'manor',two:true,opts:[
   {k:'me',l:'Just me',w:30},{k:'couple',l:'Me and my partner',w:25},{k:'family',l:'The whole family',w:15},{k:'advisor',l:'My advisor too',w:15}]});
-var WHY={"root":"There is no wrong answer. It only decides what we ask next.","lk1":"So we start where your attention went.","st1":"So we draw the year around you.","st2":"So we can answer it before you ask.","vis1":"So we speak to what your family needs.","bs2":"So we can set your mind at ease early.","routes":"So we compare honestly.","lg1":"So we speak to what matters for them.","lg2":"So we are straight about it from the start.","inv1":"So we lead with what you value.","steady6":"We would rather be straight now than later.","cp2":"So we show you the answer first.","price":"There is no right answer. We would rather know.","where":"So the right person at Magnify speaks with you.","fam":"Add everyone who would be on the application.","study":"So we only talk about schools if it matters to you.","dual":"Some countries do not allow it, so it changes the advice.","decide":"So we bring the right people into the conversation."};Object.keys(WHY).forEach(function(k){N[k].why=WHY[k]});
+var WHY={"root":"There is no wrong answer. It only decides what we ask next.","lk1":"So we start where your attention went.","st1":"So we draw the year around you.","st2":"So we know what to put first.","vis1":"So we speak to what your family needs.","bs2":"So we show how this fund answers it.","routes":"So we compare honestly.","lg1":"So we speak to what matters for them.","lg2":"So we plan around what matters most.","inv1":"So we lead with what you value.","steady6":"So we lead with what you value.","cp2":"So we show you the answer first.","price":"So we start with what you want to see.","where":"So the right person at Magnify speaks with you.","fam":"Add everyone who would be on the application.","study":"So we only talk about schools if it matters to you.","dual":"Some countries do not allow it, so it changes the advice.","decide":"So we bring the right people into the conversation."};Object.keys(WHY).forEach(function(k){N[k].why=WHY[k]});
 var FAMROWS=[
   {k:'partner',l:'My partner',max:1},
   {k:'c0',l:'Children',s:'0 to 12',max:8},{k:'c13',l:'Children',s:'13 to 18',max:8},{k:'c19',l:'Children',s:'19 and over',max:8},
@@ -624,9 +624,9 @@ function beat(id,s){
       together:'With 12 suites and 6 apartments planned, the estate is built for company.',
       quiet:'Then nothing needs planning. The weeks are yours.'}[v];
     case 'st2': return {
-      far:'The estate is an hour and forty minutes from Lisbon. Travel is not included, so we will talk it through.',
-      same:'The second week is at an Editory hotel: Lisbon, Porto, the Algarve, Madeira or the Azores.',
-      time:'It is about seven days at the estate and seven at a hotel. We will walk you through how the weeks are booked.',
+      strange:'Here the estate is the same each year, so the table and the vines become familiar. The second week is a different Editory hotel.',
+      nothing:'Here the stays come with an investment in the estate and the hotels, so your money is invested and not spent.',
+      rush:'Seven days a year at the estate, and the wine, the cellar and the table are yours to take slowly.',
       none:'Then the weeks are yours to enjoy.'}[v];
     case 'vis1': return {
       family:'Seven days a year at the estate, with the family on one application.',
@@ -635,9 +635,9 @@ function beat(id,s){
       business:'A European base: Schengen travel, and a place to be when you need to be.'}[v];
     case 'bs2': return {
       paper:'Magnify coordinates the paperwork: legal documents, tax registration, translations and a bank account.',
-      rules:'Rules can change. Immigration counsel explains how existing investors are treated.',
+      wait:'Magnify’s brochure gives a residence permit about six months after applying, with Schengen travel from then.',
       presence:'The permit asks for about seven days a year in Portugal on average: 14 across the first two years, then 21 across years three to five.',
-      trust:'You do not have to judge it alone. It is registered with the CMVM, with Bison Bank as custodian and BDO as auditor, and you can speak with the team by video.'}[v];
+      trust:'The fund is registered with the CMVM, with Bison Bank as custodian and BDO as auditor, and you can speak with the team by video.'}[v];
     case 'routes': return (s.routes.length&&s.routes.indexOf('none')<0)?'Da Gama costs more than Hungary and some Greek routes. We will compare them side by side.':'A clean start.';
     case 'lg1': return {
       study:'Residence opens Portugal’s schools and universities. A place is each school’s decision.',
@@ -645,25 +645,25 @@ function beat(id,s){
       passport:'A passport is a separate process, about ten years on for most. Residence comes first.',
       home:'Seven days a year at the estate and seven at an Editory hotel: a place the family returns to.'}[v];
     case 'lg2': return {
-      slow:'Citizenship takes about ten years for most non-EU nationals, under the rules at the time. Residence and Schengen travel come first.',
-      rules:'Rules can change. Immigration counsel explains how existing investors are treated.',
-      dual:'Some countries, India among them, do not allow dual citizenship. Counsel looks at yours first.',
-      unsure:'Then it stays an option. The residence and the stays are a family base either way.'}[v];
+      nothing:'Seven days a year at the estate and seven at an Editory hotel: a place the family returns to.',
+      short:'Residence comes about six months after applying, and permanent residence from year five, under the rules at the time.',
+      paper:'Magnify coordinates the paperwork for the whole family on one application.',
+      trust:'The fund is registered with the CMVM, with Bison Bank as custodian and BDO as auditor.'}[v];
     case 'inv1': return {
       safe:'Your capital goes into real assets: a wine estate, and hotel units for a brand in the SONAE group, through a CMVM-regulated fund.',
       steady:'The fund targets about 6% a year, with real assets behind it. It can fall short, and your capital is at risk.',
       growth:'The fund aims for steady returns from real assets. If you want growth beyond that, say so on the call.',
       spread:'Euro assets in a Portuguese regulated fund: a different currency and jurisdiction from home.'}[v];
-    case 'steady6': return v==='yes'?'Good. Steady is exactly what it is built for.':'Understood. It is a target of about 6%, with capital at risk, plus the residence and the stays. We will walk you through it.';
+    case 'steady6': return v==='yes'?'The fund gives seven days at the estate, seven at an Editory hotel and 100 bottles of wine each year, alongside a return target of about 6%.':'Residence in Portugal for you, your partner and your children comes with the same fund, subject to the rules.';
     case 'cp2': return {
-      tied:'The term is eight years, and investors can vote to extend it. Magnify supports early exits and does not guarantee them.',
-      fees:'1% on subscription and 1.5% a year, plus a performance share above a 3% hurdle. The full waterfall is in the fund documents.',
-      blind:'A 6.5-hectare estate and hotel units. The CMVM regulates, Bison Bank is custodian, BDO audits, and you can ask for the documents first.',
-      target:'About 6% a year is the fund’s target. It can fall short, and your capital is at risk.'}[v];
+      idle:'Along the way you have seven days at the estate, seven at an Editory hotel, 100 bottles of wine a year and the Private Investors Clube.',
+      number:'Your capital sits in a wine estate and hotel units you can visit, with a return target of about 6% a year alongside.',
+      opaque:'A 6.5-hectare estate and hotel units. The CMVM regulates, Bison Bank is custodian, BDO audits, and you can ask for the documents first.',
+      onecountry:'Euro real assets in a Portuguese regulated fund: a different currency and jurisdiction from home.'}[v];
     case 'price':
       if(v==='ok') return 'Then let us show you what it holds.';
       if(v==='how') return 'Then we begin with how the fund works, in plain words.';
-      if(v==='much') return 'You hold units in a regulated fund, and the money is invested. We will show you where it goes.';
+      if(v==='much') return 'We will set it beside your other options, and show where every euro goes.';
       return s.intent==='capital'?'Fair. Compare the risk, the return and the liquidity, then what comes with it: the residence, the stays and the wine.'
         :'You hold a share of a fund that invests in the estate and the hotel units. It comes with seven days at each, and 100 bottles of wine given to you every year.';
     case 'study': return {
@@ -767,7 +767,7 @@ var NOTES={
  hook:{t:'Hook',m:'Sets the promise and the trust signals before any question. Consent line. Source, device and time of day are noted.',r:'none'},
  root:{t:'What brings you here',m:'The one direct question that picks the branch: investment, Golden Visa, passport, or parking capital. Everything after depends on it.',r:'A, B, C, VOI, OPP'},
  inv1:{t:'What makes it a good investment',m:'Investor branch. Finds the key motivator: safety, steady return, growth or diversification. "Growth" leads to an honest check on the 6% target.',r:'L, M'},
- steady6:{t:'Is steady enough',m:'Only asked if they want growth. "I want more" ends the tree with an honest "may not be the right fit".',r:'L, M'},
+ steady6:{t:'Is steady enough',m:'Only asked if they want growth. Asks what else the capital should give them: the stays and wine, or the route to Europe.',r:'L, M'},
  eight:{t:'Eight years',m:'Direct comfort with the term. Pitches that capital comes back as the fund exits, not guaranteed. "Longer than I would like" asks what would make it work.',r:'K, O, P'},
  eightwhy:{t:'What would make eight years work',m:'Only asked if eight years is too long. "Nothing" ends the tree with an honest note.',r:'K, P'},
  stays:{t:'Time in Portugal',m:'If "not for me": investor branch frames it as the investment with a visa option; the parking branch frames it as a place to park capital with optional stays.',r:'ASSET'},
@@ -787,11 +787,11 @@ var NOTES={
 };
 var FAM0={partner:0,c0:0,c13:0,c19:0,parents:0};
 var PRESETS={
- 'Summers, from India':{entry:'stay',intent:'stay',stays:'love',st1:'table',st2:'far',price:'worth',home:'india',fam:{partner:1,c0:2,c13:0,c19:0,parents:0},routes:[],decide:'couple'},
+ 'Summers, from India':{entry:'stay',intent:'stay',stays:'love',st1:'table',st2:'strange',price:'worth',home:'india',fam:{partner:1,c0:2,c13:0,c19:0,parents:0},routes:[],decide:'couple'},
  'Second home, UAE family':{entry:'base',intent:'base',vis1:'family',worry:'presence',price:'much',routes:['greece','malta'],home:'uae',fam:{partner:1,c0:0,c13:2,c19:0,parents:0},study:'yes',dual:'kids',decide:'family'},
- 'For the children, US family':{entry:'legacy',intent:'legacy',lg1:'passport',worry:'slow',price:'how',home:'us',fam:{partner:1,c0:0,c13:1,c19:0,parents:0},routes:[],decide:'advisor'},
- 'Capital, steady':{entry:'capital',intent:'capital',inv1:'steady',worry:'tied',eight:'exit',price:'worth',home:'india',fam:{partner:0,c0:0,c13:0,c19:0,parents:0},routes:[],decide:'me'},
- 'Looking around, growth-minded':{entry:'look',lk1:'fund',intent:'capital',inv1:'growth',steady6:'more',worry:'target',price:'much',home:'other',fam:{partner:0,c0:0,c13:0,c19:0,parents:0},routes:[],decide:'me'}
+ 'For the children, US family':{entry:'legacy',intent:'legacy',lg1:'passport',worry:'short',price:'how',home:'us',fam:{partner:1,c0:0,c13:1,c19:0,parents:0},routes:[],decide:'advisor'},
+ 'Capital, steady':{entry:'capital',intent:'capital',inv1:'steady',worry:'idle',price:'worth',home:'india',fam:{partner:0,c0:0,c13:0,c19:0,parents:0},routes:[],decide:'me'},
+ 'Looking around, growth-minded':{entry:'look',lk1:'fund',intent:'capital',inv1:'growth',steady6:'more',worry:'number',price:'much',home:'other',fam:{partner:0,c0:0,c13:0,c19:0,parents:0},routes:[],decide:'me'}
 };
 
 /* =========================================================
@@ -865,8 +865,8 @@ function score(s){
   return {motive:motive,flags:flags,fit:fit,readiness:readiness,route:route,medianMs:med};
 }
 var BRANCH_ROWS={visa:['A','VOI','TIME'],investor:['B','VOI','OPP'],passport:['C','V','T'],planb:['A','AB','AD'],stay:['VOI','ASSET','TIME'],base:['A','AB','AD'],legacy:['C','AC','V'],capital:['B','VOI','OPP','L','M']};
-var WROWS={paper:['TIME'],rules:['T'],presence:['TIME'],trust:['ASSET'],slow:['C','V'],dual:['DUAL'],unsure:['AB'],tied:['K','O','P'],fees:['Q'],blind:['ASSET'],target:['L','M'],far:['TIME'],same:['ASSET'],time:['TIME']};
-var PROWS={worth:['OPP'],much:['K','OPP'],how:['ASSET']};
+var WROWS={paper:['TIME'],wait:['T'],presence:['TIME'],trust:['ASSET'],short:['C','V'],nothing:['ASSET'],idle:['O','P'],number:['L','M'],opaque:['ASSET'],onecountry:['ASSET'],strange:['TIME'],rush:['TIME']};
+var PROWS={worth:['OPP'],much:['OPP','Q'],how:['ASSET']};
 function rowIds(s,r){
   var ids=(BRANCH_ROWS[s.intent]||BRANCH_ROWS.visa).slice();
   if(s.inv1==='growth'||s.inv1==='steady')ids.push('L','M');
@@ -903,7 +903,7 @@ function brief(s){
    'DA GAMA ITINERARY. Ref '+s.code,'Introduced by Valence Growth Partners. '+when+' IST','',
    'LEAD','Result: '+r.route+'   Fit '+r.fit+'/100   Readiness '+r.readiness+'/100','Next step chosen: '+ct,
    'Source: '+s.source+'   Completed in '+(s.elapsed!=null?Math.round(s.elapsed/1000):'n/a')+' s','',
-   'WHAT THEY IMAGINE (first tap)',Bn.n+' ('+(label('root',s.entry)||'n/a')+')','Key motivator: '+(km||'not reached')+'   Also drawn by: '+MOT[r.motive],'Could hold them back: '+(label(WORRYNODE[s.intent],worryOf(s))||'not asked'),'Reaction to the price: '+(label('price',s.price)||'not asked'),'Flags: '+(fl.join('; ')||'none'),'',
+   'WHAT THEY IMAGINE (first tap)',Bn.n+' ('+(label('root',s.entry)||'n/a')+')','Key motivator: '+(km||'not reached')+'   Also drawn by: '+MOT[r.motive],'Tired of: '+(label(WORRYNODE[s.intent],worryOf(s))||'not asked'),'Asked to see first: '+(label('price',s.price)||'not asked'),'Flags: '+(fl.join('; ')||'none'),'',
    'VALUE SHOWN TO THEM (what the itinerary led with)',readLine(lensOrder(s))+'  ['+lensOrder(s).slice(0,3).join(', ')+']','',
    'PREPARED FOR THE CALL',prep(s).map(function(x){return '  - '+x.h+': '+x.p}).join('\n'),'',
    'THE PATH THEY TOOK',path,'',
@@ -937,7 +937,7 @@ function showVisual(k){
   if(!IMG[k]||curLayer===k)return;
   var l=layerFor(k);
   if(curLayer)layers[curLayer].classList.remove('on');
-  requestAnimationFrame(function(){l.classList.add('on')});curLayer=k;cap.textContent=CAPS[k]||'';cap.style.display=CAPS[k]?'':'none';
+  (function(src){var im=new Image();im.src=src;var go=function(){requestAnimationFrame(function(){l.classList.add('on')})};(im.decode?im.decode().then(go,go):(im.onload=go))})(IMG[k]);curLayer=k;cap.textContent=CAPS[k]||'';cap.style.display=CAPS[k]?'':'none';
 }
 function paintRoute(){
   var ids=pathIds(S),n=ids.indexOf(cur)+1,total=ids.length;
@@ -1214,9 +1214,9 @@ var HEARD={
    planb:['You came to place capital safely abroad.','So we show where it sits, and what comes with it.']},
  st1:{harvest:['Harvest, and a blend of your own.','So we draw your year around the cellar.'],table:['Long lunches, and a cellar to match.','So we lead with the Clube and the table.'],together:['The family, all in one place.','So we plan the estate around everyone.'],quiet:['A week with nothing planned.','So we keep it unhurried.']},
  lg1:{study:['An education in Europe for the children.','So we show the schools, and each child’s route.'],choice:['The freedom for them to choose where to live.','So we are clear on what residence and Schengen do and do not give.'],passport:['A second passport, one day.','So we are straight about the road: residence first, citizenship a separate process.'],home:['A family place that stays yours.','So we lead with the estate and the years ahead.']},
- worry:{paper:['The paperwork worries you.','So we show who handles each step.'],rules:['Rules that could change.','So we say plainly what counsel can and cannot promise.'],presence:['Being there too often.','So we show exactly what the permit asks: about seven days a year on average.'],trust:['Trusting a fund you cannot judge.','So we lead with the regulator, the custodian, the auditor and the people.'],slow:['Ten years is a long time.','So we show what residence gives you along the way.'],dual:['Giving up a passport.','So counsel looks at your home country’s rules first.'],unsure:['They may not want it.','So we keep it as an option you can leave.'],tied:['Being tied up for eight years.','So we open with the term, the vote and the supported early exit.'],fees:['The fees.','So we show the whole waterfall, in one place.'],blind:['Not seeing where it goes.','So we show what the fund owns and who checks it.'],target:['Returns can fall short of target.','So we put the downside case next to the target.']},
- st2:{far:['The distance gives you pause.','So we plan the journey with you.'],same:['You would want some variety.','So the second week is an Editory hotel, in a city or by the coast.'],time:['Finding the weeks.','So we go through how they are booked.']},
- price:{ok:['The entry feels comfortable.','So we open with what the fund holds.'],worth:['You want to see what it brings.','So we show the whole of it, in one place.'],much:['The entry feels like a lot.','So we show where every euro goes, and say plainly what it asks.'],how:['You want to understand it first.','So we start with how the fund works.']},
+ worry:{paper:['You are tired of paperwork.','So we show who handles each step.'],wait:['You are tired of waiting.','So we show the timeline the brochure gives: about six months to a residence permit.'],presence:['You do not want to move there.','So we show what the permit asks: about seven days a year on average.'],trust:['You want to be able to check.','So we lead with the regulator, the custodian, the auditor and the people.'],nothing:['You want a place they can return to.','So we lead with the estate and the years ahead.'],short:['You want a start that lasts.','So we show residence now, and permanent residence from year five.'],idle:['You are tired of money that only waits.','So we show the stays, the wine and the Clube that come with it.'],number:['You want more than a figure on a statement.','So we show what the fund owns, and what you can visit.'],opaque:['You want to see what you own.','So we show what the fund owns and who checks it.'],onecountry:['You want to sit outside one country.','So we show where it sits, in euros, and under whom.']},
+ st2:{strange:['A new plan every year wears you out.','So the estate is the same each year, and the second week is a different Editory hotel.'],nothing:['You want something left to show.','So the stays come with an investment behind them.'],rush:['You want unhurried weeks.','So we keep the estate week open and slow.']},
+ price:{ok:['You are ready to talk it through.','So we open with what the fund holds.'],worth:['You want to see what it brings back each year.','So we show the whole of it, in one place.'],much:['You want to compare it with your other options.','So we show it side by side, with where every euro goes.'],how:['You want to see how the fund works.','So we start with how the fund works.']},
  inv1:{safe:['Capital, safe in real assets.','So we start with what the fund owns and who regulates it.'],steady:['A steady return.','So we put the target and the term side by side.'],spread:['Diversifying beyond one country.','So we show where it sits, in euros, and under whom.']},
  vis1:{mobility:['Freedom to travel.','So we lead with Schengen and the week a year.'],safe:['A safe place to land.','So we lead with the residence and the people on it.'],business:['A European base for business.','So we lead with travel, and the freedom to come and go.'],family:['Time in Europe, together.','So we lead with the stays and the family on one application.']},
  pas1:{travel:['Travel without limits.','So we explain what Schengen covers now, and what a passport adds later.'],security:['Security for the family.','So we show the residence now, and the long road after it.'],live:['The right to live in Europe.','So we are clear that residence is Portugal first, not all of the EU.']},
@@ -1419,17 +1419,19 @@ function prep(s){
   add(s.decide==='me'?2:0,'A direct call','Short, with the numbers first.');
   var wk=worryOf(s);
   add(wk==='paper'?5:0,'The paperwork, step by step','Who handles each stage, from legal documents to a bank account, and what you will be asked for.');
-  add(wk==='rules'?5:0,'What counsel can and cannot promise','How existing investors are treated if the rules change, in writing from counsel.');
+  add(wk==='wait'?5:0,'The timeline','From application to residence permit, as the brochure sets it out.');
   add(wk==='presence'?5:0,'What the permit asks of you','The stay requirement, year by year: about seven days a year on average.');
   add(wk==='trust'?6:0,'The people and the papers','The fund documents, the regulator, the custodian and auditor, and a video call with the team.');
-  add(wk==='fees'?6:0,'The full fee waterfall','Subscription, management and performance share, worked through on your amount.');
-  add(wk==='blind'?6:0,'What the fund owns','The estate, the hotel units, and who checks them, from the current investment memorandum.');
-  add(wk==='target'?6:0,'What happens below target','If the fund earns less than its target, in plain words.');
-  add(wk==='dual'?5:0,'Your passport, first','What a second citizenship means under your home country’s rules.');
-  add(s.st2==='time'?5:0,'How the weeks are booked','When the seven days at the estate and the seven at a hotel can be taken.');
-  add(s.st2==='far'?4:0,'The journey, planned','Flights and transfers are not included, so we plan them with you.');
-  add(s.price==='much'?5:0,'Where every euro goes','The entry, the fees and what is invested, on one page.');
-  add(s.price==='how'?5:0,'How the fund works','In plain words, before any number.');
+  add(wk==='short'?5:0,'Residence, year by year','What the permit gives you now, and what changes from year five.');
+  add(wk==='nothing'?5:0,'The estate and the stays','Where the family stays, and what the years ahead look like.');
+  add(wk==='idle'?6:0,'What comes with the fund','The stays, the wine and the Clube, alongside the return target.');
+  add(wk==='number'?6:0,'What you can visit','The estate and the hotel units the fund holds.');
+  add(wk==='opaque'?6:0,'What the fund owns','The estate, the hotel units, and who checks them, from the current investment memorandum.');
+  add(wk==='onecountry'?5:0,'Where it sits','Euro assets in a Portuguese fund, and what that means from your home country.');
+  add(s.st2==='strange'?4:0,'The two weeks, laid out','The estate week, and the hotels you could choose for the second.');
+  add(s.st2==='rush'?4:0,'How the weeks are booked','When the seven days at the estate and the seven at a hotel can be taken.');
+  add(s.price==='much'?5:0,'Beside your other options','The fund next to what you are comparing, and where every euro goes.');
+  add(s.price==='how'?5:0,'How the fund works','In plain words.');
   add(s.price==='worth'?5:0,'The whole of it, in one place','What €500,000 holds: the fund, the stays, the wine and the residence.');
   add(2,'The fund documents','The registered documents, before anything else.');
   I.sort(function(a,b){return b.w-a.w});return I.slice(0,4);
@@ -1472,8 +1474,8 @@ function planRows(s){
   var R=[],root=label('root',s.entry),km=label(KEYQ[s.intent],s[KEYQ[s.intent]]);
   R.push(['What you imagine',q2(root)+(km&&s.entry!=='look'?'. Most of all: '+q2(km)+'.':(km?'. What caught your eye: '+q2(label('lk1',s.lk1))+', and most of all '+q2(km)+'.':'.'))]);
   var wk=label(WORRYNODE[s.intent],worryOf(s));
-  if(wk&&wk!=='Nothing. I would use it')R.push(['What gives you pause',q2(wk)+'. We will answer it first.']);
-  var pr=label('price',s.price);if(pr)R.push(['The €500,000',q2(pr)+'.']);
+  if(wk&&wk!=='None of these')R.push(['What you are tired of',q2(wk)+'. We start there.']);
+  var pr=label('price',s.price);if(pr)R.push(['What you want to see first',q2(pr)+'.']);
   R.push(['Who is involved',famSay(s.fam).replace(/^you/,'You')+'. '+({me:'You decide alone.',couple:'You decide with your partner.',family:'The whole family decides.',advisor:'Your advisor weighs in.'}[s.decide]||'')]);
   return R;
 }
