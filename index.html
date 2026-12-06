@@ -1675,10 +1675,10 @@ function result(){
 
 /* film */
 var film=document.getElementById('film'),filmv=document.getElementById('filmv');
-/* ambient music: 10% volume, starts on first tap, mutable at all times */
+/* ambient music: 5% volume, starts on first tap, mutable at all times */
 var amb=document.getElementById('amb'),snd=document.getElementById('snd'),sndl=document.getElementById('sndl'),muted=false,ducked=false,EV=['click','pointerup','mouseup','touchend','keydown'];
 try{muted=localStorage.getItem('dg-mute')==='1'}catch(e){}
-amb.volume=.1;
+amb.volume=.05;
 function paintSnd(){var on=!amb.paused;snd.classList.toggle('mute',!on);snd.setAttribute('aria-pressed',on?'false':'true');snd.setAttribute('aria-label',on?'Mute music':'Play music');sndl.textContent=on?'Sound on':'Sound off'}
 function ambPlay(){if(muted||ducked)return;var p=amb.play();if(p&&p.catch)p.catch(function(){})}
 function ambStart(e){if(e&&snd.contains(e.target))return;ambPlay()}
