@@ -1391,7 +1391,7 @@ function flTrail(step){
   var at=FTR.indexOf(step);if(step==='who'||step==='done')return '';
   var items=FTR.filter(function(k,i){return FL[k]&&(at<0||i<at)});if(!items.length)return '';
   return '<div class="fl-tr">'+items.map(function(k){return '<button data-s="'+k+'" title="Change this answer">'+flLab(k,FL[k])+'</button>'}).join('')+'</div>'}
-function flHead(step,q,s,note){return flTrail(step)+(note?'<p class="noted fl-note">'+note+'</p>':'')+'<p class="fl-st">Step '+FLN[step]+' of 7</p><h2 class="q">'+q+'</h2>'+(s?'<p class="fs">'+s+'</p>':'')}
+function flHead(step,q,s,note){return flTrail(step)+(note?'<p class="noted fl-note">'+note+'</p>':'')+'<p class="fl-st">Step '+FLN[step]+' of 7</p><h2 class="q">'+q+'</h2>'}
 function flFoot(){return '<p class="fl-ft"><button class="back fl-back">Back</button></p>'}
 function fh(a,k){return Array.isArray(a)?a.indexOf(k)>-1:a===k}
 function flOpts(list,sel){return '<div class="opts">'+list.map(function(x){return '<button class="o'+(fh(sel,x[0])?' sel':'')+'" data-k="'+x[0]+'"><span>'+x[1]+'</span>'+CHECK+'</button>'}).join('')+'</div>'}
