@@ -285,6 +285,17 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
 .chip{padding:16px 18px;border-radius:2px;font:500 14px/1 var(--sans);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,background .2s,color .2s}
 .chip:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .chip.sel{background:var(--ink);color:var(--paper);box-shadow:none}
+.cl{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:13px;line-height:1.4;letter-spacing:.02em}
+.cl::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
+.vh .cl{text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.price .cl{color:var(--ink-2)}
+.pgx .cl{color:var(--wine);margin:0 0 4px}
+.fl .fl-cln{margin:0 0 22px;color:var(--wine)}
+.fl-f{margin-top:28px;max-width:440px}
+.fl-f label{display:block;margin-bottom:18px;font-size:13px;color:var(--ink-3)}
+.fl-f input{display:block;width:100%;margin-top:4px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font:300 22px/1.3 var(--serif);color:var(--ink);transition:border-color .2s;-webkit-appearance:none}
+.fl-f input::placeholder{color:rgba(27,25,22,.3)}
+.fl-f input:focus{outline:0;border-bottom-color:var(--ink)}
 .fl-tr{display:flex;flex-wrap:wrap;gap:6px;margin:-10px 0 26px}
 .fl-tr button{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 12px;border-radius:2px;font:400 12.5px/1.2 var(--sans);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,color .2s}
 .fl-tr button:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
@@ -303,6 +314,11 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
 .fl-led .lr.hl b{color:var(--wine)}
 .fl-led .fn{max-height:0;overflow:hidden;opacity:0;font-size:12px;color:var(--ink-3);transition:opacity .6s,max-height .6s}
 .fl-led .fn.on{max-height:30px;opacity:1;margin-top:6px}
+.pgx .tl{list-style:none;margin:8px 0 0;padding:0}
+.pgx .tl li{display:grid;grid-template-columns:150px 1fr;gap:6px 28px;padding:20px 0;border-top:1px solid var(--line)}
+.pgx .tl li:last-child{border-bottom:1px solid var(--line)}
+.pgx .tl b{font:300 23px/1.2 var(--serif);color:var(--ink)}
+.pgx .tl span{font-size:16px;line-height:1.6;color:var(--ink-2)}
 .pgx .tm{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin:8px 0 28px}
 .pgx .tm div{padding:18px 0;border-top:1px solid var(--line)}
 .pgx .tm b{display:block;font:300 23px/1.2 var(--serif)}
@@ -321,6 +337,7 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
   .fl .o{padding:20px 0}
   .fl-pr{margin-bottom:28px}
   .pgx .tm{grid-template-columns:1fr}
+  .pgx .tl li{grid-template-columns:1fr}
 }
 @media (max-width:760px){.sp,.sp.port{grid-template-columns:1fr}.sp.port .pic{order:0;justify-self:stretch;max-width:none}.places .tri{grid-template-columns:1fr 1fr}.places .tri figure:last-child{display:none}.hs-q{bottom:92px}.nb .logo{font-size:21px}.nb .go{padding:12px 16px}.nb .mn span{display:none}.hs{height:340vh}.price .dd .ppl2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.hs{height:auto}.hs-in{position:relative}}
@@ -1178,11 +1195,13 @@ function pageHTML(k){
   else if(k==='editory')b=hband('editory','The Editory Collection','Seven days each year at any Editory hotel.*')+
     pgx('The hotels','A collection of hotels with distinct atmospheres.','<p class="b">Each one embodies the local soul of its setting. The collection was founded in 2020 on four pillars: local, art, sustainability and hospitality. It is part of the Sonae Group, Portugal\'s largest private employer. Twelve hotels are open and two are under construction.</p>'+fx(['The Editory Riverside Santa Apolónia','Porto Palácio by The Editory','The Editory Artist Baixa','The Editory House Ribeira','The Editory Boulevard Aliados','The Editory Garden Baixa','Aqualuz Lagos by The Editory','The Editory By The Sea Ponta da Piedade','The Editory Residence Lagos','Flor de Sal by The Editory, Viana do Castelo','Troia Residence by The Editory'])+'<p class="legend fn" style="padding-left:0">* Travel not included.</p>');
   else if(k==='entry')b=sg('price');
-  else if(k==='program')b=hband('manor','The program','What you invest in, what comes with it, and who stands behind it.')+
-    pgx('What it is','A private fund that holds a wine estate and hotels.','<p class="b">Da Gama is a closed-end fund run by Magnify Capital Partners and registered with the Portuguese regulator, the CMVM. It invests in a wine estate in the Alentejo, an hour and forty minutes from Lisbon, and in hotel units for the Editory Collection.</p><p class="b">Investors put in a minimum of €500,000. Each year they return as guests, and their families may apply for Portuguese residence through the Golden Visa.</p>')+
+  else if(k==='program')b=hband('manor','The program','Everything about Da Gama, in one place: what you invest in, how it works, and the years ahead.')+
+    pgx('What it is','A private fund that holds a wine estate and hotels.','<p class="b">Da Gama is a closed-end fund run by Magnify Capital Partners and registered with the Portuguese regulator, the CMVM. It invests in a wine estate in the Alentejo, an hour and forty minutes from Lisbon, and in hotel units for the Editory Collection.</p><p class="b">Investors put in a minimum of €500,000. Each year they return as guests, and their families may apply for Portuguese residence through the Golden Visa.</p><p class="cl">'+CL+'</p>')+
     pgx('What comes with your investment','','<ul class="fx"><li>Seven days each year at the wine estate in the Alentejo.</li><li>Seven days each year at any Editory hotel.*</li><li>A hundred personalised bottles of wine each year, given to you.</li><li>A place at the Private Investors Clube, with a cellar, a lounge and a dining room.</li><li>Residence in Portugal with Schengen travel, for you, your partner, your children and dependent parents.</li></ul><p class="legend fn" style="padding-left:0;margin-top:12px">* Travel not included.</p>')+
+    pgx('How you invest','Four steps, with Magnify beside you.','<ol class="tl"><li><b>A call with Magnify</b><span>Your questions, the documents and the structure. Your advisor is welcome to join.</span></li><li><b>Your subscription</b><span>You invest €500,000 in the fund, with a 1% subscription fee. Your advisor or CA confirms the route for sending funds from India.</span></li><li><b>The paperwork</b><span>Magnify coordinates the legal documents and a Portuguese bank account.</span></li><li><b>The application</b><span>You and your dependants book the biometrics appointment together, as one family application.</span></li></ol>')+
+    pgx('The years ahead','From the application to the end of the term.','<ol class="tl"><li><b>Year 0</b><span>You apply. The authorities take about six months to give a biometrics date, and residence permits arrive within four months of the interview. Your residence starts the day the card is issued.</span></li><li><b>Years 1 and 2</b><span>The first permit is valid for 2 years and asks for 14 days in Portugal in total. Each year you also have seven days at the estate, seven at an Editory hotel* and a hundred bottles.</span></li><li><b>Years 3 to 5</b><span>The permit is renewed for 2 more years, with 21 days in Portugal across the three years. The stays, the bottles and the Clube continue.</span></li><li><b>After year 5</b><span>You choose how to continue: keep the temporary permit, or apply for permanent residence. Citizenship is a separate application, after about ten years for most nationalities, India included.</span></li><li><b>Year 8</b><span>The fund\'s term ends. Investors can vote to extend it by 2 years, once or more. Early exit is possible with Magnify\'s support, and is not guaranteed.</span></li></ol><p class="legend fn" style="padding-left:0;margin-top:12px">* Travel not included. Stay requirements are set by the Portuguese authorities and confirmed by Magnify\'s lawyers.</p>')+
     pgx('The investment','The terms, plainly.','<ul class="fx"><li>Minimum investment: €500,000.</li><li>Term: 8 years. Investors can vote to extend it by 2.</li><li>Target return: about 6% a year. It is a target and can be missed. Capital is at risk.</li><li>Fees: a 1% subscription fee and 1.5% a year on subscribed capital, plus a performance share above a 3% hurdle.</li><li>Early exit: Magnify supports it and does not guarantee it.</li><li>Legal and visa costs are separate.</li></ul>')+
-    pgx('The residence','One application for the family.','<p class="b">The fund qualifies for Portugal\'s residence-by-investment route, with two legal opinions on eligibility. The permit covers you, your partner, your children and dependent parents, and asks for about seven days a year in Portugal, on average.</p><p class="b">Citizenship is a separate application, about ten years on for most. Magnify coordinates the paperwork, from legal documents to a bank account.</p>')+
+    pgx('The residence','One application for the family.','<p class="b">The fund qualifies for Portugal\'s residence-by-investment route, with two legal opinions on eligibility. The permit covers you, your partner, your children and dependent parents, and asks for about seven days a year in Portugal, on average.</p><p class="b">Citizenship is a separate application. Magnify coordinates the paperwork, from legal documents to a bank account.</p>')+
     pgx('The team','The people behind the fund.','<div class="tm"><div><b>António Vieira da Silva</b><span>Chairman and founder</span></div><div><b>João Barata</b><span>Founder and board director</span></div><div><b>Pedro Ortigão Correia</b><span>Board member</span></div><div><b>Joaquim Chambel</b><span>Board member</span></div></div><p class="b">Magnify Capital Partners is a team with experience managing funds totalling over €1.3 billion. The custodian is Bison Bank, the auditor is BDO and the regulator is the CMVM. You can meet the team by video before you decide.</p><button class="bj" data-bj>Reserve a call '+ARROW+'</button>')+
     pgx('The hotels','The Editory Collection.','<p class="b">A collection of hotels with distinct atmospheres, each one embodying the local soul of its setting. It was founded in 2020 and is part of the Sonae Group, Portugal\'s largest private employer. Twelve hotels are open and two are under construction.</p>'+fx(['The Editory Riverside Santa Apolónia','Porto Palácio by The Editory','The Editory Artist Baixa','The Editory House Ribeira','The Editory Boulevard Aliados','The Editory Garden Baixa','Aqualuz Lagos by The Editory','The Editory By The Sea Ponta da Piedade','The Editory Residence Lagos','Flor de Sal by The Editory, Viana do Castelo','Troia Residence by The Editory'])+'<p class="legend fn" style="padding-left:0;margin-top:12px">This page is an introduction, not advice or an offer. Targets are not guarantees.</p>');
   else if(k==='memories')b=ALBUM;
@@ -1193,7 +1212,7 @@ function openPage(k){cur='pg:'+k;try{history.pushState({pg:k},'','#/'+k)}catch(e
 window.addEventListener('popstate',function(e){var k=e.state&&e.state.pg;if(e.state&&e.state.fl){flowNew();cur='flow'}else cur=k?'pg:'+k:'home';render()});
 function homeHTML(){
   var html=
-  '<section class="vh dark" id="vh"><video class="vp" src="media/hero.mp4?v=6" poster="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="vt"><p class="vh1">Portugal, your new home.</p><p class="vs">Golden Visa residence for the whole family, with a wine estate and the Editory hotels to return to.*</p><button class="bj" data-bj>Reserve '+ARROW+'</button></div><div class="vl">Da Gama &middot; Alentejo, Portugal<span>Fund managed by Magnify Capital Partners</span><span class="fp">* Travel not included.</span></div><div class="vr">Scroll</div></section>'+
+  '<section class="vh dark" id="vh"><video class="vp" src="media/hero.mp4?v=6" poster="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="vt"><p class="vh1">Portugal, your new home.</p><p class="vs">Golden Visa residence for the whole family, with a wine estate and the Editory hotels to return to.*</p><button class="bj" data-bj>Reserve '+ARROW+'</button><p class="cl">'+CL+'</p></div><div class="vl">Da Gama &middot; Alentejo, Portugal<span>Fund managed by Magnify Capital Partners</span><span class="fp">* Travel not included.</span></div><div class="vr">Scroll</div></section>'+
   '<section class="open"><div class="in"><h1 class="reveal">Return each year to the Alentejo.</h1><div class="rt reveal"><p>Da Gama is a wine estate in the Alentejo and the hotels of the Editory Collection, held in a single private fund. Each year, investors return as guests for seven days at each. Their families may apply for Portuguese residence through the Golden Visa.</p><button class="bj" data-bj>Reserve '+ARROW+'</button><small class="hs-sm" style="color:var(--ink-2);text-shadow:none">A few questions, under a minute.</small></div></div></section>'+
   '<section class="hs dark" id="hs"><div class="hs-in"><div class="hs-img">'+HS.map(function(h){return '<img src="'+IMG[h[0]]+'" alt="" decoding="async" style="object-position:'+(POS[h[0]]||'center')+'">'}).join('')+'</div>'+
     '<div class="hs-q" style="opacity:0"><p></p><button class="bj" data-bj>Reserve '+ARROW+'</button></div>'+
@@ -1206,7 +1225,7 @@ function homeHTML(){
   '<section class="hb2 slim dark" id="memories"><img src="img/graded/stills/tables.jpg" alt="" decoding="async" style="object-position:center 55%"><div class="t"><h2 class="reveal">The memories you will make here.</h2><button class="bj reveal" data-pg="memories">See the collection '+ARROW+'</button></div></section>'+
   '<section class="gap" aria-hidden="true"></section>'+
   hband('manor','Residence in Portugal, for the whole family.','A Portuguese residence permit with Schengen travel, for the whole family. It needs about seven days each year in Portugal, on average.','family','Eligible to apply for citizenship after about ten years.')+
-  '<section class="price" id="price"><div class="wrap"><p class="kick reveal">The entry</p><div class="big reveal">€500,000</div><p class="sub reveal">You invest €500,000 in a single private fund. The stays, the wine and the route to residence come with your investment. Legal and visa costs are separate.</p><div style="margin-top:48px">'+
+  '<section class="price" id="price"><div class="wrap"><p class="kick reveal">The entry</p><div class="big reveal">€500,000</div><p class="sub reveal">You invest €500,000 in a single private fund. The stays, the wine and the route to residence come with your investment. Legal and visa costs are separate.</p><p class="cl reveal" style="margin-top:18px">'+CL+'</p><div style="margin-top:48px">'+
     '<details><summary>How the fund works</summary><div class="dd"><p>Da Gama is a closed-end fund run by Magnify Capital Partners and registered with the Portuguese regulator, the CMVM. It invests in a wine estate in the Alentejo and in hotel units for the Editory Collection.</p><p>The term is 8 years, and investors can vote to extend it by 2. The target return is about 6% a year. It can be missed, and your capital is at risk.</p></div></details>'+
     '<details><summary>What it comes with</summary><div class="dd"><p>Seven days a year at the wine estate and seven at an Editory hotel*. Each year, a hundred personalised bottles of wine are given to you. A place at the Private Investors Clube, with a cellar and a lounge, plus a dining room.</p><p>The estate is still being built out, with 12 suites and 6 apartments planned.</p><p class="fn">* Travel not included.</p></div></details>'+
     '<details><summary>The Golden Visa</summary><div class="dd"><p>The fund qualifies for Portugal\'s residence-by-investment route, with two legal opinions on eligibility. The residence permit covers you, your partner, your children and dependent parents.</p><p>It needs about seven days a year in Portugal, on average. Citizenship is a separate application, about ten years on for most. Magnify coordinates the paperwork, from legal documents to a bank account.</p></div></details>'+
@@ -1214,7 +1233,7 @@ function homeHTML(){
     '<details><summary>The costs</summary><div class="dd"><p>A 1% subscription fee and a 1.5% annual management fee on subscribed capital, plus a performance share above a 3% hurdle, set out in the fund documents. Legal and visa costs are separate.</p></div></details>'+
     '<details><summary>The risks</summary><div class="dd"><p>Capital is at risk. The 6% is a target and can be missed. Magnify supports early exits and does not guarantee them. This page is an introduction, not advice or an offer.</p></div></details>'+
   '</div></div></section>'+
-  '<section class="begin dark" id="begin"><img src="'+IMG.sunset+'" alt="" decoding="async"><div class="t"><h2>An invitation to Portugal.</h2><p>Seven days at the estate and seven at an Editory hotel, every year. A hundred bottles of wine, and Golden Visa residence for the whole family.</p><button class="wbtn" data-bj>Reserve '+ARROW+'</button></div></section>'+
+  '<section class="begin dark" id="begin"><img src="'+IMG.sunset+'" alt="" decoding="async"><div class="t"><h2>An invitation to Portugal.</h2><p>Seven days at the estate and seven at an Editory hotel, every year. A hundred bottles of wine, and Golden Visa residence for the whole family.</p><p class="cl">'+CL+'</p><button class="wbtn" data-bj>Reserve '+ARROW+'</button></div></section>'+
   '<p class="hfoot">Introduced by Valence Growth Partners. Internal review build. Targets are not guarantees. Photography and video &copy; Magnify Partners and other owners, used for internal review only.</p>';
   return html;
 }
@@ -1258,6 +1277,7 @@ function wire(){
 var FL=null;
 var FLN={who:1,why:2,dig:3,stand:4,lad:4,talk:5,sure:6,ans:6,when:7};
 var FTR=['who','why','dig','stand'];
+var CL='Half of this cohort is already reserved. We close soon.';
 var FLI={who:'family',mob:'manor',land:'arch',edu:'library',stay:'tables',ret:'sunset',wk:'tables',rs:'manor',lp:'arch',tm:'hall'};
 var FQ={
  who:{q:'Who is Da Gama for?',s:'Residence covers the whole family, so this shapes everything after it.',o:[['solo','Just me'],['couple','Me and my partner'],['kids','Our family, with children'],['gen','Our family, parents included']]},
@@ -1296,14 +1316,14 @@ var FA={
  who:function(){return ['Who runs the fund','Magnify Capital Partners, registered with the CMVM, with Bison Bank as custodian and BDO as auditor. The board is António Vieira da Silva, João Barata, Pedro Ortigão Correia and Joaquim Chambel.','You can meet the team by video before you decide.']},
  stays:function(){return ['How the stays work','Seven days a year at the Alentejo estate and seven at any Editory hotel*, plus a hundred personalised bottles given to you each year.','The Private Investors Clube gathers fellow investors at the estate, with a cellar, a lounge and a dining room.']}
 };
-function flowNew(){FL={who:null,why:null,dig:null,note:'',stand:null,lad:[],li:0,valued:[],talk:[],sure:[],via:null,day:null,slot:null,step:'who',hist:[],code:'DG-'+Math.floor(1000+Math.random()*9000)}}
+function flowNew(){FL={name:'',phone:'',email:'',who:null,why:null,dig:null,note:'',stand:null,lad:[],li:0,valued:[],talk:[],sure:[],via:null,day:null,slot:null,step:'who',hist:[],code:'DG-'+Math.floor(1000+Math.random()*9000)}}
 function flowStart(){flowNew();try{history.pushState({fl:1},'','#/reserve')}catch(e){}cur='flow';render()}
 function openHome(){cur='home';try{history.pushState({},'','#/')}catch(e){}render()}
 function flowRender(){
   if(!FL)flowNew();
   setPage();bindNav();document.getElementById('nb').classList.add('solid','inflow');
   var keys=['family','manor','arch','library','tables','sunset','estate','hall','lobby','window'];
-  view.innerHTML='<div class="fl"><div class="fl-l"><div class="fl-pr" id="flpr">'+[1,2,3,4,5,6,7].map(function(){return '<i></i>'}).join('')+'</div><div id="flbody"></div></div>'+
+  view.innerHTML='<div class="fl"><div class="fl-l"><p class="cl fl-cln">'+CL+'</p><div class="fl-pr" id="flpr">'+[1,2,3,4,5,6,7].map(function(){return '<i></i>'}).join('')+'</div><div id="flbody"></div></div>'+
    '<div class="fl-r"><div class="fl-img" id="flimg">'+keys.map(function(k){return '<img data-k="'+k+'" alt="" decoding="async" style="object-position:'+(POS[k]||'center')+'">'}).join('')+'<div class="fl-led" id="flled"></div></div></div></div>';
   view.querySelector('.fl-img').dataset.cur='';
   flowShow(FL.step);
@@ -1392,42 +1412,33 @@ function flAnswers(){
   n.querySelector('#flnx').onclick=function(){flowGo(flNext('ans'))};
   return n;
 }
-function flDays(){var out=[],d=new Date();while(out.length<5){d.setDate(d.getDate()+1);var w=d.getDay();if(w===0||w===6)continue;var l=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});out.push([l,l])}return out}
-var FVIA=[['Video call with the team','Video call with the team'],['Phone call','Phone call'],['WhatsApp call','WhatsApp call']];
-var FSLOT=['12:00','14:00','16:00','18:00','20:00'].map(function(t){return [t,t]});
-function flGroup(lab,key,list){return '<p class="fl-gl">'+lab+'</p><div class="chips" data-key="'+key+'">'+list.map(function(x){return '<button class="chip'+(FL[key]===x[0]?' sel':'')+'" data-k="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
 function flWhen(){
-  var n=el(flHead('when','Choose a time with Magnify.','Your first conversation is with the Da Gama team. Nothing is committed on the call.')+
-   flGroup('How','via',FVIA)+flGroup('Day','day',flDays())+flGroup('Time, India time','slot',FSLOT)+
-   '<div class="fl-act"><button class="btn" id="flnx">Request this call '+ARROW+'</button></div>'+flFoot());
-  var btn=n.querySelector('#flnx');function upd(){btn.disabled=!(FL.via&&FL.day&&FL.slot)}upd();
-  n.querySelectorAll('.chips').forEach(function(g){g.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){FL[g.dataset.key]=c.dataset.k;g.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('sel',x===c)});upd()}})});
-  btn.onclick=function(){flowGo('done')};
+  var n=el(flHead('when','Where should Magnify reach you?','Leave a number, an email, or both. The Magnify team will be in touch with you.')+
+   '<form class="fl-f" id="flf" novalidate><label>Your name<input id="fln1" type="text" autocomplete="name" placeholder="Full name"></label>'+
+   '<label>Phone or WhatsApp<input id="fln2" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91"></label>'+
+   '<label>Email<input id="fln3" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>'+
+   '<div class="fl-act"><button class="btn" id="flnx" type="submit">Reserve my place '+ARROW+'</button></div></form>'+
+   '<p class="fine">Your details go only to the Magnify team, to arrange your call.</p>'+flFoot());
+  var f=n.querySelector('#flf'),a1=n.querySelector('#fln1'),a2=n.querySelector('#fln2'),a3=n.querySelector('#fln3'),btn=n.querySelector('#flnx');
+  a1.value=FL.name||'';a2.value=FL.phone||'';a3.value=FL.email||'';
+  function ok(){FL.name=a1.value.trim();FL.phone=a2.value.trim();FL.email=a3.value.trim();
+    return FL.name.length>1&&(FL.phone.replace(/\D/g,'').length>=7||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(FL.email))}
+  function upd(){btn.disabled=!ok()}
+  [a1,a2,a3].forEach(function(i){i.oninput=upd});upd();
+  f.onsubmit=function(e){e.preventDefault();if(ok())flowGo('done')};
   return n;
 }
 function flLab(q,k){var r='',l=q==='dig'?(FD[FL.why]||FD.mob).o:(q==='sure'?flQ('sure').o:FQ[q].o);l.forEach(function(x){if(x[0]===k)r=x[1]});return r}
-function flBrief(){
-  var L=[];
-  L.push('Hello Magnify, I would like a call about Da Gama. Reference '+FL.code+'.');
-  L.push('For: '+flLab('who',FL.who));
-  L.push('Matters most: '+flLab('why',FL.why));
-  L.push('In particular: '+flLab('dig',FL.dig));
-  L.push('Where they are: '+flLab('stand',FL.stand));
-  if(FL.valued.length)L.push('Responded to: '+FL.valued.map(function(k){return {wk:'the yearly stays and wine',rs:'residence for the family',lp:'a second home base',tm:'the team and the structure'}[k]}).join(', '));
-  L.push('On the call: '+FL.talk.map(function(k){return flLab('talk',k).toLowerCase()}).join(', '));
-  L.push('To cover first: '+FL.sure.map(function(k){return flLab('sure',k).toLowerCase()}).join(', '));
-  L.push('Preferred: '+FL.via+', '+FL.day+', '+FL.slot+' India time.');
-  return L.join('\n');
-}
 function flDone(){
-  var rows=[['For',flLab('who',FL.who)],['Matters most',flLab('why',FL.why)+', '+flLab('dig',FL.dig).toLowerCase()],['On the call',FL.talk.map(function(k){return flLab('talk',k)}).join(', ')],['To cover first',FL.sure.map(function(k){return flLab('sure',k)}).join(', ')],['When',FL.via+', '+FL.day+', '+FL.slot+' India time']];
-  var n=el('<p class="fl-st">Requested</p><h2 class="q">Your call is requested.</h2><p class="fs">Your reference is '+FL.code+'. Send it to Magnify on WhatsApp so they have your answers and your number.</p>'+
+  var first=(FL.name||'').split(' ')[0];
+  var reach=[FL.phone,FL.email].filter(Boolean).join(' and ');
+  var rows=[['For',flLab('who',FL.who)],['Matters most',flLab('why',FL.why)+': '+flLab('dig',FL.dig)],['On the call',FL.talk.map(function(k){return flLab('talk',k)}).join(', ')],['To cover first',FL.sure.map(function(k){return flLab('sure',k)}).join(', ')],['Reaching you at',reach]];
+  var n=el('<p class="fl-st">Requested</p><h2 class="q">Thank you'+(first?', '+first:'')+'. Your place is requested.</h2><p class="fs">The Magnify team will be in touch with you. Thank you for your interest in Da Gama.</p>'+
    '<div class="plan">'+rows.map(function(r){return '<div><small>'+r[0]+'</small><p>'+r[1]+'</p></div>'}).join('')+'</div>'+
-   '<div class="fl-act"><a class="btn" id="flwa" target="_blank" rel="noopener">Send to Magnify on WhatsApp '+ARROW+'</a><button class="btn line" id="flcp">Copy the brief</button></div>'+
-   '<p class="fine">Magnify confirms the time with you. An introduction, not advice or an offer. Capital is at risk, and targets are not guarantees.</p>');
-  var msg=flBrief();n.querySelector('#flwa').href='https://wa.me/?text='+encodeURIComponent(msg);
-  var cp=n.querySelector('#flcp');cp.onclick=function(){function ok(){cp.textContent='Copied'}
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(ok,ok);else ok()};
+   '<p class="cl fl-cln">'+CL+'</p>'+
+   '<div class="fl-act"><button class="btn line" id="flpg">Read the program '+ARROW+'</button></div>'+
+   '<p class="fine">Your reference is '+FL.code+'. An introduction, not advice or an offer. Capital is at risk, and targets are not guarantees.</p>');
+  n.querySelector('#flpg').onclick=function(){openPage('program')};
   return n;
 }
 function flImg(k){
