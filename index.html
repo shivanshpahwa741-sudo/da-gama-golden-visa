@@ -145,6 +145,8 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
 .vh video,.vh .vp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.46),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 60%,rgba(0,0,0,.52));pointer-events:none}
 .vh video{animation:vz 24s ease-out both}@keyframes vz{from{transform:scale(1)}to{transform:scale(1.08)}}
+.vh{background:#111 url(img/graded/stills/palace-a.jpg) center/cover no-repeat}
+.vh video.vp{opacity:0;transition:opacity .9s}.vh video.vp.on{opacity:1}
 .vh .vl{position:absolute;left:var(--pad);bottom:34px;z-index:3;font-size:13px;letter-spacing:.02em}
 .vh .vl span{display:block;margin-top:6px;font-size:12px;opacity:.8}
 .vh .vr{position:absolute;right:var(--pad);bottom:34px;z-index:3;font-size:13px}
@@ -1070,7 +1072,7 @@ function home(){
   view.onscroll=null;view.innerHTML='';stage.setAttribute('data-s','home');back.hidden=true;dock.classList.remove('on');
   var nb=document.getElementById('nb'),menu=document.getElementById('menu');
   var html=
-  '<section class="vh dark" id="vh"><video class="vp" src="media/hero.mp4" poster="img/graded/stills/palace-a.jpg" autoplay muted loop playsinline preload="auto"></video><div class="vl">Da Gama &middot; Alentejo, Portugal<span>Fund managed by Magnify Capital Partners</span></div><div class="vr">Scroll</div></section>'+
+  '<section class="vh dark" id="vh"><video class="vp" src="media/hero.mp4?v=2" autoplay muted loop playsinline preload="auto"></video><div class="vl">Da Gama &middot; Alentejo, Portugal<span>Fund managed by Magnify Capital Partners</span></div><div class="vr">Scroll</div></section>'+
   '<section class="sld" id="sld"><div class="pin"><div class="trk"><figure><img src="img/graded/stills/palace-a.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>The estate, Alentejo</figcaption></figure><figure><img src="img/graded/stills/tables.jpg" width="968" height="1600" alt="" decoding="async"><figcaption>Dinner among the vines</figcaption></figure><figure><img src="img/graded/stills/palace-b.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>The estate, Alentejo</figcaption></figure><figure><img src="img/graded/stills/whitehouse.jpg" width="736" height="1097" alt="" decoding="async"><figcaption>Alentejo</figcaption></figure><figure><img src="img/graded/stills/arch.jpg" width="760" height="1140" alt="" decoding="async"><figcaption>The Alentejo, from a doorway</figcaption></figure><figure><img src="img/graded/brochure/vineyard.jpg" width="2400" height="1350" alt="" decoding="async"><figcaption>The vineyard</figcaption></figure><figure><img src="img/graded/stills/deckchairs.jpg" width="1080" height="1321" alt="" decoding="async"><figcaption>An evening in the hills</figcaption></figure><figure><img src="img/graded/stills/corkoak.jpg" width="564" height="846" alt="" decoding="async"><figcaption>Cork oak, Alentejo</figcaption></figure><figure><img src="img/graded/stills/lisbon-flag.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>Lisbon</figcaption></figure><figure><img src="img/graded/stills/farmhouse.jpg" width="933" height="1160" alt="" decoding="async"><figcaption>The Alentejo plain</figcaption></figure><figure><img src="img/graded/stills/barn.jpg" width="1200" height="1600" alt="" decoding="async"><figcaption>Alentejo, late light</figcaption></figure></div><div class="meta"><span id="sldn">01 / 11</span><span class="fn">* Travel not included. Photography is illustrative of Portugal and the estate.</span></div></div></section>'+
   '<section class="open"><div class="in"><h1 class="reveal">Return each year to the Alentejo.</h1><div class="rt reveal"><p>Da Gama is a wine estate in the Alentejo and the hotels of the Editory Collection, held in a single private fund. Each year, investors return as guests for seven days at each. Their families may apply for Portuguese residence through the Golden Visa.</p><button class="bj" data-bj>Reserve '+ARROW+'</button><small class="hs-sm" style="color:var(--ink-2);text-shadow:none">A few questions, under a minute.</small></div></div></section>'+
   '<section class="hs dark" id="hs"><div class="hs-in"><div class="hs-img">'+HS.map(function(h){return '<img src="'+IMG[h[0]]+'" alt="" decoding="async" style="object-position:'+(POS[h[0]]||'center')+'">'}).join('')+'</div>'+
@@ -1092,6 +1094,13 @@ function home(){
   '<section class="begin dark" id="begin"><img src="'+IMG.sunset+'" alt="" decoding="async"><div class="t"><h2>Reserve.</h2><p>A few questions, then a conversation with Magnify.</p><button class="wbtn" data-bj>Reserve '+ARROW+'</button></div></section>'+
   '<p class="hfoot">Introduced by Valence Growth Partners. Internal review build. Targets are not guarantees. Photography and video &copy; Magnify Partners and other owners, used for internal review only.</p>';
   view.innerHTML=html;view.scrollTop=0;
+  (function(){var hv=view.querySelector('.vp');if(!hv)return;hv.muted=true;hv.defaultMuted=true;
+    function pl(){var p=hv.play();if(p&&p.catch)p.catch(function(){})}
+    hv.addEventListener('playing',function(){hv.classList.add('on')});
+    hv.addEventListener('canplay',pl);pl();
+    ['click','touchend','keydown','scroll'].forEach(function(t){document.addEventListener(t,function f(){if(hv.paused)pl();document.removeEventListener(t,f,true)},true)});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&hv.paused&&document.body.contains(hv))pl()});
+  })();
   (function(){var sec=view.querySelector('#sld');if(!sec)return;var trk=sec.querySelector('.trk'),figs=trk.querySelectorAll('figure'),n=figs.length,num=sec.querySelector('#sldn'),dist=0;
     function size(){var w=trk.scrollWidth,vw=view.clientWidth,vh=view.clientHeight;dist=Math.max(0,w-vw);sec.style.height=(dist+vh)+'px';window.__sldM()}
     window.__sldM=function(){var r=sec.getBoundingClientRect(),tot=Math.max(1,sec.offsetHeight-view.clientHeight),p=Math.max(0,Math.min(1,-(r.top-view.getBoundingClientRect().top)/tot));trk.style.transform='translate3d('+(-dist*p)+'px,0,0)';num.textContent=('0'+(Math.round(p*(n-1))+1)).slice(-2)+' / '+('0'+n).slice(-2)};
