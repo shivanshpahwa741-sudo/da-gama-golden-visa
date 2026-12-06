@@ -1676,14 +1676,16 @@ function result(){
 /* film */
 var film=document.getElementById('film'),filmv=document.getElementById('filmv');
 /* ambient music: 10% volume, starts on first tap, mutable at all times */
-var amb=document.getElementById('amb'),snd=document.getElementById('snd'),sndl=document.getElementById('sndl'),muted=false,ducked=false;
+var amb=document.getElementById('amb'),snd=document.getElementById('snd'),sndl=document.getElementById('sndl'),muted=false,ducked=false,EV=['click','pointerup','mouseup','touchend','keydown'];
 try{muted=localStorage.getItem('dg-mute')==='1'}catch(e){}
 amb.volume=.1;
-function paintSnd(){snd.classList.toggle('mute',muted);snd.setAttribute('aria-pressed',muted?'true':'false');snd.setAttribute('aria-label',muted?'Unmute music':'Mute music');sndl.textContent=muted?'Sound off':'Sound on'}
+function paintSnd(){var on=!amb.paused;snd.classList.toggle('mute',!on);snd.setAttribute('aria-pressed',on?'false':'true');snd.setAttribute('aria-label',on?'Mute music':'Play music');sndl.textContent=on?'Sound on':'Sound off'}
 function ambPlay(){if(muted||ducked)return;var p=amb.play();if(p&&p.catch)p.catch(function(){})}
-function ambStart(){if(!muted&&amb.paused)ambPlay();if(!amb.paused){['pointerdown','keydown','touchend'].forEach(function(t){document.removeEventListener(t,ambStart,true)})}}
-['pointerdown','keydown','touchend'].forEach(function(t){document.addEventListener(t,ambStart,true)});
-snd.onclick=function(e){e.stopPropagation();muted=!muted;try{localStorage.setItem('dg-mute',muted?'1':'0')}catch(x){}paintSnd();if(muted)amb.pause();else ambPlay()};
+function ambStart(e){if(e&&snd.contains(e.target))return;ambPlay()}
+amb.addEventListener('playing',function(){EV.forEach(function(t){document.removeEventListener(t,ambStart,true)});paintSnd()});
+amb.addEventListener('pause',paintSnd);amb.addEventListener('play',paintSnd);
+EV.forEach(function(t){document.addEventListener(t,ambStart,true)});
+snd.onclick=function(e){e.stopPropagation();if(amb.paused){muted=false;ducked=false;try{localStorage.setItem('dg-mute','0')}catch(x){}var p=amb.play();if(p&&p.catch)p.catch(function(){})}else{muted=true;try{localStorage.setItem('dg-mute','1')}catch(x){}amb.pause()}};
 filmv.addEventListener('play',function(){ducked=true;amb.pause()});
 film.addEventListener('close',function(){ducked=false;ambPlay()});
 paintSnd();
