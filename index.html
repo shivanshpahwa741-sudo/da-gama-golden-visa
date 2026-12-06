@@ -226,8 +226,21 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
 .hb2.slim::after{background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.62) 45%,rgba(0,0,0,.14) 80%)}
 .hb2.slim .t{text-shadow:0 1px 18px rgba(0,0,0,.45)}
 .hb2.slim{height:clamp(420px,78vh,780px)}
-.hb2.mem{height:100vh;height:100svh}
-.hb2.mem+.sld{margin-top:0}
+
+.mw{position:relative;background:var(--paper)}
+.mw .mp{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;background:var(--paper)}
+.mw .trk{display:flex;align-items:center;gap:clamp(10px,1.4vw,20px);width:max-content;will-change:transform}
+.mw figure{flex:0 0 auto;position:relative;margin:0;overflow:hidden;background:#111;height:clamp(300px,58vh,600px);will-change:transform,opacity}
+.mw figure img{height:100%;width:auto;display:block}
+.mw figure:first-child img{width:100%;height:100%;object-fit:cover;object-position:center 55%;will-change:transform}
+.mw figure:first-child::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.66) 34%,rgba(0,0,0,.16) 70%,rgba(0,0,0,0));opacity:var(--cv,1);pointer-events:none}
+.mw figcaption{position:absolute;left:16px;bottom:14px;color:#fff;font-size:12px;text-shadow:0 1px 10px rgba(0,0,0,.6);z-index:1}
+.mw figure:first-child figcaption{opacity:var(--fc,0)}
+.mw .mt{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(36px,8vh,88px);z-index:3;max-width:980px;color:#fff;font-family:var(--serif);font-weight:300;font-size:clamp(34px,5.4vw,78px);line-height:1.06;letter-spacing:-.01em;pointer-events:none;will-change:transform,opacity;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.mw .meta{position:absolute;left:var(--pad);right:calc(var(--pad) + 52px);bottom:22px;font-size:12px;color:var(--ink-3);opacity:0}
+@media (max-width:760px){.mw figure{height:clamp(260px,52vh,420px)}}
+@media (prefers-reduced-motion:reduce){.mw figure{transition:none}}
+
 .hb2 .bj{color:#fff}
 .hb2 .nq{margin-top:26px;font-family:var(--serif);font-weight:300;font-size:clamp(20px,2vw,26px);opacity:.92}
 .hb2{position:relative;overflow:hidden;height:clamp(420px,92vh,900px);background:#111;color:#fff}
@@ -1216,6 +1229,7 @@ function heroMotion(){
 var PGS=['estate','cellar','residence','editory','entry','memories','program'];
 var PGT={estate:'The estate',cellar:'The cellar',residence:'Residence',editory:'Editory',entry:'The entry',memories:'The collection',program:'The Programme'};
 var ALBUMS='<section class="sld" id="sld"><div class="pin"><div class="trk"><figure><img src="img/graded/stills/palace-a.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>Arriving at the estate</figcaption></figure><figure><img src="img/graded/stills/tables.jpg" width="968" height="1600" alt="" decoding="async"><figcaption>A long table in the vines</figcaption></figure><figure><img src="img/graded/stills/palace-b.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>The palace, from the garden</figcaption></figure><figure><img src="img/graded/stills/whitehouse.jpg" width="736" height="1097" alt="" decoding="async"><figcaption>Whitewash and cork oak</figcaption></figure><figure><img src="img/graded/stills/arch.jpg" width="760" height="1140" alt="" decoding="async"><figcaption>The plain, through a doorway</figcaption></figure><figure><img src="img/graded/stills/window-p.jpg" width="680" height="1020" alt="" decoding="async"><figcaption>A blue window</figcaption></figure><figure><img src="img/graded/brochure/vineyard.jpg" width="2400" height="1350" alt="" decoding="async"><figcaption>The ancient vineyard</figcaption></figure><figure><img src="img/graded/stills/deckchairs.jpg" width="1080" height="1321" alt="" decoding="async"><figcaption>Evenings in the hills</figcaption></figure><figure><img src="img/graded/stills/corkoak.jpg" width="564" height="846" alt="" decoding="async"><figcaption>Under the cork oak</figcaption></figure><figure><img src="img/graded/stills/lisbon-flag.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>Lisbon, an hour and forty minutes away</figcaption></figure><figure><img src="img/graded/stills/farmhouse.jpg" width="933" height="1160" alt="" decoding="async"><figcaption>The Alentejo plain</figcaption></figure><figure><img src="img/graded/stills/barn.jpg" width="1200" height="1600" alt="" decoding="async"><figcaption>The last light</figcaption></figure></div><div class="meta"><span id="sldn">01 / 12</span></div></div></section>';
+var AFIGS='<figure><img src="img/graded/stills/tables.jpg" width="968" height="1600" alt="" decoding="async"><figcaption>A long table in the vines</figcaption></figure><figure><img src="img/graded/stills/palace-a.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>Arriving at the estate</figcaption></figure><figure><img src="img/graded/stills/palace-b.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>The palace, from the garden</figcaption></figure><figure><img src="img/graded/stills/whitehouse.jpg" width="736" height="1097" alt="" decoding="async"><figcaption>Whitewash and cork oak</figcaption></figure><figure><img src="img/graded/stills/arch.jpg" width="760" height="1140" alt="" decoding="async"><figcaption>The plain, through a doorway</figcaption></figure><figure><img src="img/graded/stills/window-p.jpg" width="680" height="1020" alt="" decoding="async"><figcaption>A blue window</figcaption></figure><figure><img src="img/graded/brochure/vineyard.jpg" width="2400" height="1350" alt="" decoding="async"><figcaption>The ancient vineyard</figcaption></figure><figure><img src="img/graded/stills/deckchairs.jpg" width="1080" height="1321" alt="" decoding="async"><figcaption>Evenings in the hills</figcaption></figure><figure><img src="img/graded/stills/corkoak.jpg" width="564" height="846" alt="" decoding="async"><figcaption>Under the cork oak</figcaption></figure><figure><img src="img/graded/stills/lisbon-flag.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>Lisbon, an hour and forty minutes away</figcaption></figure><figure><img src="img/graded/stills/farmhouse.jpg" width="933" height="1160" alt="" decoding="async"><figcaption>The Alentejo plain</figcaption></figure><figure><img src="img/graded/stills/barn.jpg" width="1200" height="1600" alt="" decoding="async"><figcaption>The last light</figcaption></figure>';
 var ALBUM='<section class="mh"><p class="lab">The collection</p><h2>The memories you will make here.</h2></section>'+ALBUMS;
 var SECX=null;
 function secx(){if(SECX)return SECX;var d=document.createElement('div');d.innerHTML=homeHTML();SECX={d:d};return SECX}
@@ -1276,7 +1290,7 @@ function homeHTML(){
   '<section class="places" id="hotels"><div class="hd reveal"><p class="lab">Editory</p><h2>A second week, by the water.</h2><p class="b">Seven days each year at an Editory hotel, in Lisbon, Porto, the Algarve, Madeira or the Azores.*</p>'+nudge('The Atlantic at Lagos, or the river at Porto.')+'</div>'+
     '<div class="tri"><figure class="reveal"><img src="'+IMG.lx_lisbon+'" alt="" decoding="async" style="object-position:'+(POS.lx_lisbon||'center')+'"><figcaption>Lisbon</figcaption></figure><figure class="reveal"><img src="'+IMG.lx_douro+'" alt="" decoding="async"><figcaption>Porto and the Douro</figcaption></figure><figure class="reveal"><img src="'+IMG.lx_algarve+'" alt="" decoding="async"><figcaption>The Algarve</figcaption></figure></div><p class="legend fn">* Travel not included. Photography is illustrative of Portugal and Editory hotels.</p></section>'+
   '<section class="gap" aria-hidden="true"></section>'+
-  '<section class="hb2 mem dark" id="memories"><img src="img/graded/stills/tables.jpg" alt="" decoding="async" style="object-position:center 55%"><div class="t"><h2>The memories you will make here.</h2></div></section>'+ALBUMS+
+  '<section class="mw dark" id="memories"><div class="mp"><div class="trk">'+AFIGS+'</div><h2 class="mt">The memories you will make here.</h2><div class="meta"><span id="mwn">01 / 12</span></div></div></section>'+
   '<section class="gap" aria-hidden="true"></section>'+
   hband('manor','Residence in Portugal, for the whole family.','A Portuguese residence permit with Schengen travel, for the whole family. It needs about seven days each year in Portugal, on average.','family','Eligible to apply for citizenship after about ten years.')+
   '<section class="price" id="price"><div class="wrap"><p class="kick reveal">The entry</p><div class="big reveal">€500,000</div><p class="sub reveal">You invest €500,000 in a single private fund. The stays, the wine and the route to residence come with your investment. Legal and visa costs are separate.</p><p class="cl reveal" style="margin-top:18px">'+CL+'</p><div style="margin-top:48px">'+
@@ -1314,12 +1328,35 @@ function wire(){
     trk.querySelectorAll('img').forEach(function(im){im.addEventListener('load',size)});
     window.__sldR=size;size();
   })();
+  (function(){var sec=view.querySelector('#memories.mw');if(!sec)return;var trk=sec.querySelector('.trk'),figs=Array.prototype.slice.call(trk.children),n=figs.length,f0=figs[0],im0=f0.querySelector('img'),mt=sec.querySelector('.mt'),meta=sec.querySelector('.meta'),num=sec.querySelector('#mwn'),M=0,H=0,fw=0,fh=0,pad=0;
+    function E(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+    function size(){var vw=view.clientWidth,vh=view.clientHeight;pad=parseFloat(getComputedStyle(sec).getPropertyValue('--pad'))||vw*.04;
+      var cs=getComputedStyle(trk);fh=Math.max(parseFloat(getComputedStyle(figs[1]).height)||300,1);
+      var ar=(im0.naturalWidth&&im0.naturalHeight)?im0.naturalWidth/im0.naturalHeight:.605;fw=fh*ar;
+      var gap=parseFloat(cs.columnGap)||14,rest=0;for(var i=1;i<n;i++)rest+=figs[i].offsetWidth+gap;
+      var full=pad+fw+gap+rest-gap+pad;H=Math.max(0,full-vw)*1.7;M=vh*1.1;sec.style.height=(M+H+vh)+'px';mv()}
+    function mv(){var r=sec.getBoundingClientRect(),vr=view.getBoundingClientRect(),s=Math.max(0,Math.min(M+H,vr.top-r.top)),vw=view.clientWidth,vh=view.clientHeight;
+      var pm=E(Math.max(0,Math.min(1,s/M))),ph=H?Math.max(0,Math.min(1,(s-M)/H)):0;
+      var w=vw+(fw-vw)*pm,h=vh+(fh-vh)*pm;
+      f0.style.width=w+'px';f0.style.height=h+'px';
+      trk.style.paddingLeft=(pad*pm)+'px';trk.style.paddingRight=pad+'px';
+      im0.style.transform='scale('+(1.14-.14*pm)+')';
+      f0.style.setProperty('--cv',String(Math.max(0,1-pm*1.6)));f0.style.setProperty('--fc',String(Math.max(0,(pm-.8)*5)));
+      mt.style.opacity=String(Math.max(0,1-pm*3.2));mt.style.transform='translate3d(0,'+(-pm*60)+'px,0)';
+      for(var i=1;i<n;i++){var k=Math.max(0,Math.min(1,(pm-.12-(i-1)*.03)/.55));figs[i].style.opacity=String(k);figs[i].style.transform='translate3d(0,'+((1-k)*56)+'px,0)'}
+      trk.style.transform='translate3d('+(-H/1.7*ph)+'px,0,0)';
+      meta.style.opacity=String(Math.max(0,(pm-.85)*6.6));
+      num.textContent=('0'+(Math.round(ph*(n-1))+1)).slice(-2)+' / '+('0'+n).slice(-2);
+      sec.classList.toggle('dark',pm<.45)}
+    window.__mwM=mv;window.__mwR=size;
+    im0.addEventListener('load',size);trk.querySelectorAll('img').forEach(function(im){im.addEventListener('load',size)});size();
+  })();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{root:view,threshold:.12});
   view.querySelectorAll('.reveal').forEach(function(x){io.observe(x)});
   function nbState(){var y=48,dark=false;view.querySelectorAll('.dark').forEach(function(d){var r=d.getBoundingClientRect();if(r.top<=y&&r.bottom>=y)dark=true});nb.classList.toggle('solid',!dark)}
   function tick(){heroMotion();motion();nbState();
     view.querySelectorAll('.hb2 img,.begin img').forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;var p=Math.max(0,Math.min(1,(window.innerHeight-r.top)/(window.innerHeight+r.height)));im.style.transform='translate3d(0,'+((p-.5)*-9)+'%,0)'})}
-  view.onscroll=function(){tick();if(window.__sldM)window.__sldM()};window.onresize=function(){tick();if(window.__sldR)window.__sldR()};tick();
+  view.onscroll=function(){tick();if(window.__sldM)window.__sldM();if(window.__mwM)window.__mwM()};window.onresize=function(){tick();if(window.__sldR)window.__sldR();if(window.__mwR)window.__mwR()};tick();
   function begin(){flowStart()}
   view.querySelectorAll('[data-bj]').forEach(function(x){x.onclick=begin});bindNav();view.querySelectorAll('[data-j]').forEach(function(x){x.onclick=function(){var t=view.querySelector('#'+x.dataset.j);if(t)view.scrollTo({top:t.offsetTop-64,behavior:'smooth'})}});
   view.querySelectorAll('[data-pg]').forEach(function(x){x.onclick=function(e){e.preventDefault();openPage(x.dataset.pg)}});
