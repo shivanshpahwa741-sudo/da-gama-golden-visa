@@ -330,6 +330,11 @@ dialog video{display:block;width:100%;max-height:82vh;background:#000}
 dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
 
 /* ---------- reviewer drawer (internal) ---------- */
+.snd{position:fixed;left:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 12px;border-radius:2px;background:rgba(27,25,22,.72);color:#F1EDE5;font:500 12px/1 var(--sans);letter-spacing:.02em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s}
+.snd:hover{background:rgba(27,25,22,.9)}
+.snd svg{display:block;flex:none}
+.snd .off{display:none}.snd.mute .on{display:none}.snd.mute .off{display:block}
+@media (max-width:760px){.snd{left:12px;bottom:12px}.stage[data-s="result"] ~ .snd{bottom:76px}}
 .rv-chip{position:fixed;right:32px;bottom:32px;z-index:60;padding:8px 14px;border-radius:2px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:500}
 .rv{position:fixed;right:32px;bottom:76px;z-index:60;width:min(400px,calc(100vw - 32px));max-height:min(74vh,660px);overflow:auto;background:#fff;border:1px solid var(--line);box-shadow:0 12px 40px -16px rgba(0,0,0,.3);color:var(--ink);font-size:12.5px;line-height:1.55;padding:18px;display:none}
 .rv.open{display:block}
@@ -484,6 +489,8 @@ dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px
 <nav class="menu" id="menu" aria-label="Menu"><button class="x" id="menux">Close</button><a href="#estate">The estate</a><a href="#cellar">The cellar</a><a href="#family">Residence</a><a href="#hotels">Editory</a><a href="#price">The entry</a><a href="#begin">Reserve</a></nav>
 <div class="dock" id="dock"><button class="btn" id="dockbtn">Reserve</button></div>
 
+<audio id="amb" src="media/ambient.mp3" loop preload="auto"></audio>
+<button class="snd" id="snd" aria-label="Mute music" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><g class="on"><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></g><g class="off"><path d="M17 9l5 6M22 9l-5 6"/></g></svg><span id="sndl">Sound on</span></button>
 <dialog id="film"><button class="x" id="filmx" aria-label="Close overview"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><video id="filmv" controls playsinline preload="none" poster="img/graded/brochure/estate.jpg"><source src="media/da-gama-film.mp4" type="video/mp4"></video></dialog>
 
 <dialog id="book" aria-label="The Da Gama brochure"><div class="bk">
@@ -1666,6 +1673,18 @@ function result(){
 
 /* film */
 var film=document.getElementById('film'),filmv=document.getElementById('filmv');
+/* ambient music: 10% volume, starts on first tap, mutable at all times */
+var amb=document.getElementById('amb'),snd=document.getElementById('snd'),sndl=document.getElementById('sndl'),muted=false,ducked=false;
+try{muted=localStorage.getItem('dg-mute')==='1'}catch(e){}
+amb.volume=.1;
+function paintSnd(){snd.classList.toggle('mute',muted);snd.setAttribute('aria-pressed',muted?'true':'false');snd.setAttribute('aria-label',muted?'Unmute music':'Mute music');sndl.textContent=muted?'Sound off':'Sound on'}
+function ambPlay(){if(muted||ducked)return;var p=amb.play();if(p&&p.catch)p.catch(function(){})}
+function ambStart(){if(!muted&&amb.paused)ambPlay();if(!amb.paused){['pointerdown','keydown','touchend'].forEach(function(t){document.removeEventListener(t,ambStart,true)})}}
+['pointerdown','keydown','touchend'].forEach(function(t){document.addEventListener(t,ambStart,true)});
+snd.onclick=function(e){e.stopPropagation();muted=!muted;try{localStorage.setItem('dg-mute',muted?'1':'0')}catch(x){}paintSnd();if(muted)amb.pause();else ambPlay()};
+filmv.addEventListener('play',function(){ducked=true;amb.pause()});
+film.addEventListener('close',function(){ducked=false;ambPlay()});
+paintSnd();
 function openFilm(){try{film.showModal();filmv.play&&filmv.play().catch(function(){})}catch(e){}}
 document.getElementById('filmx').onclick=function(){filmv.pause();film.close()};
 film.addEventListener('close',function(){filmv.pause()});
