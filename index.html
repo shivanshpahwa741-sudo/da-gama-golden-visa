@@ -124,6 +124,7 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
 .nb .mn svg{display:block}
 .nb .logo{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:.06em;white-space:nowrap}
 .nb .go{background:#fff;color:var(--ink);padding:14px 24px;border-radius:2px;font:500 13px/1 var(--sans);transition:background .3s,color .3s}
+.nb.inflow .go{display:none}
 .nb.solid .go{background:var(--ink);color:var(--paper)}
 .menu{position:fixed;inset:0;z-index:40;background:var(--paper);display:none;flex-direction:column;justify-content:center;padding:0 var(--pad)}
 .menu.on{display:flex}
@@ -257,6 +258,70 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
 .begin .wbtn{margin-top:32px;display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 34px;background:#fff;color:var(--ink);border-radius:2px;font:500 14px/1 var(--sans)}
 .begin .tl{display:block;margin:22px auto 0;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.4)}
 .hfoot{padding:28px var(--pad) 40px;font-size:12px;color:var(--ink-3);background:var(--paper)}
+/* ---------- reserve flow ---------- */
+.fl{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:var(--paper)}
+.fl-l{padding:112px var(--pad) 56px;width:100%;max-width:700px;margin:0 auto}
+.fl-pr{display:flex;gap:6px;margin-bottom:44px;max-width:440px}
+.fl-pr i{flex:1;height:2px;background:var(--line);transition:background .5s var(--ease)}
+.fl-pr i.d{background:var(--ink)}
+.fl .screen{max-width:540px}
+.fl-st{font-size:13px;color:var(--ink-3);margin-bottom:16px;font-variant-numeric:tabular-nums}
+.fl h2.q{font-size:clamp(30px,3.3vw,48px);line-height:1.1;letter-spacing:-.01em}
+.fl .fs{margin-top:16px;max-width:430px;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.fl .fb{margin-top:20px;font-size:17px;line-height:1.65;color:var(--ink);max-width:470px}
+.fl .fl-al{margin-bottom:12px;color:var(--wine)}
+.fl .fl-fn{margin-top:14px}
+.fl-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.fl-act .btn{text-decoration:none}
+.fl-end{margin-top:22px;max-width:400px;font-family:var(--serif);font-weight:300;font-size:19px;line-height:1.4;color:var(--ink)}
+.fl-ft{margin-top:36px}
+.fl-as{margin-top:30px;border-top:1px solid var(--line)}
+.fl-a{padding:22px 0;border-bottom:1px solid var(--line)}
+.fl-a h3{font-size:22px;line-height:1.2;margin-bottom:8px}
+.fl-a p{font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+.fl-a p.br{margin-top:12px;padding-left:14px;border-left:1px solid var(--wine);color:var(--ink)}
+.fl-gl{margin:30px 0 10px;font-size:13px;color:var(--ink-3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:16px 18px;border-radius:2px;font:500 14px/1 var(--sans);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,background .2s,color .2s}
+.chip:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.chip.sel{background:var(--ink);color:var(--paper);box-shadow:none}
+.fl-tr{display:flex;flex-wrap:wrap;gap:6px;margin:-10px 0 26px}
+.fl-tr button{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 12px;border-radius:2px;font:400 12.5px/1.2 var(--sans);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,color .2s}
+.fl-tr button:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.fl .fl-note{max-width:430px}
+.fl-r{position:sticky;top:0;height:100vh;align-self:start;padding:76px 20px 20px 0}
+.fl-img{position:relative;height:100%;overflow:hidden;border-radius:2px;background:#cfc8bb}
+.fl-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease)}
+.fl-img>img.on{opacity:1}
+.fl-led{position:absolute;left:20px;bottom:20px;width:min(430px,calc(100% - 40px));padding:22px 24px 18px;background:rgba(241,237,229,.95);border-radius:2px}
+.fl-led .lab{margin-bottom:10px}
+.fl-led .lr{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:0;margin:0;max-height:0;overflow:hidden;opacity:0;font-size:14px;line-height:1.4;transition:max-height .6s var(--ease),opacity .6s var(--ease),padding .6s var(--ease)}
+.fl-led .lr.on{max-height:60px;opacity:1;padding:8px 0;border-top:1px solid var(--line)}
+.fl-led .lr b{font-weight:500;color:var(--ink-3)}
+.fl-led .lr span{color:var(--ink)}
+.fl-led .lr.hl{box-shadow:inset 2px 0 0 var(--wine);padding-left:10px;margin-left:-10px;width:calc(100% + 10px)}
+.fl-led .lr.hl b{color:var(--wine)}
+.fl-led .fn{max-height:0;overflow:hidden;opacity:0;font-size:12px;color:var(--ink-3);transition:opacity .6s,max-height .6s}
+.fl-led .fn.on{max-height:30px;opacity:1;margin-top:6px}
+.pgx .tm{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin:8px 0 28px}
+.pgx .tm div{padding:18px 0;border-top:1px solid var(--line)}
+.pgx .tm b{display:block;font:300 23px/1.2 var(--serif)}
+.pgx .tm span{display:block;margin-top:4px;font-size:14px;color:var(--ink-3)}
+@media (max-width:900px){
+  .fl{grid-template-columns:minmax(0,1fr);padding-top:60px}
+  .fl-l{min-width:0}
+  .fl-r{order:-1;position:relative;height:22vh;min-height:150px;padding:0}
+  .fl-tr{flex-wrap:nowrap;overflow-x:auto;margin:-6px calc(var(--pad)*-1) 20px;padding:0 var(--pad);scrollbar-width:none}
+  .fl-tr button{flex:none}
+  .fl h2.q{font-size:30px}
+  .fl .fb{font-size:16px}
+  .fl-img{border-radius:0}
+  .fl-led{display:none}
+  .fl-l{padding:32px var(--pad) 96px}
+  .fl .o{padding:20px 0}
+  .fl-pr{margin-bottom:28px}
+  .pgx .tm{grid-template-columns:1fr}
+}
 @media (max-width:760px){.sp,.sp.port{grid-template-columns:1fr}.sp.port .pic{order:0;justify-self:stretch;max-width:none}.places .tri{grid-template-columns:1fr 1fr}.places .tri figure:last-child{display:none}.hs-q{bottom:92px}.nb .logo{font-size:21px}.nb .go{padding:12px 16px}.nb .mn span{display:none}.hs{height:340vh}.price .dd .ppl2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.hs{height:auto}.hs-in{position:relative}}
 
@@ -515,7 +580,7 @@ dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px
   <footer class="foot" id="foot">Introduced by Valence Growth Partners. Photography and video &copy; Magnify Partners, used for internal review only.</footer>
 </div>
 <header class="nb" id="nb"><button class="mn" id="nbmenu" aria-label="Menu"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 1h34M0 7h34M0 13h34"/></svg><span>Menu</span></button><a class="logo" id="nblogo" href="#" aria-label="Da Gama, home">Da Gama</a><button class="go" id="nbgo">Reserve</button></header>
-<nav class="menu" id="menu" aria-label="Menu"><button class="x" id="menux">Close</button><a href="#/estate" data-pg="estate">The estate</a><a href="#/cellar" data-pg="cellar">The cellar</a><a href="#/residence" data-pg="residence">Residence</a><a href="#/editory" data-pg="editory">Editory</a><a href="#/entry" data-pg="entry">The entry</a><a href="#/memories" data-pg="memories">The collection</a><a href="#/reserve" data-pg="reserve">Reserve</a></nav>
+<nav class="menu" id="menu" aria-label="Menu"><button class="x" id="menux">Close</button><a href="#/" data-pg="home">Home</a><a href="#/program" data-pg="program">The program</a><a href="#/reserve" data-pg="reserve">Reserve</a></nav>
 <div class="dock" id="dock"><button class="btn" id="dockbtn">Reserve</button></div>
 
 <audio id="amb" src="media/ambient.mp3" loop preload="auto"></audio>
@@ -1034,6 +1099,7 @@ function go(id,isBack){
   clearInterval(window.__hookT);cur=id;render();
 }
 function render(){
+  if(cur==='flow')return flowRender();
   if(cur.indexOf('pg:')===0)return page(cur.slice(3));
   if(cur==='home')return home();
   if(cur==='hook')return hook();
@@ -1091,14 +1157,14 @@ function heroMotion(){
   hs.querySelector('.hs-bar i').style.width=(p*100)+'%';
   hs.querySelector('.hs-cue').style.opacity=p<.04?.9:0;
 }
-var PGS=['estate','cellar','residence','editory','entry','memories'];
-var PGT={estate:'The estate',cellar:'The cellar',residence:'Residence',editory:'Editory',entry:'The entry',memories:'The collection'};
+var PGS=['estate','cellar','residence','editory','entry','memories','program'];
+var PGT={estate:'The estate',cellar:'The cellar',residence:'Residence',editory:'Editory',entry:'The entry',memories:'The collection',program:'The program'};
 var ALBUM='<section class="mh"><p class="lab">The collection</p><h2>The memories you will make here.</h2></section><section class="sld" id="sld"><div class="pin"><div class="trk"><figure><img src="img/graded/stills/palace-a.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>Arriving at the estate</figcaption></figure><figure><img src="img/graded/stills/tables.jpg" width="968" height="1600" alt="" decoding="async"><figcaption>A long table in the vines</figcaption></figure><figure><img src="img/graded/stills/palace-b.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>The palace, from the garden</figcaption></figure><figure><img src="img/graded/stills/whitehouse.jpg" width="736" height="1097" alt="" decoding="async"><figcaption>Whitewash and cork oak</figcaption></figure><figure><img src="img/graded/stills/arch.jpg" width="760" height="1140" alt="" decoding="async"><figcaption>The plain, through a doorway</figcaption></figure><figure><img src="img/graded/stills/window-p.jpg" width="680" height="1020" alt="" decoding="async"><figcaption>A blue window</figcaption></figure><figure><img src="img/graded/brochure/vineyard.jpg" width="2400" height="1350" alt="" decoding="async"><figcaption>The ancient vineyard</figcaption></figure><figure><img src="img/graded/stills/deckchairs.jpg" width="1080" height="1321" alt="" decoding="async"><figcaption>Evenings in the hills</figcaption></figure><figure><img src="img/graded/stills/corkoak.jpg" width="564" height="846" alt="" decoding="async"><figcaption>Under the cork oak</figcaption></figure><figure><img src="img/graded/stills/lisbon-flag.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>Lisbon, an hour and forty minutes away</figcaption></figure><figure><img src="img/graded/stills/farmhouse.jpg" width="933" height="1160" alt="" decoding="async"><figcaption>The Alentejo plain</figcaption></figure><figure><img src="img/graded/stills/barn.jpg" width="1200" height="1600" alt="" decoding="async"><figcaption>The last light</figcaption></figure></div><div class="meta"><span id="sldn">01 / 12</span></div></div></section>';
 var SECX=null;
 function secx(){if(SECX)return SECX;var d=document.createElement('div');d.innerHTML=homeHTML();SECX={d:d};return SECX}
 function sg(id){var e=secx().d.querySelector('#'+id);return e?e.outerHTML:''}
 function dets(names){var out='';secx().d.querySelectorAll('#price details').forEach(function(x){var t=x.querySelector('summary').textContent;if(names.indexOf(t)>=0)out+=x.outerHTML});return out}
-function more(k){return '<section class="more"><p class="lab">Continue</p><div class="ml">'+PGS.filter(function(x){return x!==k}).map(function(x){return '<button class="bj" data-pg="'+x+'">'+PGT[x]+' '+ARROW+'</button>'}).join('')+'</div></section>'}
+function more(k){return '<section class="more"><p class="lab">Continue</p><div class="ml">'+['program','memories'].filter(function(x){return x!==k}).map(function(x){return '<button class="bj" data-pg="'+x+'">'+PGT[x]+' '+ARROW+'</button>'}).join('')+'</div></section>'}
 function fx(list){return '<ul class="fx">'+list.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'}
 function pgx(lab,h,body){return '<section class="pgx"><div class="in reveal">'+(lab?'<p class="lab">'+lab+'</p>':'')+(h?'<h2>'+h+'</h2>':'')+body+'</div></section>'}
 function pageHTML(k){
@@ -1112,12 +1178,19 @@ function pageHTML(k){
   else if(k==='editory')b=hband('editory','The Editory Collection','Seven days each year at any Editory hotel.*')+
     pgx('The hotels','A collection of hotels with distinct atmospheres.','<p class="b">Each one embodies the local soul of its setting. The collection was founded in 2020 on four pillars: local, art, sustainability and hospitality. It is part of the Sonae Group, Portugal\'s largest private employer. Twelve hotels are open and two are under construction.</p>'+fx(['The Editory Riverside Santa Apolónia','Porto Palácio by The Editory','The Editory Artist Baixa','The Editory House Ribeira','The Editory Boulevard Aliados','The Editory Garden Baixa','Aqualuz Lagos by The Editory','The Editory By The Sea Ponta da Piedade','The Editory Residence Lagos','Flor de Sal by The Editory, Viana do Castelo','Troia Residence by The Editory'])+'<p class="legend fn" style="padding-left:0">* Travel not included.</p>');
   else if(k==='entry')b=sg('price');
+  else if(k==='program')b=hband('manor','The program','What you invest in, what comes with it, and who stands behind it.')+
+    pgx('What it is','A private fund that holds a wine estate and hotels.','<p class="b">Da Gama is a closed-end fund run by Magnify Capital Partners and registered with the Portuguese regulator, the CMVM. It invests in a wine estate in the Alentejo, an hour and forty minutes from Lisbon, and in hotel units for the Editory Collection.</p><p class="b">Investors put in a minimum of €500,000. Each year they return as guests, and their families may apply for Portuguese residence through the Golden Visa.</p>')+
+    pgx('What comes with your investment','','<ul class="fx"><li>Seven days each year at the wine estate in the Alentejo.</li><li>Seven days each year at any Editory hotel.*</li><li>A hundred personalised bottles of wine each year, given to you.</li><li>A place at the Private Investors Clube, with a cellar, a lounge and a dining room.</li><li>Residence in Portugal with Schengen travel, for you, your partner, your children and dependent parents.</li></ul><p class="legend fn" style="padding-left:0;margin-top:12px">* Travel not included.</p>')+
+    pgx('The investment','The terms, plainly.','<ul class="fx"><li>Minimum investment: €500,000.</li><li>Term: 8 years. Investors can vote to extend it by 2.</li><li>Target return: about 6% a year. It is a target and can be missed. Capital is at risk.</li><li>Fees: a 1% subscription fee and 1.5% a year on subscribed capital, plus a performance share above a 3% hurdle.</li><li>Early exit: Magnify supports it and does not guarantee it.</li><li>Legal and visa costs are separate.</li></ul>')+
+    pgx('The residence','One application for the family.','<p class="b">The fund qualifies for Portugal\'s residence-by-investment route, with two legal opinions on eligibility. The permit covers you, your partner, your children and dependent parents, and asks for about seven days a year in Portugal, on average.</p><p class="b">Citizenship is a separate application, about ten years on for most. Magnify coordinates the paperwork, from legal documents to a bank account.</p>')+
+    pgx('The team','The people behind the fund.','<div class="tm"><div><b>António Vieira da Silva</b><span>Chairman and founder</span></div><div><b>João Barata</b><span>Founder and board director</span></div><div><b>Pedro Ortigão Correia</b><span>Board member</span></div><div><b>Joaquim Chambel</b><span>Board member</span></div></div><p class="b">Magnify Capital Partners is a team with experience managing funds totalling over €1.3 billion. The custodian is Bison Bank, the auditor is BDO and the regulator is the CMVM. You can meet the team by video before you decide.</p><button class="bj" data-bj>Reserve a call '+ARROW+'</button>')+
+    pgx('The hotels','The Editory Collection.','<p class="b">A collection of hotels with distinct atmospheres, each one embodying the local soul of its setting. It was founded in 2020 and is part of the Sonae Group, Portugal\'s largest private employer. Twelve hotels are open and two are under construction.</p>'+fx(['The Editory Riverside Santa Apolónia','Porto Palácio by The Editory','The Editory Artist Baixa','The Editory House Ribeira','The Editory Boulevard Aliados','The Editory Garden Baixa','Aqualuz Lagos by The Editory','The Editory By The Sea Ponta da Piedade','The Editory Residence Lagos','Flor de Sal by The Editory, Viana do Castelo','Troia Residence by The Editory'])+'<p class="legend fn" style="padding-left:0;margin-top:12px">This page is an introduction, not advice or an offer. Targets are not guarantees.</p>');
   else if(k==='memories')b=ALBUM;
   return b+more(k)+tail;
 }
 function page(k){setPage();view.innerHTML=pageHTML(k);view.scrollTop=0;wire()}
 function openPage(k){cur='pg:'+k;try{history.pushState({pg:k},'','#/'+k)}catch(e){}render()}
-window.addEventListener('popstate',function(e){var k=e.state&&e.state.pg;cur=k?'pg:'+k:'home';render()});
+window.addEventListener('popstate',function(e){var k=e.state&&e.state.pg;if(e.state&&e.state.fl){flowNew();cur='flow'}else cur=k?'pg:'+k:'home';render()});
 function homeHTML(){
   var html=
   '<section class="vh dark" id="vh"><video class="vp" src="media/hero.mp4?v=6" poster="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="vt"><p class="vh1">Portugal, your new home.</p><p class="vs">Golden Visa residence for the whole family, with a wine estate and the Editory hotels to return to.*</p><button class="bj" data-bj>Reserve '+ARROW+'</button></div><div class="vl">Da Gama &middot; Alentejo, Portugal<span>Fund managed by Magnify Capital Partners</span><span class="fp">* Travel not included.</span></div><div class="vr">Scroll</div></section>'+
@@ -1145,7 +1218,14 @@ function homeHTML(){
   '<p class="hfoot">Introduced by Valence Growth Partners. Internal review build. Targets are not guarantees. Photography and video &copy; Magnify Partners and other owners, used for internal review only.</p>';
   return html;
 }
-function setPage(){view.onscroll=null;view.innerHTML='';stage.setAttribute('data-s','home');back.hidden=true;dock.classList.remove('on')}
+function bindNav(){
+  var menu=document.getElementById('menu');
+  document.getElementById('nbgo').onclick=flowStart;
+  document.getElementById('nbmenu').onclick=function(){menu.classList.add('on')};
+  document.getElementById('menux').onclick=function(){menu.classList.remove('on')};
+  menu.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();menu.classList.remove('on');var k=a.dataset.pg;if(k==='reserve')flowStart();else if(k==='home')openHome();else openPage(k)}});
+}
+function setPage(){document.getElementById('nb').classList.remove('inflow');view.onscroll=null;view.innerHTML='';stage.setAttribute('data-s','home');back.hidden=true;dock.classList.remove('on')}
 function home(){setPage();view.innerHTML=homeHTML();view.scrollTop=0;wire()}
 function wire(){
   var nb=document.getElementById('nb'),menu=document.getElementById('menu');
@@ -1167,13 +1247,205 @@ function wire(){
   function tick(){heroMotion();motion();nbState();
     view.querySelectorAll('.hb2 img,.begin img').forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;var p=Math.max(0,Math.min(1,(window.innerHeight-r.top)/(window.innerHeight+r.height)));im.style.transform='translate3d(0,'+((p-.5)*-9)+'%,0)'})}
   view.onscroll=function(){tick();if(window.__sldM)window.__sldM()};window.onresize=function(){tick();if(window.__sldR)window.__sldR()};tick();
-  function begin(){startedAt=performance.now();go('root')}
-  view.querySelectorAll('[data-bj]').forEach(function(x){x.onclick=begin});document.getElementById('nbgo').onclick=begin;
-  document.getElementById('nbmenu').onclick=function(){menu.classList.add('on')};
-  document.getElementById('menux').onclick=function(){menu.classList.remove('on')};
-  menu.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();menu.classList.remove('on');var k=a.dataset.pg;if(k==='reserve')begin();else openPage(k)}});
+  function begin(){flowStart()}
+  view.querySelectorAll('[data-bj]').forEach(function(x){x.onclick=begin});bindNav();
   view.querySelectorAll('[data-pg]').forEach(function(x){x.onclick=function(e){e.preventDefault();openPage(x.dataset.pg)}});
   shownAt=performance.now();paintDrawer();
+}
+/* =========================================================
+   RESERVE: the onboarding that books a call
+   ========================================================= */
+var FL=null;
+var FLN={who:1,why:2,dig:3,stand:4,lad:4,talk:5,sure:6,ans:6,when:7};
+var FTR=['who','why','dig','stand'];
+var FLI={who:'family',mob:'manor',land:'arch',edu:'library',stay:'tables',ret:'sunset',wk:'tables',rs:'manor',lp:'arch',tm:'hall'};
+var FQ={
+ who:{q:'Who is Da Gama for?',s:'Residence covers the whole family, so this shapes everything after it.',o:[['solo','Just me'],['couple','Me and my partner'],['kids','Our family, with children'],['gen','Our family, parents included']]},
+ why:{q:'What matters most to you?',s:'Choose one. Magnify will start there.',o:[['mob','Residence and travel across Europe'],['land','A second home base for the family'],['edu','Our children\'s future in Europe',function(){return FL.who==='kids'||FL.who==='gen'}],['stay','The stays and the wine'],['ret','The investment itself']]},
+ stand:{q:'Where are you in the decision?',s:'Choose the closest. It helps Magnify prepare for you.',o:[['none','Ready to reserve'],['fam','Talking it over with my family'],['adv','Taking my advisor\'s view'],['look','Looking at the whole picture first']]},
+ talk:{q:'Who would you like on the call?',s:'Choose everyone who should hear the answers.',x:'me',o:[['me','Just me'],['partner','My partner'],['family','My family'],['adv','My advisor']]},
+ sure:{q:'What should Magnify cover first?',s:'Choose as many as you like.',x:'none',o:[['term','How long the money is in'],['ret','What the fund aims to return'],['visa','How the residence works'],['india','Moving funds from India'],['who','Who runs the fund'],['stays','How the stays work'],['none','Nothing. I am ready to book.']]}
+};
+function famT(){return {solo:'you',couple:'you and your partner',kids:'you, your partner and your children',gen:'you, your partner, your children and your dependent parents'}[FL.who]||'your family'}
+var FLC={
+ wk:function(){return {q:'Fourteen days a year, and a hundred bottles.',a:'Seven days at the Alentejo estate and seven at any Editory hotel* come with your investment. A hundred personalised bottles from the estate\'s own cellar are given to you every year.',fn:'* Travel not included.'}},
+ rs:function(){return {q:'One application covers '+famT()+'.',a:'It asks for about seven days a year in Portugal, on average, and gives Schengen travel. Your seven days at the estate are seven days in Portugal.'}},
+ lp:function(){return {q:'A second home base for the family.',a:'A Portuguese residence permit gives '+famT()+' the right to live in Portugal and to travel across the Schengen area. It is a base the family can use whenever it chooses.'}},
+ tm:function(){return {q:'A regulated fund, run by a team you can meet.',a:'Magnify Capital Partners runs the fund, registered with the Portuguese regulator, the CMVM. Bison Bank is the custodian and BDO is the auditor. You can meet the team by video before you decide, and your advisor is welcome to join.'}}
+};
+var FD={
+ mob:{q:'How would your family use it?',o:[['free','Travel freely across Europe','Schengen travel comes with the residence permit, for each person on the application.'],['part','Spend part of each year in Portugal','About seven days a year keeps the permit valid, and the estate and the hotels give you a place to stay for fourteen.*'],['planb','Keep it ready as a Plan B','A Plan B works best when it is already in place. Here it is in place for the whole family from the first permit.'],['settle','Settle in Europe over time','Residence is the first step. Citizenship is a separate application, about ten years on for most.']]},
+ land:{q:'What would the base be for?',o:[['long','Long stays in Europe','The permit lets the family live in Portugal, and the estate is somewhere you will already know.'],['change','A place to go if plans change','A second base is easiest to set up while nothing is pressing. It covers each person on the application.'],['gather','Somewhere the family gathers','Seven days a year at the estate, among the vines, with the Clube\'s lounge and dining room.'],['retire','Retirement in Europe','Dependent parents can be on the application, and the estate is an hour and forty minutes from Lisbon.']]},
+ edu:{q:'Where do you picture them studying?',o:[['uni','A university in Europe','Your children are part of the same application. Admissions are a separate matter for each school.'],['school','School in Portugal','The permit asks for about seven days a year at minimum. How much time the family spends there is up to you.'],['eur','Somewhere in Europe, not yet decided','Schengen travel comes with the permit, so the choice can stay open.'],['open','Keeping the option open','The permit gives the family Portugal and Schengen travel, so the option exists before you need it.']]},
+ stay:{q:'Which would you look forward to most?',o:[['vines','A week among the vines','Seven days a year at a restored nineteenth-century palace, with an ancient vineyard and a centenary olive orchard.'],['edi','A week at an Editory hotel','Seven days a year at any Editory hotel*, in Lisbon, Porto, the Algarve, Madeira or the Azores.'],['wine','The wine, arriving each year','A hundred personalised bottles from the estate\'s own cellar, given to you every year.'],['clu','The Clube and its dining room','The Private Investors Clube has a cellar, a lounge and a dining room, shared with fellow investors.']]},
+ ret:{q:'What would a good outcome look like?',o:[['grow','Steady growth over the term','The target is about 6% a year over 8 years. It is a target and can be missed.'],['both','Growth, plus the stays and the wine','Those come with the investment as well: fourteen days of stays* and a hundred bottles a year.'],['trust','A fund that is run well','The fund is registered with the CMVM, with Bison Bank as custodian and BDO as auditor.'],['exit','A way out if I need one','Magnify supports early exits. It does not guarantee them, and will explain how they work on the call.']]}
+};
+function flQ(step){
+  if(step==='dig'){var d=FD[FL.why]||FD.mob;return {q:d.q,s:'Choose the closest.',o:d.o}}
+  if(step==='talk'){var t=FQ.talk,o=t.o.filter(function(x){return !(FL.who==='solo'&&(x[0]==='partner'||x[0]==='family'))&&!(FL.who==='couple'&&x[0]==='family')});return {q:t.q,s:t.s,x:t.x,o:o}}
+  if(step==='sure'){var u=FQ.sure,o=u.o.slice(),first={mob:'visa',land:'visa',edu:'visa',stay:'stays',ret:'ret'}[FL.why];
+    o.sort(function(a,b){return a[0]==='none'?1:b[0]==='none'?-1:(b[0]===first)-(a[0]===first)});
+    return {q:u.q,s:u.s,x:u.x,o:o}}
+  return FQ[step];
+}
+var FA={
+ term:function(){return ['How long the money is in','The term is 8 years, and investors can vote to extend it by 2. Magnify supports early exits and does not guarantee them.','Through those years, the stays, the wine and the Clube come back every year.']},
+ ret:function(){return ['What the fund aims to return','The target is about 6% a year. It is a target, it can be missed, and your capital is at risk.','The stays, the wine and the residence come with the investment, in addition to that target.']},
+ visa:function(){return ['How the residence works','One application covers '+famT()+'. It asks for about seven days a year in Portugal, on average. Citizenship is a separate application, about ten years on for most.','Your seven days at the estate and seven at an Editory hotel* are days in Portugal too.']},
+ india:function(){return ['Moving funds from India','Sending money abroad from India follows the Reserve Bank\'s rules, and your CA should confirm the route for your family. Magnify can go through the steps with you and your advisor.','Bringing your advisor to the call is a normal part of the process.']},
+ who:function(){return ['Who runs the fund','Magnify Capital Partners, registered with the CMVM, with Bison Bank as custodian and BDO as auditor. The board is António Vieira da Silva, João Barata, Pedro Ortigão Correia and Joaquim Chambel.','You can meet the team by video before you decide.']},
+ stays:function(){return ['How the stays work','Seven days a year at the Alentejo estate and seven at any Editory hotel*, plus a hundred personalised bottles given to you each year.','The Private Investors Clube gathers fellow investors at the estate, with a cellar, a lounge and a dining room.']}
+};
+function flowNew(){FL={who:null,why:null,dig:null,note:'',stand:null,lad:[],li:0,valued:[],talk:[],sure:[],via:null,day:null,slot:null,step:'who',hist:[],code:'DG-'+Math.floor(1000+Math.random()*9000)}}
+function flowStart(){flowNew();try{history.pushState({fl:1},'','#/reserve')}catch(e){}cur='flow';render()}
+function openHome(){cur='home';try{history.pushState({},'','#/')}catch(e){}render()}
+function flowRender(){
+  if(!FL)flowNew();
+  setPage();bindNav();document.getElementById('nb').classList.add('solid','inflow');
+  var keys=['family','manor','arch','library','tables','sunset','estate','hall','lobby','window'];
+  view.innerHTML='<div class="fl"><div class="fl-l"><div class="fl-pr" id="flpr">'+[1,2,3,4,5,6,7].map(function(){return '<i></i>'}).join('')+'</div><div id="flbody"></div></div>'+
+   '<div class="fl-r"><div class="fl-img" id="flimg">'+keys.map(function(k){return '<img data-k="'+k+'" alt="" decoding="async" style="object-position:'+(POS[k]||'center')+'">'}).join('')+'<div class="fl-led" id="flled"></div></div></div></div>';
+  view.querySelector('.fl-img').dataset.cur='';
+  flowShow(FL.step);
+}
+function flowGo(step){FL.hist.push(FL.step);FL.step=step;flowShow(step)}
+function flowBack(){
+  if(FL.step==='lad'&&FL.li>0){FL.li--;flowShow('lad');return}
+  var p=FL.hist.pop();if(p){FL.step=p;flowShow(p)}else openHome();
+}
+function flowShow(step){
+  var n;
+  if(step==='who'||step==='why'||step==='dig'||step==='stand')n=flSingle(step);
+  else if(step==='lad')n=flLadder();
+  else if(step==='talk'||step==='sure')n=flMulti(step);
+  else if(step==='ans')n=flAnswers();
+  else if(step==='when')n=flWhen();
+  else n=flDone();
+  var b=document.getElementById('flbody');b.innerHTML='';b.appendChild(n);
+  var bk=n.querySelector('.fl-back');if(bk)bk.onclick=flowBack;
+  n.querySelectorAll('.fl-tr button').forEach(function(t){t.onclick=function(){var k=t.dataset.s;FL.hist=FTR.slice(0,FTR.indexOf(k));FL.step=k;flowShow(k)}});
+  flChrome(step);
+  view.scrollTo({top:0,behavior:'auto'});
+}
+function flTrail(step){
+  var at=FTR.indexOf(step);if(step==='who'||step==='done')return '';
+  var items=FTR.filter(function(k,i){return FL[k]&&(at<0||i<at)});if(!items.length)return '';
+  return '<div class="fl-tr">'+items.map(function(k){return '<button data-s="'+k+'" title="Change this answer">'+flLab(k,FL[k])+'</button>'}).join('')+'</div>'}
+function flHead(step,q,s,note){return flTrail(step)+(note?'<p class="noted fl-note">'+note+'</p>':'')+'<p class="fl-st">Step '+FLN[step]+' of 7</p><h2 class="q">'+q+'</h2>'+(s?'<p class="fs">'+s+'</p>':'')}
+function flFoot(){return '<p class="fl-ft"><button class="back fl-back">Back</button></p>'}
+function fh(a,k){return Array.isArray(a)?a.indexOf(k)>-1:a===k}
+function flOpts(list,sel){return '<div class="opts">'+list.map(function(x){return '<button class="o'+(fh(sel,x[0])?' sel':'')+'" data-k="'+x[0]+'"><span>'+x[1]+'</span>'+CHECK+'</button>'}).join('')+'</div>'}
+function flNext(step){
+  if(step==='who')return 'why';
+  if(step==='why')return 'dig';
+  if(step==='dig')return 'stand';
+  if(step==='stand'){FL.valued=[];FL.li=0;if(FL.stand==='none'){FL.lad=[];return 'talk'}
+    var base={fam:['rs','lp','wk','tm'],adv:['tm','rs','wk','lp'],look:['wk','rs','lp','tm']}[FL.stand],lead={stay:'wk',mob:'rs',land:'lp',edu:'rs',ret:'wk'}[FL.why];
+    if(base.indexOf(lead)>0)base=[lead].concat(base.filter(function(x){return x!==lead}));FL.lad=base;return 'lad'}
+  if(step==='lad')return 'talk';
+  if(step==='talk')return 'sure';
+  if(step==='sure')return (FL.sure.length&&FL.sure.indexOf('none')<0)?'ans':'when';
+  if(step==='ans')return 'when';
+  return 'done';
+}
+function flSingle(step){
+  var d=flQ(step),o=d.o.filter(function(x){return typeof x[2]!=='function'||x[2]()});
+  var note=step==='stand'?FL.note:'';
+  var n=el(flHead(step,d.q,d.s,note)+flOpts(o,FL[step])+(note&&note.indexOf('*')>-1?'<p class="fine fl-fn">* Travel not included.</p>':'')+flFoot());
+  n.querySelectorAll('.o').forEach(function(b){b.onclick=function(){
+    var k=b.dataset.k;
+    if(step==='why'&&FL.why!==k){FL.dig=null;FL.note=''}
+    FL[step]=k;
+    if(step==='dig'){o.forEach(function(x){if(x[0]===k)FL.note=x[2]})}
+    n.querySelectorAll('.o').forEach(function(x){x.classList.toggle('sel',x===b)});
+    if(step==='why')flImg(FLI[k]);
+    var nx=flNext(step);setTimeout(function(){flowGo(nx)},340)}});
+  return n;
+}
+function flMulti(step){
+  var d=flQ(step);
+  var n=el(flHead(step,d.q,d.s)+flOpts(d.o,FL[step])+'<div class="fl-act"><button class="btn" id="flnx">Continue '+ARROW+'</button></div>'+flFoot());
+  var btn=n.querySelector('#flnx');function upd(){btn.disabled=FL[step].length===0}upd();
+  n.querySelectorAll('.o').forEach(function(b){b.onclick=function(){
+    var k=b.dataset.k,a=FL[step],i=a.indexOf(k);
+    if(k===d.x)FL[step]=i>-1?[]:[k];
+    else{a=a.filter(function(z){return z!==d.x});if(i>-1&&a.indexOf(k)>-1)a=a.filter(function(z){return z!==k});else a.push(k);FL[step]=a}
+    n.querySelectorAll('.o').forEach(function(x){x.classList.toggle('sel',fh(FL[step],x.dataset.k))});upd()}});
+  btn.onclick=function(){flowGo(flNext(step))};
+  return n;
+}
+function flLadder(){
+  var id=FL.lad[FL.li],c=FLC[id](),last=FL.li===FL.lad.length-1;
+  var n=el(flTrail('lad')+'<p class="fl-st">Step 4 of 7</p><p class="lab fl-al">Also part of Da Gama</p><h2 class="q">'+c.q+'</h2><p class="fb">'+c.a+'</p>'+(c.fn?'<p class="fine fl-fn">'+c.fn+'</p>':'')+
+   '<div class="fl-act"><button class="btn" id="fly">That matters to me '+ARROW+'</button>'+(last?'<button class="btn line" id="flnx">Continue</button>':'<button class="btn line" id="fln">Show me another part</button>')+'</div>'+
+   (last?'<p class="fl-end">Magnify can walk you and your advisor through all of it on a call.</p>':'')+flFoot());
+  n.querySelector('#fly').onclick=function(){if(FL.valued.indexOf(id)<0)FL.valued.push(id);flowGo(flNext('lad'))};
+  var nx=n.querySelector('#fln');if(nx)nx.onclick=function(){FL.li++;flowShow('lad')};
+  var ct=n.querySelector('#flnx');if(ct)ct.onclick=function(){flowGo(flNext('lad'))};
+  return n;
+}
+function flAnswers(){
+  var keys=FL.sure.filter(function(k){return k!=='none'}),fn=false;
+  var items=keys.map(function(k){var a=FA[k]();if((a[1]+a[2]).indexOf('*')>-1)fn=true;return '<div class="fl-a"><h3>'+a[0]+'</h3><p>'+a[1]+'</p><p class="br">'+a[2]+'</p></div>'}).join('');
+  var n=el(flHead('ans','Here is where Magnify will start.','The short version. The full answers are on the call.')+'<div class="fl-as">'+items+'</div>'+(fn?'<p class="fine fl-fn">* Travel not included.</p>':'')+
+   '<div class="fl-act"><button class="btn" id="flnx">Choose a time '+ARROW+'</button></div>'+flFoot());
+  n.querySelector('#flnx').onclick=function(){flowGo(flNext('ans'))};
+  return n;
+}
+function flDays(){var out=[],d=new Date();while(out.length<5){d.setDate(d.getDate()+1);var w=d.getDay();if(w===0||w===6)continue;var l=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});out.push([l,l])}return out}
+var FVIA=[['Video call with the team','Video call with the team'],['Phone call','Phone call'],['WhatsApp call','WhatsApp call']];
+var FSLOT=['12:00','14:00','16:00','18:00','20:00'].map(function(t){return [t,t]});
+function flGroup(lab,key,list){return '<p class="fl-gl">'+lab+'</p><div class="chips" data-key="'+key+'">'+list.map(function(x){return '<button class="chip'+(FL[key]===x[0]?' sel':'')+'" data-k="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function flWhen(){
+  var n=el(flHead('when','Choose a time with Magnify.','Your first conversation is with the Da Gama team. Nothing is committed on the call.')+
+   flGroup('How','via',FVIA)+flGroup('Day','day',flDays())+flGroup('Time, India time','slot',FSLOT)+
+   '<div class="fl-act"><button class="btn" id="flnx">Request this call '+ARROW+'</button></div>'+flFoot());
+  var btn=n.querySelector('#flnx');function upd(){btn.disabled=!(FL.via&&FL.day&&FL.slot)}upd();
+  n.querySelectorAll('.chips').forEach(function(g){g.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){FL[g.dataset.key]=c.dataset.k;g.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('sel',x===c)});upd()}})});
+  btn.onclick=function(){flowGo('done')};
+  return n;
+}
+function flLab(q,k){var r='',l=q==='dig'?(FD[FL.why]||FD.mob).o:(q==='sure'?flQ('sure').o:FQ[q].o);l.forEach(function(x){if(x[0]===k)r=x[1]});return r}
+function flBrief(){
+  var L=[];
+  L.push('Hello Magnify, I would like a call about Da Gama. Reference '+FL.code+'.');
+  L.push('For: '+flLab('who',FL.who));
+  L.push('Matters most: '+flLab('why',FL.why));
+  L.push('In particular: '+flLab('dig',FL.dig));
+  L.push('Where they are: '+flLab('stand',FL.stand));
+  if(FL.valued.length)L.push('Responded to: '+FL.valued.map(function(k){return {wk:'the yearly stays and wine',rs:'residence for the family',lp:'a second home base',tm:'the team and the structure'}[k]}).join(', '));
+  L.push('On the call: '+FL.talk.map(function(k){return flLab('talk',k).toLowerCase()}).join(', '));
+  L.push('To cover first: '+FL.sure.map(function(k){return flLab('sure',k).toLowerCase()}).join(', '));
+  L.push('Preferred: '+FL.via+', '+FL.day+', '+FL.slot+' India time.');
+  return L.join('\n');
+}
+function flDone(){
+  var rows=[['For',flLab('who',FL.who)],['Matters most',flLab('why',FL.why)+', '+flLab('dig',FL.dig).toLowerCase()],['On the call',FL.talk.map(function(k){return flLab('talk',k)}).join(', ')],['To cover first',FL.sure.map(function(k){return flLab('sure',k)}).join(', ')],['When',FL.via+', '+FL.day+', '+FL.slot+' India time']];
+  var n=el('<p class="fl-st">Requested</p><h2 class="q">Your call is requested.</h2><p class="fs">Your reference is '+FL.code+'. Send it to Magnify on WhatsApp so they have your answers and your number.</p>'+
+   '<div class="plan">'+rows.map(function(r){return '<div><small>'+r[0]+'</small><p>'+r[1]+'</p></div>'}).join('')+'</div>'+
+   '<div class="fl-act"><a class="btn" id="flwa" target="_blank" rel="noopener">Send to Magnify on WhatsApp '+ARROW+'</a><button class="btn line" id="flcp">Copy the brief</button></div>'+
+   '<p class="fine">Magnify confirms the time with you. An introduction, not advice or an offer. Capital is at risk, and targets are not guarantees.</p>');
+  var msg=flBrief();n.querySelector('#flwa').href='https://wa.me/?text='+encodeURIComponent(msg);
+  var cp=n.querySelector('#flcp');cp.onclick=function(){function ok(){cp.textContent='Copied'}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(ok,ok);else ok()};
+  return n;
+}
+function flImg(k){
+  var wrap=document.getElementById('flimg');if(!wrap||wrap.dataset.cur===k)return;wrap.dataset.cur=k;
+  wrap.querySelectorAll('img').forEach(function(im){var on=im.dataset.k===k;if(on&&!im.getAttribute('src'))im.src=IMG[k];im.classList.toggle('on',on)});
+}
+function flLed(step,hl){
+  var f=famT(),rows=[['res','Residence','For '+f+'.'],['est','The estate','Seven days each year in the Alentejo.'],['edi','Editory','Seven days each year at any Editory hotel.*'],['cel','The cellar','A hundred bottles each year, given to you.'],['clu','The Clube','A private club of fellow investors.'],['ret','The target','About 6% a year. A target, not a guarantee.'],['ent','The entry','€500,000 into one regulated fund.']];
+  var n={who:0,why:4,dig:4,stand:6,lad:6,talk:6,sure:6,ans:7,when:7,done:7}[step]||1;
+  var led=document.getElementById('flled');
+  led.innerHTML='<p class="lab">Your Da Gama</p>'+rows.map(function(r,i){return '<div class="lr'+(i<n?' on':'')+(hl.indexOf(r[0])>-1?' hl':'')+'"><b>'+r[1]+'</b><span>'+r[2]+'</span></div>'}).join('')+'<p class="fn'+(n>=3?' on':'')+'">* Travel not included.</p>';
+}
+function flChrome(step){
+  var N=FLN[step]||7;document.querySelectorAll('#flpr i').forEach(function(i,x){i.classList.toggle('d',x<N)});
+  var why={mob:['res'],land:['res'],edu:['res'],stay:['est','edi','cel'],ret:['ret']}[FL.why]||[];
+  var k={who:'family',why:FL.why?FLI[FL.why]:'manor',dig:FL.why?FLI[FL.why]:'manor',stand:'estate',talk:'lobby',sure:'library',ans:'library',when:'sunset',done:'sunset'}[step];
+  if(step==='lad'){var id=FL.lad[FL.li];k=FLI[id];why={wk:['est','edi','cel'],rs:['res'],lp:['res'],tm:[]}[id]}
+  flImg(k);flLed(step,why);
 }
 function hook(){
   var n=el('<h1>A door to Europe, on a Portuguese vineyard.</h1>'+
@@ -1878,7 +2150,7 @@ function toHome(e){
 var menu0;
 document.getElementById('hlock').onclick=toHome;document.getElementById('nblogo').onclick=toHome;
 fresh();
-(function(){var m=/^#\/([a-z]+)/.exec(location.hash);if(m&&PGS.indexOf(m[1])>=0)cur='pg:'+m[1]})();
+(function(){var m=/^#\/([a-z]+)/.exec(location.hash);if(m&&m[1]==='reserve'){flowNew();cur='flow'}else if(m&&PGS.indexOf(m[1])>=0)cur='pg:'+m[1]})();
 render();
 })();
 </script>
