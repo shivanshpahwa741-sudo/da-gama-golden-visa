@@ -148,13 +148,13 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
 .vh .vr{position:absolute;right:var(--pad);bottom:34px;z-index:3;font-size:13px}
 
 .sld{background:var(--paper);padding:clamp(28px,4vw,56px) 0 clamp(20px,3vw,36px);overflow:hidden}
+.sld figure{flex:0 0 auto;height:clamp(300px,58vh,600px);position:relative;scroll-snap-align:center;margin:0;overflow:hidden;background:#d9d3c8}
+.sld img{height:100%;width:auto;display:block}
 .sld .trk{display:flex;gap:clamp(10px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .sld .trk::-webkit-scrollbar{display:none}
-.sld figure{flex:0 0 min(64vw,880px);aspect-ratio:3/2;position:relative;scroll-snap-align:center;margin:0;overflow:hidden;background:#d9d3c8}
-.sld img{width:100%;height:100%;object-fit:cover;display:block}
 .sld figcaption{position:absolute;left:16px;bottom:14px;color:#fff;font-size:12px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .sld .meta{display:flex;justify-content:space-between;gap:16px;padding:14px var(--pad) 0;font-size:12px;color:var(--ink-3)}
-@media (max-width:760px){.sld figure{flex-basis:86vw}}
+@media (max-width:760px){.sld figure{height:clamp(260px,52vh,420px)}}
 .open{padding:clamp(88px,12vw,180px) var(--pad);background:var(--paper)}
 .open .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
 .open h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5.6vw,80px);line-height:1.04;letter-spacing:-.01em;color:var(--ink)}
@@ -209,7 +209,7 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
 .hb2 .t{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(36px,8vh,88px);z-index:2;max-width:980px}
 .hb2 h2{color:#fff;font-family:var(--serif);font-weight:300;font-size:clamp(34px,5.4vw,78px);line-height:1.06;letter-spacing:-.01em}
 .hb2 p{margin-top:14px;font-size:clamp(14px,1.4vw,18px);opacity:.9}
-.legend{padding:14px var(--pad);font-size:12px;color:var(--ink-3);background:var(--paper)}
+.fn{font-size:10px;line-height:1.4;color:var(--ink-3);font-style:normal;letter-spacing:.01em}.legend{padding:14px var(--pad);font-size:10px;color:var(--ink-3);background:var(--paper)}
 .price{padding:clamp(80px,11vw,160px) var(--pad);background:var(--paper)}
 .price .wrap{max-width:900px;margin:0 auto}
 .price .big{font-family:var(--serif);font-weight:300;font-size:clamp(64px,13vw,168px);line-height:.95;letter-spacing:-.02em}
@@ -507,11 +507,11 @@ var IMG={sunset:B+'sunset.jpg',estate:B+'estate.jpg',vineyard:B+'vineyard.jpg',p
   flight:P+'flight.jpg',library:P+'library.jpg',library2:P+'library2.jpg',algarve:P+'algarve.jpg',algarve2:P+'algarve2.jpg',
   children:P+'children.jpg',douro:P+'douro.jpg',douro2:P+'douro2.jpg',douro3:P+'douro3.jpg',estate2:P+'estate2.jpg',
   estate3:P+'estate3.jpg',poolview:P+'poolview.jpg',lisbon:P+'lisbon.jpg',lisbon2:P+'lisbon2.jpg',olive:P+'olive.jpg',
-  pergola:P+'pergola.jpg',table:P+'table.jpg',tram:P+'tram.jpg',
+  pergola:P+'pergola.jpg',table:P+'table.jpg',tables:'img/graded/stills/tables.jpg',whitehouse:'img/graded/stills/whitehouse.jpg',farmhouse:'img/graded/stills/farmhouse.jpg',deckchairs:'img/graded/stills/deckchairs.jpg',corkoak:'img/graded/stills/corkoak.jpg',barn:'img/graded/stills/barn.jpg',arch:'img/graded/stills/arch.jpg',window:'img/graded/stills/window.jpg',tram:P+'tram.jpg',
   villa:V+'villa.jpg',hall:X+'hall.jpg',wall:X+'wall.jpg',manor:X+'manor.jpg',house:X+'house.jpg',basket:X+'basket.jpg',toast:X+'toast.jpg',tp_drone:X+'tp_drone.jpg',tp_pool:X+'tp_pool.jpg',tp_tower:X+'tp_tower.jpg',tp_gate:X+'tp_gate.jpg',tp_lounge:X+'tp_lounge.jpg',tp_suite:X+'tp_suite.jpg',lx_barrels:X+'barrels.jpg',lx_hills:X+'hills.jpg',lx_rows:X+'rows.jpg',lx_aerial:X+'aerial.jpg',lx_grapes:X+'grapes.jpg',lx_garden:X+'garden.jpg',lx_douro:X+'douro.jpg',lx_algarve:X+'algarve.jpg',lx_lisbon:X+'lisbon.jpg',lx_facade:X+'facade.jpg',villa2:V+'villa2.jpg',garden:V+'garden.jpg',hills:V+'hills.jpg',rows:V+'rows.jpg',aerial:V+'aerial.jpg',grapes2:V+'grapes2.jpg',barrels:X+'barrels.jpg'};
 var POS={porto:'62% 30%',facade:'center 35%',estate:'center 55%',sunset:'center 62%',pool:'center 60%',restaurant:'center 50%',lobby:'center 50%',
   poolview:'center 55%',estate3:'center 45%',flight:'center 40%',library:'center 30%',children:'center 40%',olive:'center 35%',tram:'center 40%',villa:'center 45%',villa2:'center 40%',garden:'center 50%',hills:'center 40%',rows:'center 55%',aerial:'center 50%',grapes2:'center 45%',barrels:'center 50%'};
-var CAPS={sunset:'Alentejo',estate:'The estate, Alentejo',vineyard:'The vineyard',porto:'Portugal',facade:'An Editory hotel',pool:'Editory, courtyard',
+var CAPS={tables:'Dinner among the vines',whitehouse:'Alentejo',farmhouse:'The Alentejo plain',deckchairs:'An evening in the hills',corkoak:'Cork oak, Alentejo',barn:'Alentejo, late light',arch:'The Alentejo, from a doorway',window:'Alentejo',sunset:'Alentejo',estate:'The estate, Alentejo',vineyard:'The vineyard',porto:'Portugal',facade:'An Editory hotel',pool:'Editory, courtyard',
   restaurant:'Editory, restaurant',lobby:'Editory, lobby',resort:'Editory, resort',cellar:'The cellar',glass:'From the estate',pour:'From the estate',
   shelf:'From the estate',bottles:'From the estate',grapes:'The harvest',family:'Room to grow',
   flight:'Europe, within reach',library:'Coimbra',library2:'Coimbra',algarve:'The Algarve coast',algarve2:'The Algarve coast',children:'Room to grow',
@@ -533,21 +533,21 @@ node('root',{key:'entry',h:'How may we welcome you?',vis:'pergola',opts:[
   {k:'legacy',l:'The vines at harvest, with the children'},
   {k:'capital',l:'A considered place for capital'},
   {k:'look',l:'Simply exploring'}]});
-node('lk1',{key:'lk1',h:'What draws you here?',vis:'lx_hills',on:function(k,s){s.intent={place:'stay',hotels:'stay',europe:'base',kids:'legacy',fund:'capital'}[k]},opts:[
+node('lk1',{key:'lk1',h:'What draws you here?',vis:'deckchairs',on:function(k,s){s.intent={place:'stay',hotels:'stay',europe:'base',kids:'legacy',fund:'capital'}[k]},opts:[
   {k:'place',l:'The estate and its wine'},{k:'hotels',l:'A week by the sea'},{k:'europe',l:'Residence in Portugal'},
   {k:'kids',l:'A future for the children'},{k:'fund',l:'The fund behind it'}]});
 /* ---- tree 1: summers ---- */
-node('st1',{key:'st1',h:'How would you spend a first morning?',vis:'rows',on:function(k,s){s.stays='love'},opts:[
+node('st1',{key:'st1',h:'How would you spend a first morning?',vis:'tables',on:function(k,s){s.stays='love'},opts:[
   {k:'harvest',l:'In the vines, at first light'},{k:'table',l:'At a long table, unhurried'},
   {k:'together',l:'Together, beneath one roof'},{k:'quiet',l:'Doing nothing at all'}]});
-node('st2',{key:'st2',h:'What do holidays seldom offer?',vis:'lobby',opts:[
+node('st2',{key:'st2',h:'What do holidays seldom offer?',vis:'whitehouse',opts:[
   {k:'strange',l:'Somewhere that comes to know you'},{k:'nothing',l:'Something that lasts beyond the week'},
   {k:'rush',l:'Days without a schedule'},{k:'none',l:'Nothing. They are enough'}]});
 /* ---- tree 2: a second home ---- */
-node('vis1',{key:'vis1',h:'How would the family spend its time?',vis:'olive',opts:[
+node('vis1',{key:'vis1',h:'How would the family spend its time?',vis:'arch',opts:[
   {k:'family',l:'Long summers, together'},{k:'safe',l:'The right to stay, should plans change'},
   {k:'mobility',l:'Easy travel across Europe'},{k:'business',l:'Europe within reach, for work'}]});
-node('bs2',{key:'worry',h:'What do most routes to Europe overlook?',vis:'lobby',opts:[
+node('bs2',{key:'worry',h:'What do most routes to Europe overlook?',vis:'farmhouse',opts:[
   {k:'paper',l:'Someone to hold the paperwork'},{k:'wait',l:'The cost of waiting years'},
   {k:'presence',l:'The wish not to relocate'},{k:'trust',l:'Advisers who can be checked'}]});
 node('routes',{key:'routes',type:'multi',h:'Which routes have been considered?',vis:'lisbon',exclusive:'none',opts:[
@@ -561,12 +561,12 @@ node('lg2',{key:'worry',h:'What do most plans overlook?',vis:'library',opts:[
   {k:'nothing',l:'A reason to come back'},{k:'short',l:'A beginning that outlasts a visa'},
   {k:'paper',l:'Someone to hold the paperwork'},{k:'trust',l:'People who can be met'}]});
 /* ---- tree 4: capital ---- */
-node('inv1',{key:'inv1',h:'What should the capital do?',vis:'garden',opts:[
+node('inv1',{key:'inv1',h:'What should the capital do?',vis:'barn',opts:[
   {k:'safe',l:'Rest in real assets'},{k:'steady',l:'Earn quietly, year on year'},
   {k:'growth',l:'Grow, with patience'},{k:'spread',l:'Sit beyond one country'}]});
-node('steady6',{key:'steady6',h:'What else should it offer?',vis:'hills',opts:[
+node('steady6',{key:'steady6',h:'What else should it offer?',vis:'window',opts:[
   {k:'yes',l:'Stays and wine, every year'},{k:'more',l:'Residence in Portugal, for the family'}]});
-node('cp2',{key:'worry',h:'What is missing from most investments?',vis:'barrels',on:function(k,s){s.eight=null},opts:[
+node('cp2',{key:'worry',h:'What is missing from most investments?',vis:'corkoak',on:function(k,s){s.eight=null},opts:[
   {k:'idle',l:'Something to enjoy along the way'},{k:'number',l:'A return that is more than a figure'},
   {k:'opaque',l:'Sight of what is owned'},{k:'onecountry',l:'Reach beyond one country'}]});
 /* ---- the doubt every branch meets: the price ---- */
@@ -633,15 +633,15 @@ function beat(id,s){
   switch(id){
     case 'root': return {
       stay:'Seven days each year at the estate, among vines and century-old olive trees.',
-      base:'Portugal, with a residence permit for the whole family, subject to the rules.',
-      legacy:'Summers in the Alentejo, and a residence permit for the family. Capital is invested, not spent.',
+      base:'Portugal, with Schengen travel and residence for the whole family.',
+      legacy:'Summers in the Alentejo, and a residence permit for the family. Your capital is invested.',
       capital:'A wine estate and Editory hotels, held in a Portuguese fund regulated by the CMVM.',
       look:'Take your time.'}[v];
     case 'lk1': return {
       place:'Six and a half hectares in the Alentejo, with a nineteenth-century palace being restored.',
       hotels:'Editory hotels in Lisbon, Porto, the Algarve, Madeira and the Azores.',
-      europe:'A residence permit for the family, with Schengen travel, subject to the rules.',
-      kids:'Residence opens Portugal\'s schools to the children. Each school decides on a place.',
+      europe:'Schengen travel and residence in Portugal for the whole family.',
+      kids:'Residence opens Portugal\'s schools and universities to the children.',
       fund:'A closed-end fund, registered with the CMVM, Portugal\'s regulator.'}[v];
     case 'st1': return {
       harvest:'Harvest days and tastings belong to the estate year.',
@@ -656,7 +656,7 @@ function beat(id,s){
     case 'vis1': return {
       family:'Seven days each year at the estate, with the family on one application.',
       safe:'Portugal is calm and family-friendly. Magnify\'s brochure ranks it the 4th safest country.',
-      mobility:'The permit brings Schengen travel for everyone on the application, subject to the rules.',
+      mobility:'Schengen travel for everyone on the application.',
       business:'Schengen travel, and the right to live in Portugal when needed.'}[v];
     case 'bs2': return {
       paper:'Magnify coordinates the paperwork: legal documents, tax registration, translations and a bank account.',
@@ -665,21 +665,21 @@ function beat(id,s){
       trust:'The fund is registered with the CMVM. Bison Bank is custodian and BDO the auditor. The team can be met by video.'}[v];
     case 'routes': return (s.routes.length&&s.routes.indexOf('none')<0)?'Da Gama costs more than Hungary and some Greek routes. Magnify sets them side by side.':'A clean start.';
     case 'lg1': return {
-      study:'Residence opens Portugal\'s schools and universities. Each school decides on a place.',
-      choice:'Schengen travel comes with the permit. Living in another EU country is a separate matter.',
-      passport:'A passport is a separate application, about ten years on for most, and is not promised. Residence comes first.',
+      study:'Residence opens Portugal\'s schools and universities.',
+      choice:'Schengen travel comes with the permit.',
+      passport:'Residence comes first. Most non-EU nationals are eligible to apply for citizenship after about ten years.',
       home:'Seven days at the estate and seven at an Editory hotel: weeks to return to each year.'}[v];
     case 'lg2': return {
       nothing:'Seven days at the estate and seven at an Editory hotel: weeks to return to each year.',
-      short:'Residence follows about six months after applying, and permanent residence from year five, under the rules at the time.',
+      short:'Residence follows about six months after applying, and permanent residence from year five.',
       paper:'Magnify coordinates the paperwork for the whole family, on one application.',
       trust:'The fund is registered with the CMVM. Bison Bank is custodian and BDO the auditor.'}[v];
     case 'inv1': return {
       safe:'Capital goes into real assets: a wine estate, and hotel units for a brand in the SONAE group, through a CMVM-regulated fund.',
-      steady:'The fund targets about 6% a year, with real assets behind it. The target can be missed, and capital is at risk.',
+      steady:'The fund targets about 6% a year, with real assets behind it.',
       growth:'The fund aims for steady returns from real assets. Growth beyond that is worth raising on the call.',
       spread:'Euro assets in a Portuguese regulated fund: a different currency and jurisdiction from home.'}[v];
-    case 'steady6': return v==='yes'?'Seven days at the estate and seven at an Editory hotel, with 100 bottles each year. The return target is about 6%.':'A residence permit for the family comes with the same fund, subject to the rules.';
+    case 'steady6': return v==='yes'?'Seven days at the estate and seven at an Editory hotel, with 100 bottles each year. The return target is about 6%.':'Residence for the family comes with the same fund.';
     case 'cp2': return {
       idle:'You get seven days at the estate and seven at an Editory hotel. There are 100 bottles each year too, and a place in the Private Investors Clube.',
       number:'Capital sits in an estate and hotels that can be visited, with a return target of about 6% a year alongside.',
@@ -692,7 +692,7 @@ function beat(id,s){
       return s.intent==='capital'?'Weigh the risk against the return, and check the liquidity. The stays and the wine come on top, along with the residence permit.'
         :'A share of a fund that invests in the estate and the hotels. It comes with seven days at each, and 100 bottles of wine each year.';
     case 'study': return {
-      yes:'Residence opens Portugal\'s schools and universities. Study elsewhere in the EU is separate, and citizenship changes the picture.',
+      yes:'Residence opens Portugal\'s schools and universities.',
       maybe:'It remains there, should it be wanted.',
       no:'Then the plan does not lean on schools.'}[v];
     case 'dual': return {
@@ -707,9 +707,9 @@ function beat(id,s){
     case 'fam':
       n=famN(f);kids=kidsN(f);
       if(n===1) return 'Just you for now. A family can be added.';
-      return n+' people on one application, subject to '+(kids?'age and dependency rules.':'the rules.')+
+      return n+' people on one application.'+
         (kids&&s.intent==='stay'?' A week at the estate with the children, every year.':'')+
-        ((f.c13+f.c19)>0?' Each child\'s age is checked early.':'')+(f.parents?' Dependent parents are included, subject to the rules.':'');
+        ((f.c13+f.c19)>0?' Each child\'s age is checked early.':'')+(f.parents?' Dependent parents are included.':'');
     case 'decide': return {me:'A direct conversation.',couple:'A conversation for two.',family:'A family decision. Everyone is welcome'+(kidsN(s.fam)?', children included.':'.'),advisor:'Magnify works gladly with an adviser'+(s.home==='india'?' and a CA.':'.')}[v];
   }
   return '';
@@ -1036,9 +1036,9 @@ function singleScreen(o){
 var HS=[['villa','Portuguese wine country, illustrative','','',''],
  ['estate','The estate, Alentejo','01 &middot; The estate','Seven days each year, among the vines.','A restored nineteenth-century palace, an hour and forty minutes from Lisbon.'],
  ['hall','The cellar, illustrative','02 &middot; The cellar','A hundred bottles, each year.','Personalised, from the estate\'s own cellar.'],
- ['pool','An Editory hotel','03 &middot; Editory','Seven days at an Editory hotel.','Lisbon, Porto, the Algarve, Madeira, the Azores. Travel not included.'],
+ ['pool','An Editory hotel','03 &middot; Editory','Seven days at an Editory hotel.','Lisbon, Porto, the Algarve, Madeira, the Azores*<i class="fn">* Travel not included.</i>'],
  ['restaurant','Editory, restaurant','04 &middot; The Clube','A private club of fellow investors.','A cellar and a lounge, plus a dining room.'],
- ['vineyard','The vineyard','05 &middot; Residence','The right to live in Portugal.','A residence permit for the family, asking about seven days each year there. A permit, not a property. Citizenship is a separate application, about ten years on for most.']];
+ ['vineyard','The vineyard','05 &middot; Residence','Residence in Portugal, for the whole family.','Schengen travel for you, your partner, your children and dependent parents.']];
 function nudge(q,l){return '<div class="nudge reveal"><p>'+q+'</p><button class="bj" data-bj>'+(l||'Reserve')+' '+ARROW+'</button></div>'}
 function hband(k,h,p,id,q){return '<section class="hb2 slim dark"'+(id?' id="'+id+'"':'')+'><img src="'+IMG[k]+'" alt="" decoding="async" style="object-position:'+(POS[k]||'center')+'"><div class="t"><h2 class="reveal">'+h+'</h2>'+(p?'<p class="reveal">'+p+'</p>':'')+(q?'<p class="nq reveal">'+q+'</p><button class="bj reveal" data-bj>Reserve '+ARROW+'</button>':'')+'</div></section>'}
 function heroMotion(){
@@ -1058,20 +1058,20 @@ function home(){
   var nb=document.getElementById('nb'),menu=document.getElementById('menu');
   var html=
   '<section class="vh dark" id="vh"><video class="vp" src="media/hero.mp4" poster="img/graded/pin/pergola.jpg" autoplay muted loop playsinline preload="auto"></video><div class="vl">Da Gama &middot; Alentejo, Portugal</div><div class="vr">Scroll</div></section>'+
-  '<section class="sld" id="sld"><div class="trk"><figure><img src="img/graded/stills/palace-a.jpg" alt="" decoding="async" loading="lazy"><figcaption>The estate, Alentejo</figcaption></figure><figure><img src="img/graded/pin/pergola.jpg" alt="" decoding="async" loading="lazy"><figcaption>Dinner among the vines</figcaption></figure><figure><img src="img/graded/brochure/vineyard.jpg" alt="" decoding="async" loading="lazy"><figcaption>The vineyard</figcaption></figure><figure><img src="img/graded/stills/palace-b.jpg" alt="" decoding="async" loading="lazy"><figcaption>The estate, Alentejo</figcaption></figure><figure><img src="img/graded/brochure/sunset.jpg" alt="" decoding="async" loading="lazy"><figcaption>Alentejo</figcaption></figure><figure><img src="img/graded/stills/lisbon-flag.jpg" alt="" decoding="async" loading="lazy"><figcaption>Lisbon</figcaption></figure></div><div class="meta"><span id="sldn">01 / 06</span><span>Photography is illustrative of Portugal and the estate.</span></div></section>'+
+  '<section class="sld" id="sld"><div class="trk"><figure><img src="img/graded/stills/palace-a.jpg" width="1600" height="900" alt="" decoding="async" loading="lazy"><figcaption>The estate, Alentejo</figcaption></figure><figure><img src="img/graded/stills/tables.jpg" width="968" height="1600" alt="" decoding="async" loading="lazy"><figcaption>Dinner among the vines</figcaption></figure><figure><img src="img/graded/stills/whitehouse.jpg" width="736" height="1097" alt="" decoding="async" loading="lazy"><figcaption>Alentejo</figcaption></figure><figure><img src="img/graded/pin/pergola.jpg" width="735" height="490" alt="" decoding="async" loading="lazy"><figcaption>Dinner among the vines</figcaption></figure><figure><img src="img/graded/stills/farmhouse.jpg" width="933" height="1160" alt="" decoding="async" loading="lazy"><figcaption>The Alentejo plain</figcaption></figure><figure><img src="img/graded/stills/palace-b.jpg" width="1600" height="900" alt="" decoding="async" loading="lazy"><figcaption>The estate, Alentejo</figcaption></figure><figure><img src="img/graded/stills/arch.jpg" width="760" height="1140" alt="" decoding="async" loading="lazy"><figcaption>The Alentejo, from a doorway</figcaption></figure><figure><img src="img/graded/stills/deckchairs.jpg" width="1080" height="1321" alt="" decoding="async" loading="lazy"><figcaption>An evening in the hills</figcaption></figure><figure><img src="img/graded/stills/corkoak.jpg" width="564" height="846" alt="" decoding="async" loading="lazy"><figcaption>Cork oak, Alentejo</figcaption></figure><figure><img src="img/graded/brochure/vineyard.jpg" width="2400" height="1350" alt="" decoding="async" loading="lazy"><figcaption>The vineyard</figcaption></figure><figure><img src="img/graded/stills/barn.jpg" width="1200" height="1600" alt="" decoding="async" loading="lazy"><figcaption>Alentejo, late light</figcaption></figure><figure><img src="img/graded/stills/lisbon-flag.jpg" width="1600" height="900" alt="" decoding="async" loading="lazy"><figcaption>Lisbon</figcaption></figure><figure><img src="img/graded/stills/window.jpg" width="736" height="452" alt="" decoding="async" loading="lazy"><figcaption>Alentejo</figcaption></figure><figure><img src="img/graded/brochure/sunset.jpg" width="2600" height="1733" alt="" decoding="async" loading="lazy"><figcaption>Alentejo</figcaption></figure></div><div class="meta"><span id="sldn">01 / 14</span><span class="fn">* Travel not included. Photography is illustrative of Portugal and the estate.</span></div></section>'+
   '<section class="open"><div class="in"><h1 class="reveal">Return each year to the Alentejo.</h1><div class="rt reveal"><p>Da Gama is a wine estate in the Alentejo and the hotels of the Editory Collection, held in a single private fund. Each year, investors return as guests for seven days at each. Their families may apply for Portuguese residence through the Golden Visa.</p><button class="bj" data-bj>Reserve '+ARROW+'</button><small class="hs-sm" style="color:var(--ink-2);text-shadow:none">A few questions, under a minute.</small></div></div></section>'+
   '<section class="hs dark" id="hs"><div class="hs-in"><div class="hs-img">'+HS.map(function(h){return '<img src="'+IMG[h[0]]+'" alt="" decoding="async" style="object-position:'+(POS[h[0]]||'center')+'">'}).join('')+'</div>'+
     '<div class="hs-q" style="opacity:0"><p></p><button class="bj" data-bj>Reserve '+ARROW+'</button></div>'+
     '<div class="hs-cap" data-i="0">'+HS[0][1]+'</div><div class="hs-cue">Scroll</div><div class="hs-bar"><i></i></div></div></section>'+
-  '<section class="sp" id="estate"><figure class="pic reveal"><img src="'+IMG.house+'" alt="" decoding="async"><figcaption>Illustrative. A stone house among the vines.</figcaption></figure><div class="tx reveal"><p class="lab">The estate</p><h2>Six and a half hectares of the Alentejo.</h2><p class="b">An hour and forty minutes from Lisbon, a nineteenth-century palace stands among vines and century-old olive trees, restored as twelve suites and six apartments. Investors stay seven days each year. Magnify confirms which parts open in the first year.</p>'+nudge('Arrive in the afternoon. Nothing is scheduled until morning.')+'</div></section>'+
+  '<section class="sp" id="estate"><figure class="pic reveal"><img src="'+IMG.house+'" alt="" decoding="async"><figcaption>Illustrative. A stone house among the vines.</figcaption></figure><div class="tx reveal"><p class="lab">The estate</p><h2>Six and a half hectares of the Alentejo.</h2><p class="b">An hour and forty minutes from Lisbon, a nineteenth-century palace stands among vines and century-old olive trees, restored as twelve suites and six apartments. Investors stay seven days each year. Lisbon is an hour and forty minutes away, and Editory hotels in Porto and the Algarve are the second week.</p>'+nudge('Arrive in the afternoon. Nothing is scheduled until morning.')+'</div></section>'+
   '<section class="sp port" id="cellar"><figure class="pic reveal"><img src="'+IMG.lx_barrels+'" alt="" decoding="async"><figcaption>Illustrative. A stone cellar.</figcaption></figure><div class="tx reveal"><p class="lab">The cellar</p><h2>A hundred bottles, each year.</h2><p class="b">Each year, the estate sends 100 personalised bottles to its investors. The Private Investors Clube gathers a cellar and a lounge, plus a dining room.</p>'+nudge('Harvest, then the cellar. A hundred bottles for the year ahead.')+'</div></section>'+
-  '<section class="places" id="hotels"><div class="hd reveal"><p class="lab">Editory</p><h2>A second week, by the water.</h2><p class="b">Seven days each year at an Editory hotel, travel not included. Lisbon, Porto, the Algarve, Madeira and the Azores.</p>'+nudge('The Atlantic at Lagos, or the river at Porto.')+'</div>'+
-    '<div class="tri"><figure class="reveal"><img src="'+IMG.lx_lisbon+'" alt="" decoding="async" style="object-position:'+(POS.lx_lisbon||'center')+'"><figcaption>Lisbon</figcaption></figure><figure class="reveal"><img src="'+IMG.lx_douro+'" alt="" decoding="async"><figcaption>Porto and the Douro</figcaption></figure><figure class="reveal"><img src="'+IMG.lx_algarve+'" alt="" decoding="async"><figcaption>The Algarve</figcaption></figure></div><p class="legend">Photography is illustrative of Portugal and Editory hotels.</p></section>'+
-  hband('manor','Residence in Portugal.','A residence permit for the investor, partner, children and dependent parents, subject to the rules. It asks for about seven days each year in Portugal, on average. A permit, not a property.','family','Citizenship is a separate application, about ten years on for most, and is not promised.')+
-  '<section class="price" id="price"><div class="wrap"><p class="kick reveal">The entry</p><div class="big reveal">€500,000</div><p class="sub reveal">A single private fund. The stays, the wine and the route to residence belong to it. Legal and visa costs are separate.</p><div style="margin-top:48px">'+
+  '<section class="places" id="hotels"><div class="hd reveal"><p class="lab">Editory</p><h2>A second week, by the water.</h2><p class="b">Seven days each year at an Editory hotel*, in Lisbon, Porto, the Algarve, Madeira or the Azores.</p>'+nudge('The Atlantic at Lagos, or the river at Porto.')+'</div>'+
+    '<div class="tri"><figure class="reveal"><img src="'+IMG.lx_lisbon+'" alt="" decoding="async" style="object-position:'+(POS.lx_lisbon||'center')+'"><figcaption>Lisbon</figcaption></figure><figure class="reveal"><img src="'+IMG.lx_douro+'" alt="" decoding="async"><figcaption>Porto and the Douro</figcaption></figure><figure class="reveal"><img src="'+IMG.lx_algarve+'" alt="" decoding="async"><figcaption>The Algarve</figcaption></figure></div><p class="legend fn">* Travel not included. Photography is illustrative of Portugal and Editory hotels.</p></section>'+
+  hband('manor','Residence in Portugal, for the whole family.','A Portuguese residence permit with Schengen travel for the investor, the partner, the children and dependent parents. It needs about seven days each year in Portugal, on average.','family','Eligible to apply for citizenship after about ten years.')+
+  '<section class="price" id="price"><div class="wrap"><p class="kick reveal">The entry</p><div class="big reveal">€500,000</div><p class="sub reveal">You invest €500,000 in a single private fund. The stays, the wine and the route to residence come with your investment. Legal and visa costs are separate.</p><div style="margin-top:48px">'+
     '<details><summary>How the fund works</summary><div class="dd"><p>Da Gama is a closed-end fund run by Magnify Capital Partners and registered with the Portuguese regulator, the CMVM. It invests in a wine estate in the Alentejo and in hotel units for the Editory Collection.</p><p>The term is 8 years, and investors can vote to extend it by 2. The target return is about 6% a year. It can be missed, and your capital is at risk.</p></div></details>'+
-    '<details><summary>What it comes with</summary><div class="dd"><p>Seven days a year at the wine estate and seven at an Editory hotel, with travel not included. Each year, a hundred personalised bottles of wine are given to you. A place at the Private Investors Clube, with a cellar and a lounge, plus a dining room.</p><p>The estate is still being built out, with 12 suites and 6 apartments planned.</p></div></details>'+
-    '<details><summary>The Golden Visa</summary><div class="dd"><p>The fund qualifies for Portugal\'s residence-by-investment route, with two legal opinions on eligibility. The residence permit covers you, your partner, your children and dependent parents, subject to the rules.</p><p>About seven days a year in Portugal, on average. Residence and citizenship are separate processes, and Magnify promises no timeline. Magnify coordinates the paperwork, from legal documents to a bank account.</p></div></details>'+
+    '<details><summary>What it comes with</summary><div class="dd"><p>Seven days a year at the wine estate and seven at an Editory hotel*. Each year, a hundred personalised bottles of wine are given to you. A place at the Private Investors Clube, with a cellar and a lounge, plus a dining room.</p><p>The estate is still being built out, with 12 suites and 6 apartments planned.</p><p class="fn">* Travel not included.</p></div></details>'+
+    '<details><summary>The Golden Visa</summary><div class="dd"><p>The fund qualifies for Portugal\'s residence-by-investment route, with two legal opinions on eligibility. The residence permit covers you, your partner, your children and dependent parents.</p><p>It needs about seven days a year in Portugal, on average. Citizenship is a separate application, about ten years on for most. Magnify coordinates the paperwork, from legal documents to a bank account.</p></div></details>'+
     '<details><summary>Who runs it</summary><div class="dd"><p>Magnify Capital Partners, a team with experience managing funds totalling over €1.3 billion.</p><div class="ppl2"><div><b>António Vieira da Silva</b>Chairman and founder</div><div><b>João Barata</b>Founder and board director</div><div><b>Pedro Ortigão Correia</b>Board member</div><div><b>Joaquim Chambel</b>Board member</div></div><p style="margin-top:16px">Custodian: Bison Bank. Auditor: BDO. Regulator: the CMVM. You can speak with the team by video before you decide.</p></div></details>'+
     '<details><summary>The costs</summary><div class="dd"><p>A 1% subscription fee and a 1.5% annual management fee on subscribed capital, plus a performance share above a 3% hurdle, set out in the fund documents. Legal and visa costs are separate.</p></div></details>'+
     '<details><summary>The risks</summary><div class="dd"><p>Capital is at risk. The 6% is a target and can be missed. Magnify supports early exits and does not guarantee them. This page is an introduction, not advice or an offer.</p></div></details>'+
@@ -1082,7 +1082,7 @@ function home(){
   clearInterval(window.__sldT);
   (function(){var sec=view.querySelector('#sld');if(!sec)return;var trk=sec.querySelector('.trk'),figs=trk.querySelectorAll('figure'),n=figs.length,i=0,pause=0,num=sec.querySelector('#sldn');
     function at(k){var f=figs[k];trk.scrollTo({left:f.offsetLeft-(trk.clientWidth-f.clientWidth)/2,behavior:'smooth'})}
-    function sync(){var c=trk.scrollLeft+trk.clientWidth/2,best=0,bd=1e9;figs.forEach(function(f,k){var d=Math.abs(f.offsetLeft+f.clientWidth/2-c);if(d<bd){bd=d;best=k}});i=best;num.textContent=('0'+(best+1)).slice(-2)+' / 0'+n}
+    function sync(){var c=trk.scrollLeft+trk.clientWidth/2,best=0,bd=1e9;figs.forEach(function(f,k){var d=Math.abs(f.offsetLeft+f.clientWidth/2-c);if(d<bd){bd=d;best=k}});i=best;num.textContent=('0'+(best+1)).slice(-2)+' / '+('0'+n).slice(-2)}
     ['pointerdown','touchstart','wheel'].forEach(function(e){trk.addEventListener(e,function(){pause=Date.now()+12000},{passive:true})});
     trk.addEventListener('scroll',sync,{passive:true});
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -1214,7 +1214,7 @@ function weave(q,s){
   var fam=famN(s.fam)>1;
   return {capital:'Behind it, a regulated fund with real assets and a clear term.',
    sanctuary:fam?'And a residence permit for the whole family, if you ever need to use it.':'And a residence permit, if you ever need to use it.',
-   mobility:'And Schengen travel'+(fam?' for the family':'')+', subject to the rules.',
+   mobility:'And Schengen travel'+(fam?' for the family':'')+'.',
    legacy:'And, for the children, a residence permit to grow into.',
    belonging:s.stays==='not'?'And two weeks a year at the estate and an Editory hotel, only if you want them.':'And two weeks a year at the estate and an Editory hotel.',
    horizon:'And a long road to citizenship, separate from the residence.',
@@ -1282,7 +1282,7 @@ function heard(s){
   if(s.intent!=='stay')add(2,HEARD.stays[s.stays]);
   if(s.havepass)add(1,HEARD.havepass[s.havepass]);
   if(famN(f)===1)add(2,['It is just you for now.','So we plan for you, and leave room for the family later.']);
-  else add(2,['On the application: '+famSay(f)+'.',teens?'So we plan around each age, with schools and timing in view.':(k?'So we plan the stays and the timing around the children.':(f.parents?'So we include your parents, subject to the rules.':'So we plan for two.'))]);
+  else add(2,['On the application: '+famSay(f)+'.',teens?'So we plan around each age, with schools and timing in view.':(k?'So we plan the stays and the timing around the children.':(f.parents?'So we include your parents.':'So we plan for two.'))]);
   add(1,HEARD.study[s.study]);
   if(s.dual==='me')add(1,['A second citizenship matters to you.','So we are clear on the road, and on your home country\'s rules.'+(s.home==='india'?' For India, that means counsel first.':'')]);
   if(s.dual==='kids')add(1,['A second citizenship matters, mainly for the children.','So we map each child\'s route separately.'+(s.home==='india'?' For India, counsel first.':'')]);
@@ -1311,13 +1311,13 @@ function pillarFor(l,s){
   case 'sanctuary':
     h=k?'The right to live in Portugal, for the whole family.':(f.parents?'The right to live in Portugal, for the whole household.':'The right to live in Portugal, when you need it.');img=n>1?IMG.family:IMG.olive;
     li.push('Golden Visa residence through the ARI fund route, with two legal opinions on eligibility.');
-    li.push(n>1?'On one application: '+famSay(f).replace(/^you and /,'you and ').replace(/^you, /,'you, ')+', subject to the rules.':'You first. Your family can be added later, subject to the rules.');
+    li.push(n>1?'On one application: '+famSay(f).replace(/^you and /,'you and ').replace(/^you, /,'you, ')+'.':'You first. Your family can be added later.');
     li.push((s.intent==='planb'||s.vis1==='safe'||s.prk1==='family'||s.pas1==='security')?'Magnify\'s brochure ranks Portugal the 4th safest country in the world. That is their claim.':'Schengen travel comes with the permit, so the family can move freely for short stays.');
     if(s.home==='india')li.push('A European address and a euro asset beyond India. The foreign-asset rules come first.');
     break;
   case 'mobility':
     h=s.vis1==='business'?'A European base for business.':(k?'Europe, open to the whole family.':'Europe, on your terms.');img=IMG.flight;
-    li.push('Residence in Portugal brings Schengen travel'+(n>1?' for the family':'')+', from early on and subject to the rules.');
+    li.push('Residence in Portugal brings Schengen travel'+(n>1?' for the family':'')+', from early on.');
     li.push('About 7 days a year in Portugal on average is all the permit asks.');
     li.push(s.vis1==='business'?'Residence in Portugal, for when you need to be there.':'Short stays across Schengen. It is not the right to live elsewhere in the EU.');
     if(s.havepass==='yes')li.push('Alongside the passport you already hold.');
@@ -1325,14 +1325,14 @@ function pillarFor(l,s){
   case 'legacy':
     h=s.study==='yes'?'Europe is the plan for the children.':(teens?'A European start for the teenagers.':(f.c0?'Room for the children to grow into Europe.':'Their Europe, if they want it.'));img=(s.study==='yes'||teens)?IMG.library:IMG.children;
     if(f.c0)li.push('The young ones: summers at the estate, with Lisbon and the coast within reach.');
-    if(teens)li.push('The teenagers: residence opens Portugal\'s schools and universities. Places are subject to each school\'s admissions.');
+    if(teens)li.push('The teenagers: residence opens Portugal\'s schools and universities.');
     if(f.c19)li.push('Adult children can join only if they count as dependants under the rules, so counsel checks each one.');
     li.push(s.study==='yes'?'You said Europe is the plan, so counsel maps each child\'s route.':(s.study==='no'?'They may study elsewhere. The residence permit is there either way.':'Study in Europe stays a possibility for later.'));
     if(s.dual==='kids')li.push('Each child\'s citizenship follows its own route, mapped child by child.');
     break;
   case 'belonging':
     h=s.stays==='love'?'Two weeks a year, yours.':(s.stays==='not'?'Two weeks a year, if you ever want them.':'Two weeks a year, whenever you like.');img=IMG.pool;
-    li.push('7 days at the wine estate and 7 days at an Editory hotel. Travel is not included.');
+    li.push('7 days at the wine estate and 7 days at an Editory hotel*.');
     li.push('100 personalised bottles of wine are given to you every year. The Private Investors Clube adds a cellar and a lounge, plus a dining room.');
     li.push(s.stays==='not'?'Entirely optional. The investment and the residence stand without them.':(k?'Harvest is something to do together.':'Use them as often as you like.'));
     break;
@@ -1368,12 +1368,12 @@ var MOM=[
  {id:'lagos',ord:5,when:'Every year',h:'A week by the sea, in Lagos',p:'Aqualuz Lagos by The Editory, or The Editory Residence Lagos.',img:'algarve',w:{belonging:1,legacy:2,sanctuary:1}},
  {id:'coimbra',ord:6,when:'When it is time to choose a school',h:'Coimbra, for the university',p:'An idea, not part of the offer: Portugal\'s oldest university town, a short way from Lisbon.',img:'library',w:{legacy:4},need:function(s){return s.study==='yes'||(s.fam.c13+s.fam.c19)>0}},
  {id:'papers',ord:1,when:'Year one',h:'The paperwork, handled',p:'Legal coordination, documents, tax registration, certified translations and a bank account, through Magnify\'s 360-degree support.',img:'lobby',w:{horizon:2,capital:1,mobility:1,spread:1,sanctuary:1}},
- {id:'permit',ord:2,when:'The first months',h:'Schengen travel begins',p:'Once the residence permit is issued, short stays across Schengen, subject to the rules.',img:'flight',w:{mobility:3,sanctuary:1},need:function(s){return s.intent==='visa'||s.intent==='passport'}},
+ {id:'permit',ord:2,when:'The first months',h:'Schengen travel begins',p:'Once the residence permit is issued, short stays across Schengen.',img:'flight',w:{mobility:3,sanctuary:1},need:function(s){return s.intent==='visa'||s.intent==='passport'}},
  {id:'club',ord:4,when:'Any visit',h:'The Private Investors Clube',p:'A wine cellar and a lounge, plus a dining room, at the estate.',img:'cellar',w:{belonging:2,capital:1}},
  {id:'y5',ord:7,when:'Year five',h:'Permanent residence may open',p:'If the rules and your stays allow it. Counsel gives the current picture.',img:'douro2',w:{horizon:3,sanctuary:1}},
  {id:'y8',ord:8,when:'Year eight',h:'The term ends, or investors vote',p:'The fund is realised and capital returns as it is, or investors vote to extend by two years. Return of capital is a target and carries risk.',img:'vineyard',w:{capital:3,spread:2},need:function(s){return !s.eight||s.eight!=='long'||s.eightwhy!=='no'}},
  {id:'opt',ord:9,when:'Any year, if you want it',h:'Two weeks, if you ever want them',p:'7 days at the estate and 7 at an Editory hotel. Entirely optional: the investment and residence stand without them.',img:'pool',w:{},need:function(s){return s.stays==='not'},bonus:3},
- {id:'base',ord:2,when:'Any month',h:'A base for work',p:'Residence brings Schengen travel, subject to the rules, so European cities are within reach.',img:'tram',w:{mobility:1},need:function(s){return s.vis1==='business'},bonus:5}
+ {id:'base',ord:2,when:'Any month',h:'A base for work',p:'Residence brings Schengen travel, so European cities are within reach.',img:'tram',w:{mobility:1},need:function(s){return s.vis1==='business'},bonus:5}
 ];
 function year(s){
   var L=lensScores(s);
@@ -1423,7 +1423,7 @@ function straight(){
    {h:'About 6% is a target.',p:'It can be missed, and your capital is at risk.',w:(top('capital')||top('spread'))?3:1},
    {h:'Residence is not citizenship.',p:'For most non-EU nationals, citizenship is a separate process after about ten years.',w:top('horizon')?5:(S.dual&&S.dual!=='no'?3:1)},
    {h:'We will not promise a timeline.',p:'Processing times change. Immigration counsel gives the current picture.',w:top('mobility')?2:1},
-   {h:'Residence does not secure a school place.',p:'It lets your children live in Portugal. Each school decides on admission.',w:(S.study==='yes'||top('legacy'))?4:0},
+   {h:'Residence does not secure a school place.',p:'It lets your children live in Portugal.',w:(S.study==='yes'||top('legacy'))?4:0},
    {h:'Judge it as an investment first.',p:'The fund has to make sense as an investment on its own terms. The stays are a bonus, and travel to Portugal is not included.',w:(top('belonging')||S.stays==='love')?3:0},
    {h:'Schengen covers short stays in other countries.',p:'Residence in Portugal does not give the right to live in another EU country.',w:(top('mobility')||S.pas1==='live')?3:0},
    {h:'The safety ranking is Magnify\'s claim.',p:'Their brochure ranks Portugal the 4th safest country. We would want a source before you rely on it.',w:(top('sanctuary')||S.intent==='planb')?3:0}
@@ -1605,8 +1605,8 @@ function result(){
   '<section class="sec alt"><div class="wrap"><div class="eyebrow reveal">Everything it brings</div><h2 class="reveal">What comes with your €500,000.</h2><div class="tiles">'+
     [['Real assets','A 6.5-hectare Alentejo wine estate, being built out with 12 suites, 6 apartments, a Wine Experiences Centre and a Private Investors Clube. The fund also holds new hotel units for the Editory Collection: five planned, two under construction.','estate'],
      ['A Golden Visa, handled','Magnify coordinates the lawyers, prepares your documents, registers your tax number, arranges certified translations and opens your Portuguese bank account. The support covers you and your family.','lobby'],
-     ['Residence for the family','Partner, children and dependent parents on one application, subject to the rules. Schengen travel with the permit.','lx_lisbon'],
-     ['Two weeks a year','7 days at the wine estate and 7 days at an Editory hotel. Travel is not included.','pool'],
+     ['Residence for the family','Partner, children and dependent parents on one application. Schengen travel with the permit.','lx_lisbon'],
+     ['Two weeks a year','7 days at the wine estate and 7 days at an Editory hotel*.','pool'],
      ['The wine and the club','Each year, 100 personalised bottles of wine are given to you, and you join a Private Investors Clube with a wine cellar and lounge, plus a dining room.','hall'],
      ['Checkable foundations','CMVM-registered, two legal opinions on eligibility, FATCA-compliant, with a QEF-elected PFIC.','lx_facade']
     ].map(function(f){return '<button class="tile reveal" aria-expanded="false"><span class="ti" style="--img:url(\''+IMG[f[2]]+'\')"></span><b>'+f[0]+'</b><span class="more">Tap to read</span><p>'+f[1]+'</p></button>'}).join('')+'</div></div></section>'+
