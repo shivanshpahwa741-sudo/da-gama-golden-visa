@@ -42,6 +42,7 @@ a{color:inherit}
 .hdr{position:absolute;top:0;left:0;width:var(--paperw);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px var(--pad) 20px;background:var(--paper)}
 .stage[data-s="result"] .hdr{width:100%;transition:border-color .3s;border-bottom:1px solid transparent}
 .stage[data-s="result"] .hdr.solid{border-bottom-color:var(--line)}
+.lock,.nb .logo{color:inherit;text-decoration:none;cursor:pointer}
 .lock{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1;letter-spacing:.01em}
 .lock span{margin-left:12px;font-family:var(--sans);font-size:12px;color:var(--ink-3);letter-spacing:0}
 .hdr-r{display:flex;align-items:center;gap:20px}
@@ -466,7 +467,7 @@ dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px
 <body>
 <div class="stage" id="stage" data-s="home">
   <header class="hdr" id="hdr">
-    <div class="lock">Da Gama<span>by Magnify</span></div>
+    <a class="lock" id="hlock" href="#" aria-label="Da Gama, home">Da Gama<span>by Magnify</span></a>
     <div class="hdr-r">
       <button class="tlink hb" id="hbook">Brochure</button>
       <button class="hcta" id="hcta">Reserve</button>
@@ -479,7 +480,7 @@ dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px
   <main class="view" id="view"></main>
   <footer class="foot" id="foot">Introduced by Valence Growth Partners. Photography and video &copy; Magnify Partners, used for internal review only.</footer>
 </div>
-<header class="nb" id="nb"><button class="mn" id="nbmenu" aria-label="Menu"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 1h34M0 7h34M0 13h34"/></svg><span>Menu</span></button><div class="logo">Da Gama</div><button class="go" id="nbgo">Reserve</button></header>
+<header class="nb" id="nb"><button class="mn" id="nbmenu" aria-label="Menu"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 1h34M0 7h34M0 13h34"/></svg><span>Menu</span></button><a class="logo" id="nblogo" href="#" aria-label="Da Gama, home">Da Gama</a><button class="go" id="nbgo">Reserve</button></header>
 <nav class="menu" id="menu" aria-label="Menu"><button class="x" id="menux">Close</button><a href="#estate">The estate</a><a href="#cellar">The cellar</a><a href="#family">Residence</a><a href="#hotels">Editory</a><a href="#price">The entry</a><a href="#begin">Reserve</a></nav>
 <div class="dock" id="dock"><button class="btn" id="dockbtn">Reserve</button></div>
 
@@ -1778,6 +1779,14 @@ rvchip.onclick=function(){drawer=!drawer;paintDrawer()};
 window.__dg={setDebug:function(v){drawer=!!v;paintDrawer()},score:score,brief:brief,lensOrder:lensOrder,lensScores:lensScores,heard:heard,prep:prep,year:year,heroFor:heroFor,rowIds:rowIds,pathIds:pathIds,nxt:nxt,
   get state(){return S},set state(v){S=v},go:go,fresh:fresh,render:render,presets:PRESETS,openBook:openBook,
   setCur:function(c){cur=c}};
+function toHome(e){
+  e.preventDefault();clearInterval(window.__hookT);
+  menu0=document.getElementById('menu');if(menu0)menu0.classList.remove('on');
+  if(cur==='home'){view.scrollTo({top:0,behavior:'smooth'});return}
+  fresh();render();
+}
+var menu0;
+document.getElementById('hlock').onclick=toHome;document.getElementById('nblogo').onclick=toHome;
 fresh();render();
 })();
 </script>
