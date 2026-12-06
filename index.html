@@ -460,14 +460,15 @@ dialog video{display:block;width:100%;max-height:82vh;background:#000}
 dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
 
 /* ---------- reviewer drawer (internal) ---------- */
-.walk{position:fixed;right:20px;bottom:68px;z-index:70;display:flex;align-items:center;border-radius:20px;background:rgba(27,25,22,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F1EDE5}
+.walk{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;border-radius:20px;background:rgba(27,25,22,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F1EDE5}
 .wb{display:flex;align-items:center;gap:9px;height:40px;padding:0 15px 0 14px;color:#F1EDE5;font:500 12.5px/1 var(--sans);letter-spacing:.03em}
 .wb .wq{display:none}.walk.on .wb .wp{display:none}.walk.on .wb .wq{display:block}
 .wsp{display:none;height:40px;min-width:44px;padding:0 14px 0 2px;color:#F1EDE5;font:500 12px/1 var(--sans);text-align:center}
-.walk.started .wsp{display:block}.walk.started .wl{display:none}.walk.started .wb{padding:0 6px 0 14px}
+.wm{display:none;align-items:center;justify-content:center;width:40px;height:40px;color:#F1EDE5}.wm .wx{display:none}.wm.mute .wo{display:none}.wm.mute .wx{display:block}
+.walk.started .wm{display:flex}.walk.started .wsp{display:block;padding:0 2px;min-width:40px}.walk.started .wl{display:none}.walk.started .wb{padding:0 6px 0 14px}
 .wcap{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:69;max-width:min(620px,calc(100vw - 190px));padding:9px 16px;border-radius:2px;background:rgba(27,25,22,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F1EDE5;font:400 14px/1.45 var(--sans);text-align:center}
 .wcap[hidden]{display:none}
-.sndw{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;flex-direction:row-reverse;border-radius:20px;background:rgba(27,25,22,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sndw{position:fixed;right:20px;bottom:68px;z-index:70;display:flex;align-items:center;flex-direction:row-reverse;border-radius:20px;background:rgba(27,25,22,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .snd{display:flex;align-items:center;justify-content:center;width:40px;height:40px;color:#F1EDE5}
 .snd svg{display:block;flex:none}
 .snd span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -478,7 +479,7 @@ dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px
 .vol::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#F1EDE5;border:0}
 .vh .vr,.hs-cue{right:calc(var(--pad) + 52px)}
 .sld .meta{padding-right:calc(var(--pad) + 52px)}
-@media (max-width:760px){.walk{right:12px;bottom:60px}.wcap{left:16px;right:16px;transform:none;bottom:112px;max-width:none}.fl-l{padding-bottom:132px!important}.sndw{right:12px;bottom:12px}.stage[data-s="result"] ~ .sndw{bottom:76px}}
+@media (max-width:760px){.walk{right:12px;bottom:12px}.wcap{left:16px;right:16px;transform:none;bottom:112px;max-width:none}.fl-l{padding-bottom:132px!important}.sndw{right:12px;bottom:60px}.stage[data-s="result"] ~ .sndw{bottom:76px}}
 .rv-chip{position:fixed;right:32px;bottom:32px;z-index:60;padding:8px 14px;border-radius:2px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:500}
 .rv{position:fixed;right:32px;bottom:76px;z-index:60;width:min(400px,calc(100vw - 32px));max-height:min(74vh,660px);overflow:auto;background:#fff;border:1px solid var(--line);box-shadow:0 12px 40px -16px rgba(0,0,0,.3);color:var(--ink);font-size:12.5px;line-height:1.55;padding:18px;display:none}
 .rv.open{display:block}
@@ -636,7 +637,7 @@ dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px
 <audio id="amb" src="media/ambient.mp3" loop preload="auto"></audio>
 <div class="sndw"><button class="snd" id="snd" aria-label="Mute music" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><g class="on"><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></g><g class="off"><path d="M17 9l5 6M22 9l-5 6"/></g></svg><span id="sndl">Sound on</span></button><input class="vol" id="vol" type="range" min="0" max="100" value="5" step="1" aria-label="Music volume"></div>
 <audio id="wka" src="media/walkthrough.mp3?v=1" preload="none"></audio>
-<div class="walk" id="walk"><button class="wb" id="wkb" aria-label="Listen to the walkthrough" aria-pressed="false"><svg class="wp" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="wq" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg><span class="wl">Listen</span></button><button class="wsp" id="wksp" aria-label="Playback speed">1×</button></div>
+<div class="walk" id="walk"><button class="wb" id="wkb" aria-label="Listen to the walkthrough" aria-pressed="false"><svg class="wp" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="wq" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg><span class="wl">Listen</span></button><button class="wsp" id="wksp" aria-label="Playback speed">1×</button><button class="wm" id="wkm" aria-label="Mute the narration" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><g class="wo"><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></g><g class="wx"><path d="M17 9l5 6M22 9l-5 6"/></g></svg></button></div>
 <div class="wcap" id="wkc" aria-live="polite" hidden></div>
 <dialog id="film"><button class="x" id="filmx" aria-label="Close overview"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><video id="filmv" controls playsinline preload="none" poster="img/graded/brochure/estate.jpg"><source src="media/da-gama-film.mp4" type="video/mp4"></video></dialog>
 
@@ -2086,7 +2087,7 @@ amb.addEventListener('pause',paintSnd);amb.addEventListener('play',paintSnd);
 if(want)EV.forEach(function(t){document.addEventListener(t,ambStart,true)});
 snd.onclick=function(e){e.stopPropagation();if(amb.paused){want=true;ducked=false;try{localStorage.setItem('dg-snd','1')}catch(x){}var p=amb.play();if(p&&p.catch)p.catch(function(){})}else{want=false;try{localStorage.setItem('dg-snd','0')}catch(x){}amb.pause()}};
 
-var wka=document.getElementById('wka'),walk=document.getElementById('walk'),wkb=document.getElementById('wkb'),wksp=document.getElementById('wksp'),wkc=document.getElementById('wkc'),WSP=[1,1.25,1.5,2],wsi=0,wci=-1,
+var wka=document.getElementById('wka'),walk=document.getElementById('walk'),wkb=document.getElementById('wkb'),wksp=document.getElementById('wksp'),wkc=document.getElementById('wkc'),WSP=[1,1.25,1.5,2],wsi=0,wci=-1,wmute=false,wkm=document.getElementById('wkm'),
 WC=[[0.0, "Welcome to The Da Gama Fund."], [2.15, "The key to luxury, permanence, and a European citizenship."], [6.56, "Managed by Magnify Capital Partners,"], [8.7, "an institutional steward with deep experience across"], [12.05, "European private equity, real estate, and venture,"], [15.33, "this private syndicated fund unites heritage with institutional scale."], [20.22, "It pairs a private wine and"], [21.74, "heritage estate in Portugal's Alentejo,"], [24.42, "complete with a restored nineteenth-century palace, farmhouse,"], [28.24, "working winery, and centenary olive grove,"], [31.36, "with The Editory Collection, a curated hospitality group"], [35.09, "operated by Sonae, Portugal's largest private enterprise."], [39.14, "For you as an investor, the reward"], [40.61, "is both financial and deeply personal."], [42.81, "Rather than capital sitting passively on a balance sheet,"], [47.28, "your investment anchors you to living Portuguese culture."], [51.05, "Each year, you receive a private allocation"], [53.53, "of your own custom-labeled vintage wine,"], [56.26, "alongside two complimentary weeks of luxury sanctuary,"], [59.99, "one immersed in the harvest, cellar dinners, and"], [62.63, "Private Investors Club at the Alentejo estate,"], [65.76, "and another across Editory hotels from Lisbon and Porto"], [69.34, "to the islands of Madeira and the Azores."], [72.16, "With a €500,000 commitment, full U.S. tax compliance,"], [74.74, "and the rare freedom of needing only"], [76.64, "seven days a year in Portugal,"], [78.3, "Da Gama secures family residency across the Schengen Area"], [82.2, "and a structured path toward"], [84.39, "permanent residency and European residency,"], [87.01, "all guided by seamless, white-glove"], [88.92, "stewardship from start to finish."]];
 function wkPaint(){var on=!wka.paused,st=walk.classList.contains('started');walk.classList.toggle('on',on);wkb.setAttribute('aria-pressed',on?'true':'false');wkb.setAttribute('aria-label',on?'Pause the walkthrough':(st?'Resume the walkthrough':'Listen to the walkthrough'))}
 function wkCap(){var t=wka.currentTime,i=-1;for(var k=0;k<WC.length;k++){if(WC[k][0]<=t)i=k;else break}
@@ -2094,11 +2095,13 @@ function wkCap(){var t=wka.currentTime,i=-1;for(var k=0;k<WC.length;k++){if(WC[k
 wkb.onclick=function(e){e.stopPropagation();
   if(wka.paused){
     if(!walk.classList.contains('started')||wka.ended){wka.currentTime=0;wci=-1}
-    ducked=true;amb.pause();wka.playbackRate=WSP[wsi];walk.classList.add('started');
+    wka.muted=wmute;ducked=!wmute;if(ducked)amb.pause();else ambPlay();wka.playbackRate=WSP[wsi];walk.classList.add('started');
     var p=wka.play();if(p&&p.catch)p.catch(function(){ducked=false;ambPlay();walk.classList.remove('started');wkPaint()});
   }else wka.pause();
 };
 wksp.onclick=function(e){e.stopPropagation();wsi=(wsi+1)%WSP.length;wka.playbackRate=WSP[wsi];wksp.textContent=(WSP[wsi]===1?'1':WSP[wsi])+'×'};
+wkm.onclick=function(e){e.stopPropagation();wmute=!wmute;wka.muted=wmute;wkm.classList.toggle('mute',wmute);wkm.setAttribute('aria-pressed',wmute?'true':'false');wkm.setAttribute('aria-label',wmute?'Unmute the narration':'Mute the narration');
+  if(!wka.paused){ducked=!wmute;if(ducked)amb.pause();else ambPlay()}};
 wka.addEventListener('play',function(){wkPaint();wkCap()});
 wka.addEventListener('timeupdate',wkCap);
 wka.addEventListener('pause',function(){if(wka.ended)return;ducked=false;ambPlay();wkPaint();wkc.hidden=true;wci=-1});
