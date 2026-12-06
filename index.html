@@ -143,9 +143,12 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
 
 .vh{position:relative;height:100vh;height:100svh;background:#111;color:#fff;overflow:hidden}
 .vh video,.vh .vp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.46),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 60%,rgba(0,0,0,.52));pointer-events:none}
+.vh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.46),rgba(0,0,0,0) 28%,rgba(0,0,0,.1) 45%,rgba(0,0,0,.62));pointer-events:none}
 .vh video{animation:vz 24s ease-out both}@keyframes vz{from{transform:scale(1)}to{transform:scale(1.08)}}
 .vh{background:#111 url(img/graded/stills/palace-a.jpg) center/cover no-repeat}
+.vh .vt{position:absolute;left:var(--pad);bottom:clamp(120px,19vh,200px);z-index:3;max-width:min(800px,88vw);color:#fff}
+.vh .vh1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5.6vw,84px);line-height:1.04;letter-spacing:-.01em;text-shadow:0 2px 40px rgba(0,0,0,.3)}
+.vh .vs{margin-top:18px;max-width:500px;font:400 clamp(15px,1.3vw,18px)/1.6 var(--sans);text-shadow:0 1px 14px rgba(0,0,0,.6)}
 .vh .vl{position:absolute;left:var(--pad);bottom:34px;z-index:3;font-size:13px;letter-spacing:.02em}
 .vh .vl span{display:block;margin-top:6px;font-size:12px;opacity:.8}
 .vh .vr{position:absolute;right:var(--pad);bottom:34px;z-index:3;font-size:13px}
@@ -1071,7 +1074,7 @@ function home(){
   view.onscroll=null;view.innerHTML='';stage.setAttribute('data-s','home');back.hidden=true;dock.classList.remove('on');
   var nb=document.getElementById('nb'),menu=document.getElementById('menu');
   var html=
-  '<section class="vh dark" id="vh"><video class="vp" src="media/hero.mp4?v=5" poster="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="vl">Da Gama &middot; Alentejo, Portugal<span>Fund managed by Magnify Capital Partners</span></div><div class="vr">Scroll</div></section>'+
+  '<section class="vh dark" id="vh"><video class="vp" src="media/hero.mp4?v=5" poster="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="vt"><p class="vh1">Portugal, for the whole family.</p><p class="vs">Residence through the Golden Visa, and a wine estate to return to each year.</p><button class="bj" data-bj>Reserve '+ARROW+'</button></div><div class="vl">Da Gama &middot; Alentejo, Portugal<span>Fund managed by Magnify Capital Partners</span></div><div class="vr">Scroll</div></section>'+
   '<section class="sld" id="sld"><div class="pin"><div class="trk"><figure><img src="img/graded/stills/palace-a.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>The estate, Alentejo</figcaption></figure><figure><img src="img/graded/stills/tables.jpg" width="968" height="1600" alt="" decoding="async"><figcaption>Dinner among the vines</figcaption></figure><figure><img src="img/graded/stills/palace-b.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>The estate, Alentejo</figcaption></figure><figure><img src="img/graded/stills/whitehouse.jpg" width="736" height="1097" alt="" decoding="async"><figcaption>Alentejo</figcaption></figure><figure><img src="img/graded/stills/arch.jpg" width="760" height="1140" alt="" decoding="async"><figcaption>The Alentejo, from a doorway</figcaption></figure><figure><img src="img/graded/brochure/vineyard.jpg" width="2400" height="1350" alt="" decoding="async"><figcaption>The vineyard</figcaption></figure><figure><img src="img/graded/stills/deckchairs.jpg" width="1080" height="1321" alt="" decoding="async"><figcaption>An evening in the hills</figcaption></figure><figure><img src="img/graded/stills/corkoak.jpg" width="564" height="846" alt="" decoding="async"><figcaption>Cork oak, Alentejo</figcaption></figure><figure><img src="img/graded/stills/lisbon-flag.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>Lisbon</figcaption></figure><figure><img src="img/graded/stills/farmhouse.jpg" width="933" height="1160" alt="" decoding="async"><figcaption>The Alentejo plain</figcaption></figure><figure><img src="img/graded/stills/barn.jpg" width="1200" height="1600" alt="" decoding="async"><figcaption>Alentejo, late light</figcaption></figure></div><div class="meta"><span id="sldn">01 / 11</span><span class="fn">* Travel not included. Photography is illustrative of Portugal and the estate.</span></div></div></section>'+
   '<section class="open"><div class="in"><h1 class="reveal">Return each year to the Alentejo.</h1><div class="rt reveal"><p>Da Gama is a wine estate in the Alentejo and the hotels of the Editory Collection, held in a single private fund. Each year, investors return as guests for seven days at each. Their families may apply for Portuguese residence through the Golden Visa.</p><button class="bj" data-bj>Reserve '+ARROW+'</button><small class="hs-sm" style="color:var(--ink-2);text-shadow:none">A few questions, under a minute.</small></div></div></section>'+
   '<section class="hs dark" id="hs"><div class="hs-in"><div class="hs-img">'+HS.map(function(h){return '<img src="'+IMG[h[0]]+'" alt="" decoding="async" style="object-position:'+(POS[h[0]]||'center')+'">'}).join('')+'</div>'+
@@ -1682,17 +1685,17 @@ function result(){
 
 /* film */
 var film=document.getElementById('film'),filmv=document.getElementById('filmv');
-/* ambient music: 5% volume, starts on first tap, mutable at all times */
-var amb=document.getElementById('amb'),snd=document.getElementById('snd'),sndl=document.getElementById('sndl'),muted=false,ducked=false,EV=['click','pointerup','mouseup','touchend','keydown'];
-try{muted=localStorage.getItem('dg-mute')==='1'}catch(e){}
-amb.volume=.05;
+/* ambient music: off by default, 0.5% volume, a tap on the sound button turns it on */
+var amb=document.getElementById('amb'),snd=document.getElementById('snd'),sndl=document.getElementById('sndl'),want=false,ducked=false,EV=['click','pointerup','mouseup','touchend','keydown'];
+try{want=localStorage.getItem('dg-snd')==='1'}catch(e){}
+amb.volume=.005;
 function paintSnd(){var on=!amb.paused;snd.classList.toggle('mute',!on);snd.setAttribute('aria-pressed',on?'false':'true');snd.setAttribute('aria-label',on?'Mute music':'Play music');sndl.textContent=on?'Sound on':'Sound off'}
-function ambPlay(){if(muted||ducked)return;var p=amb.play();if(p&&p.catch)p.catch(function(){})}
+function ambPlay(){if(!want||ducked)return;var p=amb.play();if(p&&p.catch)p.catch(function(){})}
 function ambStart(e){if(e&&snd.contains(e.target))return;ambPlay()}
 amb.addEventListener('playing',function(){EV.forEach(function(t){document.removeEventListener(t,ambStart,true)});paintSnd()});
 amb.addEventListener('pause',paintSnd);amb.addEventListener('play',paintSnd);
-EV.forEach(function(t){document.addEventListener(t,ambStart,true)});
-snd.onclick=function(e){e.stopPropagation();if(amb.paused){muted=false;ducked=false;try{localStorage.setItem('dg-mute','0')}catch(x){}var p=amb.play();if(p&&p.catch)p.catch(function(){})}else{muted=true;try{localStorage.setItem('dg-mute','1')}catch(x){}amb.pause()}};
+if(want)EV.forEach(function(t){document.addEventListener(t,ambStart,true)});
+snd.onclick=function(e){e.stopPropagation();if(amb.paused){want=true;ducked=false;try{localStorage.setItem('dg-snd','1')}catch(x){}var p=amb.play();if(p&&p.catch)p.catch(function(){})}else{want=false;try{localStorage.setItem('dg-snd','0')}catch(x){}amb.pause()}};
 filmv.addEventListener('play',function(){ducked=true;amb.pause()});
 film.addEventListener('close',function(){ducked=false;ambPlay()});
 paintSnd();
