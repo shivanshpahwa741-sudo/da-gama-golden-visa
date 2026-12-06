@@ -154,6 +154,20 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
 .vh .vl .fp{font-size:10px;opacity:.6;margin-top:4px}
 .vh .vr{position:absolute;right:var(--pad);bottom:34px;z-index:3;font-size:13px}
 
+
+.mh{padding:clamp(120px,14vw,200px) var(--pad) 8px;background:var(--paper)}
+.mh h2{font-size:clamp(34px,5.2vw,76px);line-height:1.06;max-width:11em;margin-top:14px}
+.pgx{background:var(--paper);padding:clamp(56px,8vw,120px) var(--pad)}
+.pgx .in{max-width:760px;margin:0 auto}
+.pgx h2{font-size:clamp(28px,3.4vw,48px);line-height:1.12;margin:12px 0 22px}
+.pgx .b{font-size:clamp(16px,1.3vw,19px);line-height:1.65;color:var(--ink-2);margin-bottom:24px}
+.pgx .dd{padding-top:8px}
+.fx{list-style:none;padding:0;margin:8px 0 0}
+.fx li{padding:16px 0;border-top:1px solid var(--line);font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--ink)}
+.fx li:last-child{border-bottom:1px solid var(--line)}
+.more{background:var(--paper);padding:clamp(48px,6vw,88px) var(--pad);border-top:1px solid var(--line)}
+.more .ml{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:6px}
+.more .bj{color:var(--ink)}
 .sld{background:var(--paper);position:relative}
 .sld .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:hidden;padding-top:56px}
 .sld figure{flex:0 0 auto;height:clamp(300px,58vh,600px);position:relative;margin:0;overflow:hidden;background:#d9d3c8}
@@ -496,7 +510,7 @@ dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px
   <footer class="foot" id="foot">Introduced by Valence Growth Partners. Photography and video &copy; Magnify Partners, used for internal review only.</footer>
 </div>
 <header class="nb" id="nb"><button class="mn" id="nbmenu" aria-label="Menu"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 1h34M0 7h34M0 13h34"/></svg><span>Menu</span></button><a class="logo" id="nblogo" href="#" aria-label="Da Gama, home">Da Gama</a><button class="go" id="nbgo">Reserve</button></header>
-<nav class="menu" id="menu" aria-label="Menu"><button class="x" id="menux">Close</button><a href="#estate">The estate</a><a href="#cellar">The cellar</a><a href="#family">Residence</a><a href="#hotels">Editory</a><a href="#price">The entry</a><a href="#begin">Reserve</a></nav>
+<nav class="menu" id="menu" aria-label="Menu"><button class="x" id="menux">Close</button><a href="#/estate" data-pg="estate">The estate</a><a href="#/cellar" data-pg="cellar">The cellar</a><a href="#/residence" data-pg="residence">Residence</a><a href="#/editory" data-pg="editory">Editory</a><a href="#/entry" data-pg="entry">The entry</a><a href="#/memories" data-pg="memories">The collection</a><a href="#/reserve" data-pg="reserve">Reserve</a></nav>
 <div class="dock" id="dock"><button class="btn" id="dockbtn">Reserve</button></div>
 
 <audio id="amb" src="media/ambient.mp3" loop preload="auto"></audio>
@@ -1015,6 +1029,7 @@ function go(id,isBack){
   clearInterval(window.__hookT);cur=id;render();
 }
 function render(){
+  if(cur.indexOf('pg:')===0)return page(cur.slice(3));
   if(cur==='home')return home();
   if(cur==='hook')return hook();
   if(cur==='result')return result();
@@ -1071,21 +1086,46 @@ function heroMotion(){
   hs.querySelector('.hs-bar i').style.width=(p*100)+'%';
   hs.querySelector('.hs-cue').style.opacity=p<.04?.9:0;
 }
-function home(){
-  view.onscroll=null;view.innerHTML='';stage.setAttribute('data-s','home');back.hidden=true;dock.classList.remove('on');
-  var nb=document.getElementById('nb'),menu=document.getElementById('menu');
+var PGS=['estate','cellar','residence','editory','entry','memories'];
+var PGT={estate:'The estate',cellar:'The cellar',residence:'Residence',editory:'Editory',entry:'The entry',memories:'The collection'};
+var ALBUM='<section class="mh"><p class="lab">The collection</p><h2>The memories you will make here.</h2></section><section class="sld" id="sld"><div class="pin"><div class="trk"><figure><img src="img/graded/stills/palace-a.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>Arriving at the estate</figcaption></figure><figure><img src="img/graded/stills/tables.jpg" width="968" height="1600" alt="" decoding="async"><figcaption>A long table in the vines</figcaption></figure><figure><img src="img/graded/stills/palace-b.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>The palace, from the garden</figcaption></figure><figure><img src="img/graded/stills/whitehouse.jpg" width="736" height="1097" alt="" decoding="async"><figcaption>Whitewash and cork oak</figcaption></figure><figure><img src="img/graded/stills/arch.jpg" width="760" height="1140" alt="" decoding="async"><figcaption>The plain, through a doorway</figcaption></figure><figure><img src="img/graded/stills/window-p.jpg" width="680" height="1020" alt="" decoding="async"><figcaption>A blue window</figcaption></figure><figure><img src="img/graded/brochure/vineyard.jpg" width="2400" height="1350" alt="" decoding="async"><figcaption>The ancient vineyard</figcaption></figure><figure><img src="img/graded/stills/deckchairs.jpg" width="1080" height="1321" alt="" decoding="async"><figcaption>Evenings in the hills</figcaption></figure><figure><img src="img/graded/stills/corkoak.jpg" width="564" height="846" alt="" decoding="async"><figcaption>Under the cork oak</figcaption></figure><figure><img src="img/graded/stills/lisbon-flag.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>Lisbon, an hour and forty minutes away</figcaption></figure><figure><img src="img/graded/stills/farmhouse.jpg" width="933" height="1160" alt="" decoding="async"><figcaption>The Alentejo plain</figcaption></figure><figure><img src="img/graded/stills/barn.jpg" width="1200" height="1600" alt="" decoding="async"><figcaption>The last light</figcaption></figure></div><div class="meta"><span id="sldn">01 / 12</span></div></div></section>';
+var SECX=null;
+function secx(){if(SECX)return SECX;var d=document.createElement('div');d.innerHTML=homeHTML();SECX={d:d};return SECX}
+function sg(id){var e=secx().d.querySelector('#'+id);return e?e.outerHTML:''}
+function dets(names){var out='';secx().d.querySelectorAll('#price details').forEach(function(x){var t=x.querySelector('summary').textContent;if(names.indexOf(t)>=0)out+=x.outerHTML});return out}
+function more(k){return '<section class="more"><p class="lab">Continue</p><div class="ml">'+PGS.filter(function(x){return x!==k}).map(function(x){return '<button class="bj" data-pg="'+x+'">'+PGT[x]+' '+ARROW+'</button>'}).join('')+'</div></section>'}
+function fx(list){return '<ul class="fx">'+list.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'}
+function pgx(lab,h,body){return '<section class="pgx"><div class="in reveal">'+(lab?'<p class="lab">'+lab+'</p>':'')+(h?'<h2>'+h+'</h2>':'')+body+'</div></section>'}
+function pageHTML(k){
+  var tail=sg('begin')+secx().d.querySelector('.hfoot').outerHTML,b='';
+  if(k==='estate')b=hband('estate','The estate','A restored nineteenth-century palace among the vines.')+sg('estate')+
+    pgx('What the investment builds','',fx(['12 suites in the palace and 6 apartments in the Alentejo-style farmhouse.','A Wine Experiences Centre on the ground floor of the winery, with the Private Investors Clube, a wine cellar, a lounge and a dining room.','3 large suites on the top floor.','An ancient vineyard and a centenary olive orchard.']));
+  else if(k==='cellar')b=hband('hall','The cellar','Personalised, from the estate\'s own cellar.')+sg('cellar')+
+    pgx('The Private Investors Clube','',fx(['100 personalised bottles of wine, given to you each year.','A cellar and a lounge, plus a dining room, in the Wine Experiences Centre.','A club of fellow investors.']));
+  else if(k==='residence')b=hband('manor','Residence in Portugal.','Schengen travel and residence for the whole family.')+
+    pgx('The Golden Visa','','<p class="b">A Portuguese residence permit with Schengen travel, for the whole family. It needs about seven days each year in Portugal, on average.</p>'+dets(['The Golden Visa']));
+  else if(k==='editory')b=hband('editory','The Editory Collection','Seven days each year at any Editory hotel.*')+
+    pgx('The hotels','A collection of hotels with distinct atmospheres.','<p class="b">Each one embodies the local soul of its setting. The collection was founded in 2020 on four pillars: local, art, sustainability and hospitality. It is part of the Sonae Group, Portugal\'s largest private employer. Twelve hotels are open and two are under construction.</p>'+fx(['The Editory Riverside Santa Apolónia','Porto Palácio by The Editory','The Editory Artist Baixa','The Editory House Ribeira','The Editory Boulevard Aliados','The Editory Garden Baixa','Aqualuz Lagos by The Editory','The Editory By The Sea Ponta da Piedade','The Editory Residence Lagos','Flor de Sal by The Editory, Viana do Castelo','Troia Residence by The Editory'])+'<p class="legend fn" style="padding-left:0">* Travel not included.</p>');
+  else if(k==='entry')b=sg('price');
+  else if(k==='memories')b=ALBUM;
+  return b+more(k)+tail;
+}
+function page(k){setPage();view.innerHTML=pageHTML(k);view.scrollTop=0;wire()}
+function openPage(k){cur='pg:'+k;try{history.pushState({pg:k},'','#/'+k)}catch(e){}render()}
+window.addEventListener('popstate',function(e){var k=e.state&&e.state.pg;cur=k?'pg:'+k:'home';render()});
+function homeHTML(){
   var html=
   '<section class="vh dark" id="vh"><video class="vp" src="media/hero.mp4?v=6" poster="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="vt"><p class="vh1">Portugal, your new home.</p><p class="vs">Golden Visa residence for the whole family, with a wine estate and the Editory hotels to return to.*</p><button class="bj" data-bj>Reserve '+ARROW+'</button></div><div class="vl">Da Gama &middot; Alentejo, Portugal<span>Fund managed by Magnify Capital Partners</span><span class="fp">* Travel not included.</span></div><div class="vr">Scroll</div></section>'+
-  '<section class="sld" id="sld"><div class="pin"><div class="trk"><figure><img src="img/graded/stills/palace-a.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>The estate, Alentejo</figcaption></figure><figure><img src="img/graded/stills/tables.jpg" width="968" height="1600" alt="" decoding="async"><figcaption>Dinner among the vines</figcaption></figure><figure><img src="img/graded/stills/palace-b.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>The estate, Alentejo</figcaption></figure><figure><img src="img/graded/stills/whitehouse.jpg" width="736" height="1097" alt="" decoding="async"><figcaption>Alentejo</figcaption></figure><figure><img src="img/graded/stills/arch.jpg" width="760" height="1140" alt="" decoding="async"><figcaption>The Alentejo, from a doorway</figcaption></figure><figure><img src="img/graded/brochure/vineyard.jpg" width="2400" height="1350" alt="" decoding="async"><figcaption>The vineyard</figcaption></figure><figure><img src="img/graded/stills/deckchairs.jpg" width="1080" height="1321" alt="" decoding="async"><figcaption>An evening in the hills</figcaption></figure><figure><img src="img/graded/stills/corkoak.jpg" width="564" height="846" alt="" decoding="async"><figcaption>Cork oak, Alentejo</figcaption></figure><figure><img src="img/graded/stills/lisbon-flag.jpg" width="1600" height="900" alt="" decoding="async"><figcaption>Lisbon</figcaption></figure><figure><img src="img/graded/stills/farmhouse.jpg" width="933" height="1160" alt="" decoding="async"><figcaption>The Alentejo plain</figcaption></figure><figure><img src="img/graded/stills/barn.jpg" width="1200" height="1600" alt="" decoding="async"><figcaption>Alentejo, late light</figcaption></figure></div><div class="meta"><span id="sldn">01 / 11</span><span class="fn">* Travel not included. Photography is illustrative of Portugal and the estate.</span></div></div></section>'+
-  '<section class="open"><div class="in"><h1 class="reveal">Return each year to the Alentejo.</h1><div class="rt reveal"><p>Da Gama is a wine estate in the Alentejo and the hotels of the Editory Collection, held in a single private fund. Each year, investors return as guests for seven days at each. Their families may apply for Portuguese residence through the Golden Visa.</p><button class="bj" data-bj>Reserve '+ARROW+'</button><small class="hs-sm" style="color:var(--ink-2);text-shadow:none">A few questions, under a minute.</small></div></div></section>'+
   '<section class="hs dark" id="hs"><div class="hs-in"><div class="hs-img">'+HS.map(function(h){return '<img src="'+IMG[h[0]]+'" alt="" decoding="async" style="object-position:'+(POS[h[0]]||'center')+'">'}).join('')+'</div>'+
     '<div class="hs-q" style="opacity:0"><p></p><button class="bj" data-bj>Reserve '+ARROW+'</button></div>'+
     '<div class="hs-cap" data-i="0">'+HS[0][1]+'</div><div class="hs-cue">Scroll</div><div class="hs-bar"><i></i></div></div></section>'+
+  '<section class="open"><div class="in"><h1 class="reveal">Return each year to the Alentejo.</h1><div class="rt reveal"><p>Da Gama is a wine estate in the Alentejo and the hotels of the Editory Collection, held in a single private fund. Each year, investors return as guests for seven days at each. Their families may apply for Portuguese residence through the Golden Visa.</p><button class="bj" data-bj>Reserve '+ARROW+'</button><small class="hs-sm" style="color:var(--ink-2);text-shadow:none">A few questions, under a minute.</small></div></div></section>'+
   '<section class="sp" id="estate"><figure class="pic reveal"><img src="'+IMG.house+'" alt="" decoding="async"><figcaption>Illustrative. A stone house among the vines.</figcaption></figure><div class="tx reveal"><p class="lab">The estate</p><h2>Six and a half hectares of the Alentejo.</h2><p class="b">An hour and forty minutes from Lisbon, a nineteenth-century palace stands among vines and century-old olive trees, restored as twelve suites and six apartments. Investors stay seven days each year. Lisbon is an hour and forty minutes away, and Editory hotels in Porto and the Algarve are the second week.</p>'+nudge('Arrive in the afternoon. Nothing is scheduled until morning.')+'</div></section>'+
   '<section class="sp port" id="cellar"><figure class="pic reveal"><img src="'+IMG.lx_barrels+'" alt="" decoding="async"><figcaption>Illustrative. A stone cellar.</figcaption></figure><div class="tx reveal"><p class="lab">The cellar</p><h2>A hundred bottles, each year.</h2><p class="b">Each year, the estate sends 100 personalised bottles to its investors. The Private Investors Clube gathers a cellar and a lounge, plus a dining room.</p>'+nudge('Harvest, then the cellar. A hundred bottles for the year ahead.')+'</div></section>'+
   '<section class="places" id="hotels"><div class="hd reveal"><p class="lab">Editory</p><h2>A second week, by the water.</h2><p class="b">Seven days each year at an Editory hotel*, in Lisbon, Porto, the Algarve, Madeira or the Azores.</p>'+nudge('The Atlantic at Lagos, or the river at Porto.')+'</div>'+
     '<div class="tri"><figure class="reveal"><img src="'+IMG.lx_lisbon+'" alt="" decoding="async" style="object-position:'+(POS.lx_lisbon||'center')+'"><figcaption>Lisbon</figcaption></figure><figure class="reveal"><img src="'+IMG.lx_douro+'" alt="" decoding="async"><figcaption>Porto and the Douro</figcaption></figure><figure class="reveal"><img src="'+IMG.lx_algarve+'" alt="" decoding="async"><figcaption>The Algarve</figcaption></figure></div><p class="legend fn">* Travel not included. Photography is illustrative of Portugal and Editory hotels.</p></section>'+
-  hband('manor','Residence in Portugal, for the whole family.','A Portuguese residence permit with Schengen travel for the investor, the partner, the children and dependent parents. It needs about seven days each year in Portugal, on average.','family','Eligible to apply for citizenship after about ten years.')+
+  '<section class="hb2 slim dark" id="memories"><img src="img/graded/stills/tables.jpg" alt="" decoding="async" style="object-position:center 55%"><div class="t"><h2 class="reveal">The memories you will make here.</h2><button class="bj reveal" data-pg="memories">See the collection '+ARROW+'</button></div></section>'+
+  hband('manor','Residence in Portugal, for the whole family.','A Portuguese residence permit with Schengen travel, for the whole family. It needs about seven days each year in Portugal, on average.','family','Eligible to apply for citizenship after about ten years.')+
   '<section class="price" id="price"><div class="wrap"><p class="kick reveal">The entry</p><div class="big reveal">€500,000</div><p class="sub reveal">You invest €500,000 in a single private fund. The stays, the wine and the route to residence come with your investment. Legal and visa costs are separate.</p><div style="margin-top:48px">'+
     '<details><summary>How the fund works</summary><div class="dd"><p>Da Gama is a closed-end fund run by Magnify Capital Partners and registered with the Portuguese regulator, the CMVM. It invests in a wine estate in the Alentejo and in hotel units for the Editory Collection.</p><p>The term is 8 years, and investors can vote to extend it by 2. The target return is about 6% a year. It can be missed, and your capital is at risk.</p></div></details>'+
     '<details><summary>What it comes with</summary><div class="dd"><p>Seven days a year at the wine estate and seven at an Editory hotel*. Each year, a hundred personalised bottles of wine are given to you. A place at the Private Investors Clube, with a cellar and a lounge, plus a dining room.</p><p>The estate is still being built out, with 12 suites and 6 apartments planned.</p><p class="fn">* Travel not included.</p></div></details>'+
@@ -1094,9 +1134,14 @@ function home(){
     '<details><summary>The costs</summary><div class="dd"><p>A 1% subscription fee and a 1.5% annual management fee on subscribed capital, plus a performance share above a 3% hurdle, set out in the fund documents. Legal and visa costs are separate.</p></div></details>'+
     '<details><summary>The risks</summary><div class="dd"><p>Capital is at risk. The 6% is a target and can be missed. Magnify supports early exits and does not guarantee them. This page is an introduction, not advice or an offer.</p></div></details>'+
   '</div></div></section>'+
-  '<section class="begin dark" id="begin"><img src="'+IMG.sunset+'" alt="" decoding="async"><div class="t"><h2>Reserve.</h2><p>A few questions, then a conversation with Magnify.</p><button class="wbtn" data-bj>Reserve '+ARROW+'</button></div></section>'+
+  '<section class="begin dark" id="begin"><img src="'+IMG.sunset+'" alt="" decoding="async"><div class="t"><h2>Return each year.</h2><p>Seven days at the estate and seven at an Editory hotel, every year. A hundred bottles of wine, and Golden Visa residence for the whole family.</p><button class="wbtn" data-bj>Reserve '+ARROW+'</button></div></section>'+
   '<p class="hfoot">Introduced by Valence Growth Partners. Internal review build. Targets are not guarantees. Photography and video &copy; Magnify Partners and other owners, used for internal review only.</p>';
-  view.innerHTML=html;view.scrollTop=0;
+  return html;
+}
+function setPage(){view.onscroll=null;view.innerHTML='';stage.setAttribute('data-s','home');back.hidden=true;dock.classList.remove('on')}
+function home(){setPage();view.innerHTML=homeHTML();view.scrollTop=0;wire()}
+function wire(){
+  var nb=document.getElementById('nb'),menu=document.getElementById('menu');
   (function(){var hv=view.querySelector('.vp');if(!hv)return;hv.muted=true;hv.defaultMuted=true;
     function pl(){var p=hv.play();if(p&&p.catch)p.catch(function(){})}
         hv.addEventListener('canplay',pl);pl();
@@ -1119,7 +1164,8 @@ function home(){
   view.querySelectorAll('[data-bj]').forEach(function(x){x.onclick=begin});document.getElementById('nbgo').onclick=begin;
   document.getElementById('nbmenu').onclick=function(){menu.classList.add('on')};
   document.getElementById('menux').onclick=function(){menu.classList.remove('on')};
-  menu.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();menu.classList.remove('on');var t=view.querySelector(a.getAttribute('href'));if(t)view.scrollTo({top:t.offsetTop,behavior:'smooth'})}});
+  menu.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();menu.classList.remove('on');var k=a.dataset.pg;if(k==='reserve')begin();else openPage(k)}});
+  view.querySelectorAll('[data-pg]').forEach(function(x){x.onclick=function(e){e.preventDefault();openPage(x.dataset.pg)}});
   shownAt=performance.now();paintDrawer();
 }
 function hook(){
@@ -1817,11 +1863,13 @@ function toHome(e){
   e.preventDefault();clearInterval(window.__hookT);
   menu0=document.getElementById('menu');if(menu0)menu0.classList.remove('on');
   if(cur==='home'){view.scrollTo({top:0,behavior:'smooth'});return}
-  fresh();render();
+  fresh();try{history.pushState(null,'',location.pathname+location.search)}catch(x){}render();
 }
 var menu0;
 document.getElementById('hlock').onclick=toHome;document.getElementById('nblogo').onclick=toHome;
-fresh();render();
+fresh();
+(function(){var m=/^#\/([a-z]+)/.exec(location.hash);if(m&&PGS.indexOf(m[1])>=0)cur='pg:'+m[1]})();
+render();
 })();
 </script>
 </body>
