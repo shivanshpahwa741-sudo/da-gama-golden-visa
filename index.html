@@ -471,7 +471,7 @@ dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px
   <footer class="foot" id="foot">Introduced by Valence Growth Partners. Photography and video &copy; Magnify Partners, used for internal review only.</footer>
 </div>
 <header class="nb" id="nb"><button class="mn" id="nbmenu" aria-label="Menu"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 1h34M0 7h34M0 13h34"/></svg><span>Menu</span></button><div class="logo">Da Gama</div><button class="go" id="nbgo">Reserve</button></header>
-<nav class="menu" id="menu" aria-label="Menu"><button class="x" id="menux">Close</button><a href="#estate">The Estate</a><a href="#cellar">The Cellar</a><a href="#family">Residence</a><a href="#hotels">Editory</a><a href="#price">The Entry</a><a href="#begin">Reserve</a></nav>
+<nav class="menu" id="menu" aria-label="Menu"><button class="x" id="menux">Close</button><a href="#estate">The estate</a><a href="#cellar">The cellar</a><a href="#family">Residence</a><a href="#hotels">Editory</a><a href="#price">The entry</a><a href="#begin">Reserve</a></nav>
 <div class="dock" id="dock"><button class="btn" id="dockbtn">Reserve</button></div>
 
 <dialog id="film"><button class="x" id="filmx" aria-label="Close overview"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><video id="filmv" controls playsinline preload="none" poster="img/graded/brochure/estate.jpg"><source src="media/da-gama-film.mp4" type="video/mp4"></video></dialog>
@@ -479,7 +479,7 @@ dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px
 <dialog id="book" aria-label="The Da Gama brochure"><div class="bk">
   <div class="bk-top"><b>The Da Gama brochure</b><span class="bk-count" id="bk-count"></span><span class="bk-actions"><button class="tlink bk-rotbtn" id="bk-rotate">Rotate</button><button class="tlink" id="bk-mode">One page at a time</button><button class="tlink" id="bkx">Close</button></span></div>
   <div class="bk-stage" id="bk-stage"><button class="bk-arrow prev" id="bk-prev" aria-label="Previous page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bk-book" id="bk-book"></div><button class="bk-arrow next" id="bk-next" aria-label="Next page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="bk-foot">Magnify’s brochure. Confidential, shown here for internal review only.<span class="bk-hint"> Use Rotate for a larger page, or turn your phone sideways.</span></div>
+  <div class="bk-foot">Magnify's brochure. Confidential, shown here for internal review only.<span class="bk-hint"> Use Rotate for a larger page, or turn your phone sideways.</span></div>
 </div></dialog>
 
 <div class="rv" id="rv" role="region" aria-label="Reviewer notes"></div>
@@ -567,7 +567,7 @@ var PRICEQ={
   legacy:'The entry is €500,000, invested once for the whole family. How would you like to proceed?',
   capital:'The minimum is €500,000, held in real assets. How would you like to proceed?'};
 node('price',{key:'price',h:function(s){return PRICEQ[s.intent]||PRICEQ.capital},vis:function(s){return {stay:'estate',base:'olive',legacy:'house',capital:'vineyard'}[s.intent]||'estate'},opts:[
-  {k:'ok',l:'Reserve a conversation'},{k:'worth',l:'What it offers each year'},
+  {k:'ok',l:'Reserve a conversation'},{k:'worth',l:'What it gives each year'},
   {k:'how',l:'How the fund works'},{k:'much',l:'How it compares'}]});
 /* ---- everyone ---- */
 node('where',{key:'home',h:'Where is home?',vis:'tram',two:true,opts:[
@@ -632,21 +632,21 @@ function beat(id,s){
       place:'Six and a half hectares in the Alentejo, with a nineteenth-century palace being restored.',
       hotels:'Editory hotels in Lisbon, Porto, the Algarve, Madeira and the Azores.',
       europe:'A residence permit for the family, with Schengen travel, subject to the rules.',
-      kids:'Residence opens Portugal’s schools to the children. Each school decides on a place.',
-      fund:'A closed-end fund, registered with the CMVM, Portugal’s regulator.'}[v];
+      kids:'Residence opens Portugal\'s schools to the children. Each school decides on a place.',
+      fund:'A closed-end fund, registered with the CMVM, Portugal\'s regulator.'}[v];
     case 'st1': return {
       harvest:'Harvest days and tastings belong to the estate year.',
-      table:'The Private Investors Clube keeps a cellar, a lounge and a dining room.',
+      table:'The Private Investors Clube keeps a cellar and a lounge, plus a dining room.',
       together:'Twelve suites and six apartments are planned, with room for company.',
       quiet:'Nothing is scheduled. Seven days each year are simply yours.'}[v];
     case 'st2': return {
       strange:'The estate remains the same from year to year. The second week is a different Editory hotel.',
       nothing:'The weeks come with a share in the estate and the hotels, and a hundred bottles each year.',
-      rush:'Wine, cellar and table, taken slowly.',
+      rush:'Wine at the estate is meant to be taken slowly.',
       none:'Then these are weeks to add.'}[v];
     case 'vis1': return {
       family:'Seven days each year at the estate, with the family on one application.',
-      safe:'Portugal is calm and family-friendly. Magnify’s brochure ranks it the 4th safest country.',
+      safe:'Portugal is calm and family-friendly. Magnify\'s brochure ranks it the 4th safest country.',
       mobility:'The permit brings Schengen travel for everyone on the application, subject to the rules.',
       business:'Schengen travel, and the right to live in Portugal when needed.'}[v];
     case 'bs2': return {
@@ -656,7 +656,7 @@ function beat(id,s){
       trust:'The fund is registered with the CMVM. Bison Bank is custodian and BDO the auditor. The team can be met by video.'}[v];
     case 'routes': return (s.routes.length&&s.routes.indexOf('none')<0)?'Da Gama costs more than Hungary and some Greek routes. Magnify sets them side by side.':'A clean start.';
     case 'lg1': return {
-      study:'Residence opens Portugal’s schools and universities. Each school decides on a place.',
+      study:'Residence opens Portugal\'s schools and universities. Each school decides on a place.',
       choice:'Schengen travel comes with the permit. Living in another EU country is a separate matter.',
       passport:'A passport is a separate application, about ten years on for most, and is not promised. Residence comes first.',
       home:'Seven days at the estate and seven at an Editory hotel: weeks to return to each year.'}[v];
@@ -670,25 +670,25 @@ function beat(id,s){
       steady:'The fund targets about 6% a year, with real assets behind it. The target can be missed, and capital is at risk.',
       growth:'The fund aims for steady returns from real assets. Growth beyond that is worth raising on the call.',
       spread:'Euro assets in a Portuguese regulated fund: a different currency and jurisdiction from home.'}[v];
-    case 'steady6': return v==='yes'?'Seven days at the estate, seven at an Editory hotel and 100 bottles each year, alongside a return target of about 6%.':'A residence permit for the family comes with the same fund, subject to the rules.';
+    case 'steady6': return v==='yes'?'Seven days at the estate and seven at an Editory hotel, with 100 bottles each year. The return target is about 6%.':'A residence permit for the family comes with the same fund, subject to the rules.';
     case 'cp2': return {
-      idle:'Seven days at the estate, seven at an Editory hotel, 100 bottles each year and the Private Investors Clube.',
+      idle:'You get seven days at the estate and seven at an Editory hotel. There are 100 bottles each year too, and a place in the Private Investors Clube.',
       number:'Capital sits in an estate and hotels that can be visited, with a return target of about 6% a year alongside.',
-      opaque:'A 6.5-hectare estate and hotel units. The CMVM regulates, Bison Bank is custodian, BDO audits, and the documents are available first.',
+      opaque:'A 6.5-hectare estate and hotel units. The CMVM regulates the fund and Bison Bank is custodian. BDO audits it, and the documents are available first.',
       onecountry:'Euro real assets in a Portuguese regulated fund: a different currency and jurisdiction from home.'}[v];
     case 'price':
       if(v==='ok') return 'Magnify will take it from here.';
       if(v==='how') return 'We begin with how the fund works, in plain words.';
       if(v==='much') return 'Set beside the other options, with every euro accounted for.';
-      return s.intent==='capital'?'Compare the risk, the return and the liquidity, then what comes with it: residence, stays and wine.'
+      return s.intent==='capital'?'Weigh the risk against the return, and check the liquidity. The stays and the wine come on top, along with the residence permit.'
         :'A share of a fund that invests in the estate and the hotels. It comes with seven days at each, and 100 bottles of wine each year.';
     case 'study': return {
-      yes:'Residence opens Portugal’s schools and universities. Study elsewhere in the EU is separate, and citizenship changes the picture.',
+      yes:'Residence opens Portugal\'s schools and universities. Study elsewhere in the EU is separate, and citizenship changes the picture.',
       maybe:'It remains there, should it be wanted.',
       no:'Then the plan does not lean on schools.'}[v];
     case 'dual': return {
-      me:'It takes about ten years for most non-EU nationals, and the home country’s rules come first.'+(s.home==='india'?' India does not allow dual citizenship. An OCI card is the usual alternative, so counsel is worth speaking to early.':''),
-      kids:'Each child’s citizenship follows its own route and rules, so counsel should map it child by child.'+(s.home==='india'?' India does not allow dual citizenship.':''),
+      me:'It takes about ten years for most non-EU nationals, and the home country\'s rules come first.'+(s.home==='india'?' India does not allow dual citizenship. An OCI card is the usual alternative, so counsel is worth speaking to early.':''),
+      kids:'Each child\'s citizenship follows its own route and rules, so counsel should map it child by child.'+(s.home==='india'?' India does not allow dual citizenship.':''),
       no:'Then the residence is the whole point, and the rest is built around it.'}[v];
     case 'where': return {
       india:'From India, the foreign-asset rules are flagged early.',
@@ -700,7 +700,7 @@ function beat(id,s){
       if(n===1) return 'Just you for now. A family can be added.';
       return n+' people on one application, subject to '+(kids?'age and dependency rules.':'the rules.')+
         (kids&&s.intent==='stay'?' A week at the estate with the children, every year.':'')+
-        ((f.c13+f.c19)>0?' Each child’s age is checked early.':'')+(f.parents?' Dependent parents are included, subject to the rules.':'');
+        ((f.c13+f.c19)>0?' Each child\'s age is checked early.':'')+(f.parents?' Dependent parents are included, subject to the rules.':'');
     case 'decide': return {me:'A direct conversation.',couple:'A conversation for two.',family:'A family decision. Everyone is welcome'+(kidsN(s.fam)?', children included.':'.'),advisor:'Magnify works gladly with an adviser'+(s.home==='india'?' and a CA.':'.')}[v];
   }
   return '';
@@ -731,7 +731,7 @@ var TILES={
   lock:{t:'Is my money locked in?',a:'The fund runs for 8 years and can be extended by investor vote, 2 years at a time. Magnify supports early exits and does not guarantee them. The exact mechanics are in the fund documents.'},
   returns:{t:'What could it return?',a:'The target is about 6% a year (IRR). It is a target and can be missed, and your capital is at risk. Ask for the downside case as well as the headline.'},
   visa:{t:'Residence, citizenship, timing',a:'Residence is not citizenship. Permanent residence may be possible from year 5. For most non-EU nationals, naturalisation is a separate process after about ten years, under the rules at the time. Timelines depend on processing, so immigration counsel gives the current picture. Residence in Portugal gives short-stay Schengen travel, not the right to live elsewhere in the EU.'},
-  stays:{t:'What do we actually get?',a:'7 days a year at the wine estate, 7 days at an Editory hotel, 100 personalised bottles of wine given to you each year, and an investors’ club. Travel is not included. Treat the lifestyle as a bonus: the fund has to work as an investment on its own.'},
+  stays:{t:'What do we actually get?',a:'7 days a year at the wine estate, 7 days at an Editory hotel, 100 personalised bottles of wine given to you each year, and an investors\' club. Travel is not included. Treat the lifestyle as a bonus: the fund has to work as an investment on its own.'},
   tax:{t:'What about tax?',a:'Residency and tax residency are separate questions, and this is not a tax product. Your own adviser should look at your position, whether you are in India, the UAE, the US or elsewhere.'}
 };
 var CMP={
@@ -741,39 +741,39 @@ var CMP={
   malta:{n:'Malta',f:'Property plus contributions and a €50k administrative fee. Permanent residence, broad family cover, but substantial non-refundable costs.',d:'Malta is credible if permanent residence is the goal. With Da Gama you own an investment, where Malta asks for contributions.'},
   uae:{n:'UAE and other residencies',f:'A UAE residence solves for the UAE.',d:'Portugal solves for European optionality. They answer different questions, and many families hold both.'}
 };
-var CMP_SRC='From Valence’s comparison sheet. To be verified against current rules before launch.';
+var CMP_SRC='From Valence\'s comparison sheet. To be verified against current rules before launch.';
 
 /* The decision tree (from "DaGama - GVs.xlsx") */
 var TREE={
- A:{say:'I’m mainly interested in the Golden Visa.',ask:'Is Da Gama a good way to obtain it?',do:'Explain the €500k qualifying fund route and the low presence requirement, then compare alternatives if needed.',dont:'“This is the best Golden Visa.”',fu:'Is your priority lowest cost, lowest presence, investment return, or long-term optionality?'},
- B:{say:'I don’t care about residency.',ask:'Is the investment independently attractive?',do:'Treat it as an investment. If the case does not work independently, do not force it.',dont:'“But you’ll get a Golden Visa too.”',fu:'Would you consider it purely as a private-market investment?'},
- C:{say:'I want an EU passport.',ask:'How quickly can I get citizenship?',do:'Residence is not citizenship. Current naturalisation threshold for most non-EU nationals is 10 years plus conditions.',dont:'“You’ll get a passport in 5 years.”',fu:'Is speed to citizenship more important than investment structure?'},
- D:{say:'Why Portugal rather than Greece?',ask:'Which route is economically superior?',do:'Greece is a genuine competitor. Distinguish the fund route from property-led routes.',dont:'“Portugal is better.”',fu:'Would you rather own property or invest through a fund?'},
- E:{say:'Why Portugal rather than Hungary?',ask:'Why pay €500k vs €250k?',do:'Admit Hungary is cheaper. Da Gama is not competing purely on entry price.',dont:'“Hungary isn’t as good.”',fu:'Are you optimising for lowest capital requirement or the overall investment proposition?'},
- F:{say:'Why not Malta?',ask:'Why not permanent residence?',do:'Malta is credible if permanent residence is the objective. Compare cost structure, investment nature and lifestyle.',dont:'“Malta is too expensive.”',fu:'Do you want an investment asset or are you comfortable with a contribution/property-led model?'},
- G:{say:'Why not Italy?',ask:'Italy has €250k/€500k routes.',do:'Acknowledge Italy’s genuine alternatives. Compare investment exposure and jurisdiction.',dont:'“Italy’s programme is worse.”',fu:'Are you interested in startup/company exposure or a fund?'},
- H:{say:'Why not UAE?',ask:'Why add Europe when I already have UAE residence?',do:'UAE solves UAE residence. Portugal solves European optionality.',dont:'“UAE isn’t enough.”',fu:'Are you looking for another residence or specifically a European one?'},
- J:{say:'I can buy property in Greece for less.',ask:'Why deploy €500k?',do:'Agree. Da Gama is not competing on cheapest residency.',dont:'“Property is a bad investment.”',fu:'Do you want the property itself, or is the residence benefit the main objective?'},
- K:{say:'Why lock up €500k?',ask:'Liquidity risk.',do:'Explain the fund term and ask them to assess opportunity cost.',dont:'“You can exit whenever you want.”',fu:'What liquidity horizon would you be comfortable with?'},
- L:{say:'What return do I get?',ask:'Is this a real investment?',do:'Deck states a target of 6% IRR. Explain target vs realised return.',dont:'“You get 6%.”',fu:'Would you like to go through the return assumptions?'},
- M:{say:'Is 6% guaranteed?',ask:'Investment risk.',do:'No. It is a target.',dont:'“It’s very safe.”',fu:'Would you like to look at downside assumptions?'},
- O:{say:'When do I get it back?',ask:'Exit mechanics.',do:'Fund is stated as 8 years, potentially extendable. Exact redemption mechanics need the fund docs.',dont:'“At the end, guaranteed.”',fu:'Would you like to review the liquidity and exit provisions?'},
- P:{say:'Can I exit early?',ask:'Is capital liquid?',do:'Deck references liquidity support. Do not describe it as guaranteed redemption until the contractual mechanics are verified.',dont:'“Yes, anytime.”',fu:'How important is early liquidity to you?'},
- Q:{say:'What are the fees?',ask:'Is this expensive?',do:'1% subscription, 1.5% annual management, 70/30 above a 3% hurdle per the brochure. The sheet says 40% carry. Confirm before quoting.',dont:'“The fees are standard.”',fu:'Would you like to see the full fee waterfall?'},
- T:{say:'What if Portugal changes GV rules?',ask:'Policy risk.',do:'Genuine risk. Immigration counsel should explain treatment of existing investors.',dont:'“You’re grandfathered.”',fu:'Would you like the legal analysis on this?'},
- V:{say:'Is passport guaranteed after 5/10 years?',ask:'Guaranteed citizenship?',do:'No. Naturalisation is a separate legal process.',dont:'“Yes.”',fu:'Would residence itself meet your objective?'},
- X:{say:'What about Portuguese taxes?',ask:'Tax exposure.',do:'Separate residency from tax residency. Refer to adviser.',dont:'“Portugal has no tax.”',fu:'Where are you currently tax resident?'},
- Y:{say:'I live in Dubai and pay almost no tax.',ask:'Will Portugal undermine that?',do:'Do not sell tax savings. Assess whether they would actually become Portuguese tax resident.',dont:'“You won’t pay Portuguese tax.”',fu:'Are you looking for European residency without changing your UAE base?'},
- Z:{say:'I’m American. US taxes?',ask:'Worldwide taxation and compliance.',do:'Flag US worldwide taxation and require US tax advice.',dont:'“Portugal is tax-free.”',fu:'Do you already have US tax counsel handling international investments?'},
- AA:{say:'I’m Indian. What about Indian tax and citizenship?',ask:'Foreign investment and residency consequences.',do:'Flag Indian tax and foreign-asset implications. Refer to Indian counsel.',dont:'“You can just move the money.”',fu:'Are you currently Indian tax resident?'},
- AB:{say:'Can my whole family come?',ask:'Family coverage.',do:'Family reunification is available, subject to rules.',dont:'“Everyone automatically gets it.”',fu:'Who would you want included?'},
- AC:{say:'Can children study anywhere in Europe?',ask:'EU mobility.',do:'Portuguese residence does not itself confer unrestricted study or residence rights across the EU. Citizenship changes the picture.',dont:'“Yes, anywhere.”',fu:'Are you thinking Portugal specifically or another EU country?'},
- AD:{say:'Can I live in France, Germany, Spain?',ask:'Does Schengen equal EU residence?',do:'No, not merely with a Portuguese GV.',dont:'“Yes, Europe is open.”',fu:'Are you looking for travel access or actual relocation rights?'},
- DUAL:{say:'Can I hold a second citizenship?',ask:'Do I keep my passport and gain a Portuguese one?',do:'Check the home country’s rules first. India does not allow dual citizenship (OCI is the usual alternative). Portuguese naturalisation is a separate process after about ten years for most non-EU nationals. Refer to counsel.',dont:'“You’ll have two passports.”',fu:'Which passports do you hold today, and do you want to keep them?'},
- TIME:{say:'How long does it take?',ask:'Execution risk.',do:'Do not give a guaranteed timeline. Use current counsel and AIMA processing information.',dont:'“Six months guaranteed.”',fu:'Are you working to a specific deadline?'},
- ASSET:{say:'What exactly does Da Gama invest in?',ask:'Underlying asset risk.',do:'Explain the strategy, then move to the current investment memorandum.',dont:'“It’s wine and hotels, so it’s safe.”',fu:'Would you like to go into the underlying assets?'},
- VOI:{say:'Is this really an investment or a Golden Visa product?',ask:'Is immigration disguising a weak fund?',do:'It needs to work as an investment independently. Residency is an additional benefit.',dont:'“It’s basically a Golden Visa.”',fu:'Would you assess it as an investment first?'},
- OPP:{say:'Why not invest €500k elsewhere?',ask:'Opportunity cost.',do:'“That’s exactly the right question.” Compare risk, return and liquidity plus residency value.',dont:'“Because you get the visa.”',fu:'What would you normally compare this allocation against?'}
+ A:{say:'I\'m mainly interested in the Golden Visa.',ask:'Is Da Gama a good way to obtain it?',do:'Explain the €500k qualifying fund route and the low presence requirement, then compare alternatives if needed.',dont:'"This is the best Golden Visa."',fu:'Is your priority lowest cost, lowest presence, investment return, or long-term optionality?'},
+ B:{say:'I don\'t care about residency.',ask:'Is the investment independently attractive?',do:'Treat it as an investment. If the case does not work independently, do not force it.',dont:'"But you\'ll get a Golden Visa too."',fu:'Would you consider it purely as a private-market investment?'},
+ C:{say:'I want an EU passport.',ask:'How quickly can I get citizenship?',do:'Residence is not citizenship. Current naturalisation threshold for most non-EU nationals is 10 years plus conditions.',dont:'"You\'ll get a passport in 5 years."',fu:'Is speed to citizenship more important than investment structure?'},
+ D:{say:'Why Portugal rather than Greece?',ask:'Which route is economically superior?',do:'Greece is a genuine competitor. Distinguish the fund route from property-led routes.',dont:'"Portugal is better."',fu:'Would you rather own property or invest through a fund?'},
+ E:{say:'Why Portugal rather than Hungary?',ask:'Why pay €500k vs €250k?',do:'Admit Hungary is cheaper. Da Gama is not competing purely on entry price.',dont:'"Hungary isn\'t as good."',fu:'Are you optimising for lowest capital requirement or the overall investment proposition?'},
+ F:{say:'Why not Malta?',ask:'Why not permanent residence?',do:'Malta is credible if permanent residence is the objective. Compare cost structure, investment nature and lifestyle.',dont:'"Malta is too expensive."',fu:'Do you want an investment asset or are you comfortable with a contribution/property-led model?'},
+ G:{say:'Why not Italy?',ask:'Italy has €250k/€500k routes.',do:'Acknowledge Italy\'s genuine alternatives. Compare investment exposure and jurisdiction.',dont:'"Italy\'s programme is worse."',fu:'Are you interested in startup/company exposure or a fund?'},
+ H:{say:'Why not UAE?',ask:'Why add Europe when I already have UAE residence?',do:'UAE solves UAE residence. Portugal solves European optionality.',dont:'"UAE isn\'t enough."',fu:'Are you looking for another residence or specifically a European one?'},
+ J:{say:'I can buy property in Greece for less.',ask:'Why deploy €500k?',do:'Agree. Da Gama is not competing on cheapest residency.',dont:'"Property is a bad investment."',fu:'Do you want the property itself, or is the residence benefit the main objective?'},
+ K:{say:'Why lock up €500k?',ask:'Liquidity risk.',do:'Explain the fund term and ask them to assess opportunity cost.',dont:'"You can exit whenever you want."',fu:'What liquidity horizon would you be comfortable with?'},
+ L:{say:'What return do I get?',ask:'Is this a real investment?',do:'Deck states a target of 6% IRR. Explain target vs realised return.',dont:'"You get 6%."',fu:'Would you like to go through the return assumptions?'},
+ M:{say:'Is 6% guaranteed?',ask:'Investment risk.',do:'No. It is a target.',dont:'"It\'s very safe."',fu:'Would you like to look at downside assumptions?'},
+ O:{say:'When do I get it back?',ask:'Exit mechanics.',do:'Fund is stated as 8 years, potentially extendable. Exact redemption mechanics need the fund docs.',dont:'"At the end, guaranteed."',fu:'Would you like to review the liquidity and exit provisions?'},
+ P:{say:'Can I exit early?',ask:'Is capital liquid?',do:'Deck references liquidity support. Do not describe it as guaranteed redemption until the contractual mechanics are verified.',dont:'"Yes, anytime."',fu:'How important is early liquidity to you?'},
+ Q:{say:'What are the fees?',ask:'Is this expensive?',do:'1% subscription, 1.5% annual management, 70/30 above a 3% hurdle per the brochure. The sheet says 40% carry. Confirm before quoting.',dont:'"The fees are standard."',fu:'Would you like to see the full fee waterfall?'},
+ T:{say:'What if Portugal changes GV rules?',ask:'Policy risk.',do:'Genuine risk. Immigration counsel should explain treatment of existing investors.',dont:'"You\'re grandfathered."',fu:'Would you like the legal analysis on this?'},
+ V:{say:'Is passport guaranteed after 5/10 years?',ask:'Guaranteed citizenship?',do:'No. Naturalisation is a separate legal process.',dont:'"Yes."',fu:'Would residence itself meet your objective?'},
+ X:{say:'What about Portuguese taxes?',ask:'Tax exposure.',do:'Separate residency from tax residency. Refer to adviser.',dont:'"Portugal has no tax."',fu:'Where are you currently tax resident?'},
+ Y:{say:'I live in Dubai and pay almost no tax.',ask:'Will Portugal undermine that?',do:'Do not sell tax savings. Assess whether they would actually become Portuguese tax resident.',dont:'"You won\'t pay Portuguese tax."',fu:'Are you looking for European residency without changing your UAE base?'},
+ Z:{say:'I\'m American. US taxes?',ask:'Worldwide taxation and compliance.',do:'Flag US worldwide taxation and require US tax advice.',dont:'"Portugal is tax-free."',fu:'Do you already have US tax counsel handling international investments?'},
+ AA:{say:'I\'m Indian. What about Indian tax and citizenship?',ask:'Foreign investment and residency consequences.',do:'Flag Indian tax and foreign-asset implications. Refer to Indian counsel.',dont:'"You can just move the money."',fu:'Are you currently Indian tax resident?'},
+ AB:{say:'Can my whole family come?',ask:'Family coverage.',do:'Family reunification is available, subject to rules.',dont:'"Everyone automatically gets it."',fu:'Who would you want included?'},
+ AC:{say:'Can children study anywhere in Europe?',ask:'EU mobility.',do:'Portuguese residence does not itself confer unrestricted study or residence rights across the EU. Citizenship changes the picture.',dont:'"Yes, anywhere."',fu:'Are you thinking Portugal specifically or another EU country?'},
+ AD:{say:'Can I live in France, Germany, Spain?',ask:'Does Schengen equal EU residence?',do:'No, not merely with a Portuguese GV.',dont:'"Yes, Europe is open."',fu:'Are you looking for travel access or actual relocation rights?'},
+ DUAL:{say:'Can I hold a second citizenship?',ask:'Do I keep my passport and gain a Portuguese one?',do:'Check the home country\'s rules first. India does not allow dual citizenship (OCI is the usual alternative). Portuguese naturalisation is a separate process after about ten years for most non-EU nationals. Refer to counsel.',dont:'"You\'ll have two passports."',fu:'Which passports do you hold today, and do you want to keep them?'},
+ TIME:{say:'How long does it take?',ask:'Execution risk.',do:'Do not give a guaranteed timeline. Use current counsel and AIMA processing information.',dont:'"Six months guaranteed."',fu:'Are you working to a specific deadline?'},
+ ASSET:{say:'What exactly does Da Gama invest in?',ask:'Underlying asset risk.',do:'Explain the strategy, then move to the current investment memorandum.',dont:'"It\'s wine and hotels, so it\'s safe."',fu:'Would you like to go into the underlying assets?'},
+ VOI:{say:'Is this really an investment or a Golden Visa product?',ask:'Is immigration disguising a weak fund?',do:'It needs to work as an investment independently. Residency is an additional benefit.',dont:'"It\'s basically a Golden Visa."',fu:'Would you assess it as an investment first?'},
+ OPP:{say:'Why not invest €500k elsewhere?',ask:'Opportunity cost.',do:'"That\'s exactly the right question." Compare risk, return and liquidity plus residency value.',dont:'"Because you get the visa."',fu:'What would you normally compare this allocation against?'}
 };
 var TILE_ROWS={cost:['Q'],lock:['O','K'],returns:['L','M'],visa:['TIME','AD'],stays:['ASSET'],tax:['X']};
 var ROUTE_ROWS={greece:['D','J'],hungary:['E'],italy:['G'],malta:['F'],uae:['H']};
@@ -1025,10 +1025,10 @@ function singleScreen(o){
    HOME: pictures first, then the price, then onboarding
    ========================================================= */
 var HS=[['villa','Portuguese wine country, illustrative','','',''],
- ['estate','The estate, Alentejo','01 &middot; The Estate','Seven days each year, among the vines.','A restored nineteenth-century palace, an hour and forty minutes from Lisbon.'],
- ['hall','The cellar, illustrative','02 &middot; The Cellar','A hundred bottles, each year.','Personalised, from the estate’s own cellar.'],
+ ['estate','The estate, Alentejo','01 &middot; The estate','Seven days each year, among the vines.','A restored nineteenth-century palace, an hour and forty minutes from Lisbon.'],
+ ['hall','The cellar, illustrative','02 &middot; The cellar','A hundred bottles, each year.','Personalised, from the estate\'s own cellar.'],
  ['pool','An Editory hotel','03 &middot; Editory','Seven days at an Editory hotel.','Lisbon, Porto, the Algarve, Madeira, the Azores. Travel not included.'],
- ['restaurant','Editory, restaurant','04 &middot; The Clube','A private club of fellow investors.','A cellar, a lounge and a dining room.'],
+ ['restaurant','Editory, restaurant','04 &middot; The Clube','A private club of fellow investors.','A cellar and a lounge, plus a dining room.'],
  ['vineyard','The vineyard','05 &middot; Residence','The right to live in Portugal.','A residence permit for the family, asking about seven days each year there. A permit, not a property. Citizenship is a separate application, about ten years on for most.']];
 function nudge(q,l){return '<div class="nudge reveal"><p>'+q+'</p><button class="bj" data-bj>'+(l||'Reserve')+' '+ARROW+'</button></div>'}
 function hband(k,h,p,id,q){return '<section class="hb2 slim dark"'+(id?' id="'+id+'"':'')+'><img src="'+IMG[k]+'" alt="" decoding="async" style="object-position:'+(POS[k]||'center')+'"><div class="t"><h2 class="reveal">'+h+'</h2>'+(p?'<p class="reveal">'+p+'</p>':'')+(q?'<p class="nq reveal">'+q+'</p><button class="bj reveal" data-bj>Reserve '+ARROW+'</button>':'')+'</div></section>'}
@@ -1053,15 +1053,15 @@ function home(){
   '<section class="hs dark" id="hs"><div class="hs-in"><div class="hs-img">'+HS.map(function(h){return '<img src="'+IMG[h[0]]+'" alt="" decoding="async" style="object-position:'+(POS[h[0]]||'center')+'">'}).join('')+'</div>'+
     '<div class="hs-q" style="opacity:0"><p></p><button class="bj" data-bj>Reserve '+ARROW+'</button></div>'+
     '<div class="hs-cap" data-i="0">'+HS[0][1]+'</div><div class="hs-cue">Scroll</div><div class="hs-bar"><i></i></div></div></section>'+
-  '<section class="sp" id="estate"><figure class="pic reveal"><img src="'+IMG.house+'" alt="" decoding="async"><figcaption>Illustrative. A stone house among the vines.</figcaption></figure><div class="tx reveal"><p class="lab">The Estate</p><h2>Six and a half hectares of the Alentejo.</h2><p class="b">An hour and forty minutes from Lisbon, a nineteenth-century palace stands among vines and century-old olive trees, restored as twelve suites and six apartments. Investors stay seven days each year. Magnify confirms which parts open in the first year.</p>'+nudge('Arrive in the afternoon. Nothing is scheduled until morning.')+'</div></section>'+
-  '<section class="sp port" id="cellar"><figure class="pic reveal"><img src="'+IMG.lx_barrels+'" alt="" decoding="async"><figcaption>Illustrative. A stone cellar.</figcaption></figure><div class="tx reveal"><p class="lab">The Cellar</p><h2>A hundred bottles, each year.</h2><p class="b">Each year, the estate sends 100 personalised bottles to its investors. The Private Investors Clube gathers a cellar, a lounge and a dining room.</p>'+nudge('Harvest, then the cellar. A hundred bottles for the year ahead.')+'</div></section>'+
+  '<section class="sp" id="estate"><figure class="pic reveal"><img src="'+IMG.house+'" alt="" decoding="async"><figcaption>Illustrative. A stone house among the vines.</figcaption></figure><div class="tx reveal"><p class="lab">The estate</p><h2>Six and a half hectares of the Alentejo.</h2><p class="b">An hour and forty minutes from Lisbon, a nineteenth-century palace stands among vines and century-old olive trees, restored as twelve suites and six apartments. Investors stay seven days each year. Magnify confirms which parts open in the first year.</p>'+nudge('Arrive in the afternoon. Nothing is scheduled until morning.')+'</div></section>'+
+  '<section class="sp port" id="cellar"><figure class="pic reveal"><img src="'+IMG.lx_barrels+'" alt="" decoding="async"><figcaption>Illustrative. A stone cellar.</figcaption></figure><div class="tx reveal"><p class="lab">The cellar</p><h2>A hundred bottles, each year.</h2><p class="b">Each year, the estate sends 100 personalised bottles to its investors. The Private Investors Clube gathers a cellar and a lounge, plus a dining room.</p>'+nudge('Harvest, then the cellar. A hundred bottles for the year ahead.')+'</div></section>'+
   '<section class="places" id="hotels"><div class="hd reveal"><p class="lab">Editory</p><h2>A second week, by the water.</h2><p class="b">Seven days each year at an Editory hotel, travel not included. Lisbon, Porto, the Algarve, Madeira and the Azores.</p>'+nudge('The Atlantic at Lagos, or the river at Porto.')+'</div>'+
     '<div class="tri"><figure class="reveal"><img src="'+IMG.lx_lisbon+'" alt="" decoding="async" style="object-position:'+(POS.lx_lisbon||'center')+'"><figcaption>Lisbon</figcaption></figure><figure class="reveal"><img src="'+IMG.lx_douro+'" alt="" decoding="async"><figcaption>Porto and the Douro</figcaption></figure><figure class="reveal"><img src="'+IMG.lx_algarve+'" alt="" decoding="async"><figcaption>The Algarve</figcaption></figure></div><p class="legend">Photography is illustrative of Portugal and Editory hotels.</p></section>'+
   hband('manor','Residence in Portugal.','A residence permit for the investor, partner, children and dependent parents, subject to the rules. It asks for about seven days each year in Portugal, on average. A permit, not a property.','family','Citizenship is a separate application, about ten years on for most, and is not promised.')+
-  '<section class="price" id="price"><div class="wrap"><p class="kick reveal">The Entry</p><div class="big reveal">€500,000</div><p class="sub reveal">A single private fund. The stays, the wine and the route to residence belong to it. Legal and visa costs are separate.</p><div style="margin-top:48px">'+
+  '<section class="price" id="price"><div class="wrap"><p class="kick reveal">The entry</p><div class="big reveal">€500,000</div><p class="sub reveal">A single private fund. The stays, the wine and the route to residence belong to it. Legal and visa costs are separate.</p><div style="margin-top:48px">'+
     '<details><summary>How the fund works</summary><div class="dd"><p>Da Gama is a closed-end fund run by Magnify Capital Partners and registered with the Portuguese regulator, the CMVM. It invests in a wine estate in the Alentejo and in hotel units for the Editory Collection.</p><p>The term is 8 years, and investors can vote to extend it by 2. The target return is about 6% a year. It can be missed, and your capital is at risk.</p></div></details>'+
-    '<details><summary>What it comes with</summary><div class="dd"><p>Seven days a year at the wine estate and seven at an Editory hotel, with travel not included. Each year, a hundred personalised bottles of wine are given to you. A place at the Private Investors Clube, with a cellar, a lounge and a dining room.</p><p>The estate is still being built out, with 12 suites and 6 apartments planned.</p></div></details>'+
-    '<details><summary>The Golden Visa</summary><div class="dd"><p>The fund qualifies for Portugal’s residence-by-investment route, with two legal opinions on eligibility. The residence permit covers you, your partner, your children and dependent parents, subject to the rules.</p><p>About seven days a year in Portugal, on average. Residence and citizenship are separate processes, and Magnify promises no timeline. Magnify coordinates the paperwork, from legal documents to a bank account.</p></div></details>'+
+    '<details><summary>What it comes with</summary><div class="dd"><p>Seven days a year at the wine estate and seven at an Editory hotel, with travel not included. Each year, a hundred personalised bottles of wine are given to you. A place at the Private Investors Clube, with a cellar and a lounge, plus a dining room.</p><p>The estate is still being built out, with 12 suites and 6 apartments planned.</p></div></details>'+
+    '<details><summary>The Golden Visa</summary><div class="dd"><p>The fund qualifies for Portugal\'s residence-by-investment route, with two legal opinions on eligibility. The residence permit covers you, your partner, your children and dependent parents, subject to the rules.</p><p>About seven days a year in Portugal, on average. Residence and citizenship are separate processes, and Magnify promises no timeline. Magnify coordinates the paperwork, from legal documents to a bank account.</p></div></details>'+
     '<details><summary>Who runs it</summary><div class="dd"><p>Magnify Capital Partners, a team with experience managing funds totalling over €1.3 billion.</p><div class="ppl2"><div><b>António Vieira da Silva</b>Chairman and founder</div><div><b>João Barata</b>Founder and board director</div><div><b>Pedro Ortigão Correia</b>Board member</div><div><b>Joaquim Chambel</b>Board member</div></div><p style="margin-top:16px">Custodian: Bison Bank. Auditor: BDO. Regulator: the CMVM. You can speak with the team by video before you decide.</p></div></details>'+
     '<details><summary>The costs</summary><div class="dd"><p>A 1% subscription fee and a 1.5% annual management fee on subscribed capital, plus a performance share above a 3% hurdle, set out in the fund documents. Legal and visa costs are separate.</p></div></details>'+
     '<details><summary>The risks</summary><div class="dd"><p>Capital is at risk. The 6% is a target and can be missed. Magnify supports early exits and does not guarantee them. This page is an introduction, not advice or an offer.</p></div></details>'+
@@ -1153,7 +1153,7 @@ var PREF={investor:['capital','spread','belonging','mobility','sanctuary','legac
   base:['sanctuary','mobility','legacy','belonging','capital','horizon','spread'],
   legacy:['legacy','mobility','sanctuary','horizon','belonging','capital','spread'],
   capital:['capital','spread','belonging','sanctuary','mobility','legacy','horizon']};
-var LENS={capital:{read:'Capital first'},sanctuary:{read:'The right to live in Portugal'},mobility:{read:'Freedom to move'},legacy:{read:'The children’s future'},
+var LENS={capital:{read:'Capital first'},sanctuary:{read:'The right to live in Portugal'},mobility:{read:'Freedom to move'},legacy:{read:'The children\'s future'},
   belonging:{read:'The estate and the table'},horizon:{read:'The long road to a passport'},spread:{read:'Beyond one country'}};
 function lensScores(s){
   var L={capital:0,sanctuary:0,mobility:0,legacy:0,belonging:0,horizon:0,spread:0},f=s.fam,teens=f.c13+f.c19;
@@ -1209,7 +1209,7 @@ function heroFor(s,o){
   if(p==='legacy')h=s.study==='yes'?'Europe is the plan for the children.':(teens?'A European start for the teenagers.':(f.c0?'Room for the children to grow into Europe.':h));
   if(p==='belonging')h=s.stays==='love'?'Two weeks a year, yours.':(s.stays==='not'?'Two weeks a year, if you ever want them.':h);
   if(p==='horizon')h=s.pas2==='meanwhile'?'Benefits along the way, and a passport at the end of a long road.':(s.havepass==='yes'?'A second route, alongside the passport you hold.':h);
-  if(p==='spread')h=s.home==='india'?'A euro asset and a European address, beyond India.':(s.home==='uae'?'Europe, alongside your UAE base.':(s.home==='us'?'A euro asset, outside the United States.':h));
+  if(p==='spread')h=s.home==='india'?'A euro asset and a residence permit, beyond India.':(s.home==='uae'?'Europe, alongside your UAE base.':(s.home==='us'?'A euro asset, outside the United States.':h));
   return {h:h,s:LH[p].s+' '+weave(q,s)};
 }
 var HV={capital:'villa',sanctuary:'villa2',mobility:'flight',legacy:'children',belonging:'rows',horizon:'lisbon2',spread:'poolview'};
@@ -1224,7 +1224,7 @@ function famSay(f){
   return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:'just you';
 }
 var HEARD={
- intent:{stay:['You imagined long summers in Portugal’s wine country.','So we begin with the estate and the table.'],
+ intent:{stay:['You imagined long summers in Portugal\'s wine country.','So we begin with the estate and the table.'],
    base:['You imagined Europe, for your family.','So we begin with the residence and the people on it.'],
    legacy:['You want something lasting for the children.','So we begin with what it opens for them.'],
    capital:['You want a calm, well-kept place for your capital.','So we begin with what the fund owns, and who answers for it.'],
@@ -1232,18 +1232,18 @@ var HEARD={
    visa:['You came for a Golden Visa for the family.','So we show the residence first, and what funds it.'],
    passport:['You came for a path to an EU passport.','So we are straight about the road: residence first, citizenship later.'],
    planb:['You came to place capital safely abroad.','So we show where it sits, and what comes with it.']},
- st1:{harvest:['Harvest, and a blend of your own.','So we draw your year around the cellar.'],table:['Long lunches, and a cellar to match.','So we lead with the Clube and the table.'],together:['The family, all in one place.','So we plan the estate around everyone.'],quiet:['A week with nothing planned.','So we keep it unhurried.']},
- lg1:{study:['An education in Europe for the children.','So we show the schools, and each child’s route.'],choice:['The freedom for them to choose where to live.','So we are clear on what residence and Schengen do and do not give.'],passport:['A second passport, one day.','So we are straight about the road: residence first, citizenship a separate process.'],home:['A reason to return every year.','So we lead with the estate and the years ahead.']},
- worry:{paper:['You are tired of paperwork.','So we show who handles each step.'],wait:['You are tired of waiting.','So we show the timeline the brochure gives: about six months to a residence permit.'],presence:['You do not want to move there.','So we show what the permit asks: about seven days a year on average.'],trust:['You want to be able to check.','So we lead with the regulator, the custodian, the auditor and the people.'],nothing:['You want them to have a reason to come back.','So we lead with the estate and the years ahead.'],short:['You want a start that lasts.','So we show residence now, and permanent residence from year five.'],idle:['You are tired of money that only waits.','So we show the stays, the wine and the Clube that come with it.'],number:['You want more than a figure on a statement.','So we show what the fund owns, and what you can visit.'],opaque:['You want to see what you own.','So we show what the fund owns and who checks it.'],onecountry:['You want to sit outside one country.','So we show where it sits, in euros, and under whom.']},
+ st1:{harvest:['Harvest, at first light.','So we draw your year around the cellar.'],table:['Long lunches, and a cellar to match.','So we lead with the Clube and the table.'],together:['The family, all in one place.','So we plan the estate around everyone.'],quiet:['A week with nothing planned.','So we keep it unhurried.']},
+ lg1:{study:['An education in Europe for the children.','So we show the schools, and each child\'s route.'],choice:['The freedom for them to choose where to live.','So we are clear on what residence and Schengen do and do not give.'],passport:['A second passport, one day.','So we are straight about the road: residence first, citizenship a separate process.'],home:['A reason to return every year.','So we lead with the estate and the years ahead.']},
+ worry:{paper:['You are tired of paperwork.','So we show who handles each step.'],wait:['You are tired of waiting.','So we show the timeline the brochure gives: about six months to a residence permit.'],presence:['You do not want to move there.','So we show what the permit asks: about seven days a year on average.'],trust:['You want to be able to check.','So we lead with the regulator and the people behind it.'],nothing:['You want them to have a reason to come back.','So we lead with the estate and the years ahead.'],short:['You want a start that lasts.','So we show residence now, and permanent residence from year five.'],idle:['You are tired of money that only waits.','So we show the stays and the wine, and the Clube that comes with them.'],number:['You want more than a figure on a statement.','So we show what the fund owns, and what you can visit.'],opaque:['You want to see what you own.','So we show what the fund owns and who checks it.'],onecountry:['You want to sit outside one country.','So we show where it sits, in euros, and under whom.']},
  st2:{strange:['A new plan every year wears you out.','So the estate is the same each year, and the second week is a different Editory hotel.'],nothing:['You want something left to show.','So the stays come with an investment behind them.'],rush:['You want unhurried weeks.','So we keep the estate week open and slow.']},
  price:{ok:['You are ready to talk it through.','So we open with what the fund holds.'],worth:['You want to see what it brings back each year.','So we show the whole of it, in one place.'],much:['You want to compare it with your other options.','So we show it side by side, with where every euro goes.'],how:['You want to see how the fund works.','So we start with how the fund works.']},
  inv1:{safe:['Capital, safe in real assets.','So we start with what the fund owns and who regulates it.'],steady:['A steady return.','So we put the target and the term side by side.'],spread:['Diversifying beyond one country.','So we show where it sits, in euros, and under whom.']},
  vis1:{mobility:['Freedom to travel.','So we lead with Schengen and the week a year.'],safe:['The right to stay if plans change.','So we lead with the residence and the people on it.'],business:['A European base for business.','So we lead with travel, and the freedom to come and go.'],family:['Time in Europe, together.','So we lead with the stays and the family on one application.']},
  pas1:{travel:['Travel without limits.','So we explain what Schengen covers now, and what a passport adds later.'],security:['Security for the family.','So we show the residence now, and the long road after it.'],live:['The right to live in Europe.','So we are clear that residence is Portugal first, not all of the EU.']},
- prk1:{safe:['Safe, and out of one country.','So we show the assets, the regulator and the euro exposure.'],working:['Working, not idle.','So we show the target, the term and what it is invested in.'],family:['A fallback for the family.','So we show the residence and the people it covers.']},
+ prk1:{safe:['Safe, and out of one country.','So we show the assets and the regulator, and where the euro exposure sits.'],working:['Working, not idle.','So we show the target and the term, and what it is invested in.'],family:['A fallback for the family.','So we show the residence and the people it covers.']},
  eight:{ok:['Eight years is fine if it comes back.','So we explain how capital returns, and what can change it.'],exit:['You would want an early exit option.','So we show how Magnify supports exits, and that none is guaranteed.']},
  stays:{love:['You would love the time in Portugal.','So we draw your year around the estate and the hotels.'],little:['A little time in Portugal.','So the stays stay in the background, ready when you are.'],not:['Time in Portugal is not for you.','So we lead with the investment, and keep the stays optional.']},
- study:{yes:['The children plan to study in Europe.','So we show the schools, and each child’s route.'],maybe:['Study in Europe is a maybe.','So we treat schools as a possibility.'],no:['The children will study elsewhere.','So we do not lean on schools at all.']},
+ study:{yes:['The children plan to study in Europe.','So we show the schools, and each child\'s route.'],maybe:['Study in Europe is a maybe.','So we treat schools as a possibility.'],no:['The children will study elsewhere.','So we do not lean on schools at all.']},
  havepass:{yes:['You already hold another passport.','So we check how the two sit together.'],no:['One passport so far.','So we show how residence and citizenship differ.']},
  home:{india:['Your family is based in India.','So the foreign-asset rules come early, with your CA.'],uae:['Your family is based in the UAE.','So we show Portugal beside your UAE base, not instead of it.'],us:['Your family is based in the United States.','So the FATCA and PFIC details come early.'],other:['Your family is based elsewhere.','So the right person at Magnify joins the call.']},
  decide:{me:['You decide alone.','So we keep it direct and short.'],couple:['You decide with your partner.','So we make it easy to share.'],family:['The whole family decides.','So we make a walkthrough everyone can join.'],advisor:['Your advisor weighs in.','So we send papers your advisor can read.']}
@@ -1265,8 +1265,8 @@ function heard(s){
   if(famN(f)===1)add(2,['It is just you for now.','So we plan for you, and leave room for the family later.']);
   else add(2,['On the application: '+famSay(f)+'.',teens?'So we plan around each age, with schools and timing in view.':(k?'So we plan the stays and the timing around the children.':(f.parents?'So we include your parents, subject to the rules.':'So we plan for two.'))]);
   add(1,HEARD.study[s.study]);
-  if(s.dual==='me')add(1,['A second citizenship matters to you.','So we are clear on the road, and on your home country’s rules.'+(s.home==='india'?' For India, that means counsel first.':'')]);
-  if(s.dual==='kids')add(1,['A second citizenship matters, mainly for the children.','So we map each child’s route separately.'+(s.home==='india'?' For India, counsel first.':'')]);
+  if(s.dual==='me')add(1,['A second citizenship matters to you.','So we are clear on the road, and on your home country\'s rules.'+(s.home==='india'?' For India, that means counsel first.':'')]);
+  if(s.dual==='kids')add(1,['A second citizenship matters, mainly for the children.','So we map each child\'s route separately.'+(s.home==='india'?' For India, counsel first.':'')]);
   if(s.dual==='no')add(1,['A second citizenship is not a priority.','So the residence is the whole point.']);
   var cs=s.routes.filter(function(x){return x!=='none'});
   if(cs.length)add(3,['You have looked at '+cs.map(function(x){return label('routes',x)}).join(' and ').replace('A UAE or other residency','a UAE residency')+'.','So we compare honestly, and say where they are cheaper.']);
@@ -1283,53 +1283,53 @@ function pillarFor(l,s){
   case 'capital':
     h=s.inv1==='safe'?'Your capital sits in real assets.':((s.inv1==='steady'||s.prk1==='working')?'A steady target, with real assets behind it.':'Your capital is invested, not spent.');img=IMG.vineyard;
     li.push(fund);
-    li.push(s.inv1==='safe'?'Behind it: a <b>6.5-hectare wine estate</b> in the Alentejo and <b>new hotel units</b> for a Portuguese brand, two already under construction.':'The fund backs a <b>wine estate</b> and <b>hotel units</b> for a brand in the SONAE group: five planned, two under construction.');
-    li.push(s.eight==='ok'?'<b>8 years</b>, then the capital comes back as the fund realises its investments. That is the aim, and it is not guaranteed.':
+    li.push(s.inv1==='safe'?'Behind it: a 6.5-hectare wine estate in the Alentejo and new hotel units for a Portuguese brand, two already under construction.':'The fund backs a wine estate and hotel units for a brand in the SONAE group: five planned, two under construction.');
+    li.push(s.eight==='ok'?'8 years, then the capital comes back as the fund realises its investments. That is the aim, and it is not guaranteed.':
       (s.eight==='exit'?'<b>8 years</b>, with early exit supported by Magnify. Supported, not guaranteed.':
       (s.eight==='long'?(s.eightwhy==='run'?'<b>8 years</b>, with the running of it open to you: who manages it, and how it is regulated.':'<b>8 years</b>, with a supported early exit. Not guaranteed.'):'<b>8-year term</b>, extendable by investor vote.')));
-    if(s.inv1==='steady'||s.prk1==='working'||s.steady6==='yes')li.push('About <b>6% a year</b> is the target. It can be missed.');
+    if(s.inv1==='steady'||s.prk1==='working'||s.steady6==='yes')li.push('About 6% a year is the target. It can be missed.');
     break;
   case 'sanctuary':
     h=k?'The right to live in Portugal, for the whole family.':(f.parents?'The right to live in Portugal, for the whole household.':'The right to live in Portugal, when you need it.');img=n>1?IMG.family:IMG.olive;
-    li.push('<b>Golden Visa</b> residence through the ARI fund route, with <b>two legal opinions</b> on eligibility.');
+    li.push('Golden Visa residence through the ARI fund route, with two legal opinions on eligibility.');
     li.push(n>1?'On one application: '+famSay(f).replace(/^you and /,'you and ').replace(/^you, /,'you, ')+', subject to the rules.':'You first. Your family can be added later, subject to the rules.');
-    li.push((s.intent==='planb'||s.vis1==='safe'||s.prk1==='family'||s.pas1==='security')?'Magnify’s brochure ranks Portugal the <b>4th safest country</b> in the world. That is their claim.':'<b>Schengen travel</b> comes with the permit, so the family can move freely for short stays.');
+    li.push((s.intent==='planb'||s.vis1==='safe'||s.prk1==='family'||s.pas1==='security')?'Magnify\'s brochure ranks Portugal the 4th safest country in the world. That is their claim.':'Schengen travel comes with the permit, so the family can move freely for short stays.');
     if(s.home==='india')li.push('A European address and a euro asset beyond India. The foreign-asset rules come first.');
     break;
   case 'mobility':
     h=s.vis1==='business'?'A European base for business.':(k?'Europe, open to the whole family.':'Europe, on your terms.');img=IMG.flight;
-    li.push('Residence in Portugal brings <b>Schengen travel</b>'+(n>1?' for the family':'')+', from early on and subject to the rules.');
-    li.push('About <b>7 days a year</b> in Portugal on average is all the permit asks.');
+    li.push('Residence in Portugal brings Schengen travel'+(n>1?' for the family':'')+', from early on and subject to the rules.');
+    li.push('About 7 days a year in Portugal on average is all the permit asks.');
     li.push(s.vis1==='business'?'Residence in Portugal, for when you need to be there.':'Short stays across Schengen. It is not the right to live elsewhere in the EU.');
     if(s.havepass==='yes')li.push('Alongside the passport you already hold.');
     break;
   case 'legacy':
     h=s.study==='yes'?'Europe is the plan for the children.':(teens?'A European start for the teenagers.':(f.c0?'Room for the children to grow into Europe.':'Their Europe, if they want it.'));img=(s.study==='yes'||teens)?IMG.library:IMG.children;
     if(f.c0)li.push('The young ones: summers at the estate, with Lisbon and the coast within reach.');
-    if(teens)li.push('The teenagers: residence opens Portugal’s schools and universities. Places are subject to each school’s admissions.');
+    if(teens)li.push('The teenagers: residence opens Portugal\'s schools and universities. Places are subject to each school\'s admissions.');
     if(f.c19)li.push('Adult children can join only if they count as dependants under the rules, so counsel checks each one.');
-    li.push(s.study==='yes'?'You said Europe is the plan, so counsel maps each child’s route.':(s.study==='no'?'They may study elsewhere. The residence stays a family base either way.':'Study in Europe stays a possibility for later.'));
-    if(s.dual==='kids')li.push('Each child’s citizenship follows its own route, mapped child by child.');
+    li.push(s.study==='yes'?'You said Europe is the plan, so counsel maps each child\'s route.':(s.study==='no'?'They may study elsewhere. The residence permit is there either way.':'Study in Europe stays a possibility for later.'));
+    if(s.dual==='kids')li.push('Each child\'s citizenship follows its own route, mapped child by child.');
     break;
   case 'belonging':
     h=s.stays==='love'?'Two weeks a year, yours.':(s.stays==='not'?'Two weeks a year, if you ever want them.':'Two weeks a year, whenever you like.');img=IMG.pool;
-    li.push('<b>7 days</b> at the wine estate and <b>7 days</b> at an Editory hotel. Travel is not included.');
-    li.push('<b>100 personalised bottles of wine</b> are given to you every year, with harvest and blending days, and a Private Investors Clube with a cellar, lounge and dining room.');
-    li.push(s.stays==='not'?'Entirely optional. The investment and the residence stand without them.':(k?'Harvest and the tread of the grapes are things to do together.':'Use them as often as you like.'));
+    li.push('7 days at the wine estate and 7 days at an Editory hotel. Travel is not included.');
+    li.push('100 personalised bottles of wine are given to you every year. The Private Investors Clube adds a cellar and a lounge, plus a dining room.');
+    li.push(s.stays==='not'?'Entirely optional. The investment and the residence stand without them.':(k?'Harvest is something to do together.':'Use them as often as you like.'));
     break;
   case 'horizon':
     h='The long road to a European passport.';img=IMG.lisbon2;
-    li.push('Residence first. <b>Permanent residence</b> may be possible from year five.');
-    li.push('For most non-EU nationals, <b>citizenship</b> is a separate process after about ten years, under the rules at the time.');
+    li.push('Residence first. Permanent residence may be possible from year five.');
+    li.push('For most non-EU nationals, citizenship is a separate process after about ten years, under the rules at the time.');
     li.push(s.home==='india'&&(s.dual==='me'||s.dual==='kids'||s.havepass||s.intent==='passport')?'India does not allow dual citizenship. An OCI card is the usual alternative, so counsel comes first.':(s.havepass==='yes'?'You already hold another passport, so we check how the two sit together.':'We will not promise a timeline. Processing times change.'));
     if(s.pas2==='meanwhile')li.push('Along the way: Schengen travel, a renewable permit and the family on one application.');
     break;
   case 'spread':
-    h=s.home==='india'?'A euro asset and a European address, beyond India.':(s.home==='uae'?'Europe, alongside your UAE base.':(s.home==='us'?'A euro asset, outside the United States.':'Beyond one country.'));img=IMG.estate3;
-    li.push('Euro real assets in a <b>CMVM-regulated</b> fund, held outside any single country.');
+    h=s.home==='india'?'A euro asset and a residence permit, beyond India.':(s.home==='uae'?'Europe, alongside your UAE base.':(s.home==='us'?'A euro asset, outside the United States.':'Beyond one country.'));img=IMG.estate3;
+    li.push('Euro real assets in a CMVM-regulated fund, held outside any single country.');
     li.push('Managed by Magnify in Lisbon, with two legal opinions on Golden Visa eligibility.');
     li.push(s.home==='us'?'FATCA-compliant, with a QEF-elected PFIC for US persons.':(s.home==='india'?'Outward-investment rules apply from India. Please check with your CA first.':(s.home==='uae'?'Portugal adds European residence. It does not replace your UAE base.':'Euro exposure, separate from your home market.')));
-    if(s.prk1==='working')li.push('About <b>6% a year</b> is the target, so it is not idle.');
+    if(s.prk1==='working')li.push('About 6% a year is the target, so it is not idle.');
     break;
   }
   return {h:h,img:img,li:li,tall:(l==='sanctuary'&&n>1),dim:(l==='belonging'&&s.stays==='not')};
@@ -1342,15 +1342,15 @@ function pillars(){
 
 /* the year: moments drawn from the brochure, picked by what you said */
 var MOM=[
- {id:'estate',ord:3,when:'Every year',h:'A week at the wine estate',p:'Harvest, tasting and a blend of your own. The estate is being built out with 12 suites, 6 apartments and the Clube.',img:'villa',w:{belonging:3,spread:1}},
- {id:'harvest',ord:4,when:'At harvest',h:'Treading the grapes',p:'Harvest and the tread of the grapes, then a table under the vines.',img:'grapes2',w:{belonging:2,legacy:1}},
+ {id:'estate',ord:3,when:'Every year',h:'A week at the wine estate',p:'Harvest and tastings. The estate is being built out with 12 suites and 6 apartments, and the Clube.',img:'villa',w:{belonging:3,spread:1}},
+ {id:'harvest',ord:4,when:'At harvest',h:'The harvest',p:'Harvest at the estate, then a table under the vines.',img:'grapes2',w:{belonging:2,legacy:1}},
  {id:'lisbon',ord:5,when:'Every year',h:'A week at an Editory hotel in Lisbon',p:'The Editory Artist Baixa, Garden Baixa or Riverside Santa Apolónia. A city week, with Schengen at your door.',img:'lisbon',w:{mobility:2,sanctuary:1,legacy:1,horizon:1}},
  {id:'porto',ord:5,when:'Every year',h:'A week in Porto, at a palace hotel',p:'Porto Palácio by The Editory, then the river and the cellars.',img:'porto',w:{belonging:2,capital:1,horizon:1}},
  {id:'lagos',ord:5,when:'Every year',h:'A week by the sea, in Lagos',p:'Aqualuz Lagos by The Editory, or The Editory Residence Lagos.',img:'algarve',w:{belonging:1,legacy:2,sanctuary:1}},
- {id:'coimbra',ord:6,when:'When it is time to choose a school',h:'Coimbra, for the university',p:'An idea, not part of the offer: Portugal’s oldest university town, a short way from Lisbon.',img:'library',w:{legacy:4},need:function(s){return s.study==='yes'||(s.fam.c13+s.fam.c19)>0}},
- {id:'papers',ord:1,when:'Year one',h:'The paperwork, handled',p:'Legal coordination, documents, tax registration, certified translations and a bank account, through Magnify’s 360-degree support.',img:'lobby',w:{horizon:2,capital:1,mobility:1,spread:1,sanctuary:1}},
+ {id:'coimbra',ord:6,when:'When it is time to choose a school',h:'Coimbra, for the university',p:'An idea, not part of the offer: Portugal\'s oldest university town, a short way from Lisbon.',img:'library',w:{legacy:4},need:function(s){return s.study==='yes'||(s.fam.c13+s.fam.c19)>0}},
+ {id:'papers',ord:1,when:'Year one',h:'The paperwork, handled',p:'Legal coordination, documents, tax registration, certified translations and a bank account, through Magnify\'s 360-degree support.',img:'lobby',w:{horizon:2,capital:1,mobility:1,spread:1,sanctuary:1}},
  {id:'permit',ord:2,when:'The first months',h:'Schengen travel begins',p:'Once the residence permit is issued, short stays across Schengen, subject to the rules.',img:'flight',w:{mobility:3,sanctuary:1},need:function(s){return s.intent==='visa'||s.intent==='passport'}},
- {id:'club',ord:4,when:'Any visit',h:'The Private Investors Clube',p:'A wine cellar, a lounge and a dining room, at the estate.',img:'cellar',w:{belonging:2,capital:1}},
+ {id:'club',ord:4,when:'Any visit',h:'The Private Investors Clube',p:'A wine cellar and a lounge, plus a dining room, at the estate.',img:'cellar',w:{belonging:2,capital:1}},
  {id:'y5',ord:7,when:'Year five',h:'Permanent residence may open',p:'If the rules and your stays allow it. Counsel gives the current picture.',img:'douro2',w:{horizon:3,sanctuary:1}},
  {id:'y8',ord:8,when:'Year eight',h:'The term ends, or investors vote',p:'The fund is realised and capital returns as it is, or investors vote to extend by two years. Return of capital is a target and carries risk.',img:'vineyard',w:{capital:3,spread:2},need:function(s){return !s.eight||s.eight!=='long'||s.eightwhy!=='no'}},
  {id:'opt',ord:9,when:'Any year, if you want it',h:'Two weeks, if you ever want them',p:'7 days at the estate and 7 at an Editory hotel. Entirely optional: the investment and residence stand without them.',img:'pool',w:{},need:function(s){return s.stays==='not'},bonus:3},
@@ -1371,7 +1371,7 @@ function yearHTML(s){
 }
 function strands(s){
   var f=s.fam;if(famN(f)<2||s.stays==='not')return '';
-  var rows=[['You','Wine tasting, and a blend of your own in the cellar.']];
+  var rows=[['You','Wine tasting in the cellar.']];
   if(f.partner)rows.push(['Your partner','The Wine Experiences Centre, then lunch at the Clube.']);
   if(f.c0)rows.push(['The children','Harvest, and the tread of the grapes.']);
   if(f.c13)rows.push(['The teenagers','A day in Lisbon, 1h40m from the estate.']);
@@ -1383,7 +1383,7 @@ function strands(s){
 }
 
 /* proof, in the order that answers your question first */
-var FACTS={reg:['Regulated','A closed-end fund registered with Portugal’s regulator, the CMVM (nos. 2304.001 and 2304.002).'],
+var FACTS={reg:['Regulated','A closed-end fund registered with Portugal\'s regulator, the CMVM (nos. 2304.001 and 2304.002).'],
  mag:['Managed by Magnify','A Lisbon manager with experience across private equity, venture capital and real estate.'],
  elig:['Eligibility reviewed','Two legal opinions on Golden Visa eligibility.'],
  hot:['Hotels you can visit','The stays are at Editory hotels, part of the SONAE group.'],
@@ -1407,12 +1407,12 @@ function straight(){
    {h:'Residence does not secure a school place.',p:'It lets your children live in Portugal. Each school decides on admission.',w:(S.study==='yes'||top('legacy'))?4:0},
    {h:'Judge it as an investment first.',p:'The fund has to make sense as an investment on its own terms. The stays are a bonus, and travel to Portugal is not included.',w:(top('belonging')||S.stays==='love')?3:0},
    {h:'Schengen covers short stays in other countries.',p:'Residence in Portugal does not give the right to live in another EU country.',w:(top('mobility')||S.pas1==='live')?3:0},
-   {h:'The safety ranking is Magnify’s claim.',p:'Their brochure ranks Portugal the 4th safest country. We would want a source before you rely on it.',w:(top('sanctuary')||S.intent==='planb')?3:0}
+   {h:'The safety ranking is Magnify\'s claim.',p:'Their brochure ranks Portugal the 4th safest country. We would want a source before you rely on it.',w:(top('sanctuary')||S.intent==='planb')?3:0}
   ];
   if(cs.length)list.push({h:'It is not the cheapest route.',p:'Hungary and Greece cost less. Da Gama is a fund with a very low stay requirement.',w:3});
   var hn={india:'Outward investment and foreign-asset rules apply. Please check with your CA first.',us:'US persons are taxed on worldwide income. Please speak to your US tax adviser.',uae:'Portugal adds European residence. It does not replace your UAE base.'}[S.home];
   if(hn)list.push({h:'Your jurisdiction matters.',p:hn,w:3});
-  if(S.dual==='me'||S.dual==='kids'||S.havepass==='yes'||S.intent==='passport')list.push({h:'Dual citizenship depends on your home country.',p:(S.home==='india'?'India does not allow it, and an OCI card is the usual alternative. ':'Check your home country’s rules first. ')+'Please speak to counsel before you plan around a second passport.',w:S.home==='india'?4:2});
+  if(S.dual==='me'||S.dual==='kids'||S.havepass==='yes'||S.intent==='passport')list.push({h:'Dual citizenship depends on your home country.',p:(S.home==='india'?'India does not allow it, and an OCI card is the usual alternative. ':'Check your home country\'s rules first. ')+'Please speak to counsel before you plan around a second passport.',w:S.home==='india'?4:2});
   list=list.filter(function(x){return x.w>0});
   list.sort(function(a,b){return b.w-a.w});
   return list.slice(0,5).map(function(x){return '<div class="say reveal"><b>'+x.h+'</b><p>'+x.p+'</p></div>'}).join('');
@@ -1425,7 +1425,7 @@ function prep(s){
   add((s.eight==='exit'||s.eight==='long')?6:(top('capital')?4:0),'The downside case and the exit','How early exit works, what it costs, and what happens if it is not available. In writing.');
   add(cs.length?5:0,'A side by side','Da Gama against '+cs.map(function(x){return label('routes',x)}).join(', ').replace('A UAE or other residency','a UAE residency')+', on cost, stay and exit.');
   add((s.study==='yes'||(k&&top('legacy')))?5:0,'A child-by-child map','Residence, age limits and schooling for each child, from counsel.');
-  add((s.dual==='me'||s.dual==='kids'||s.havepass||top('horizon'))?(s.home==='india'?6:4):0,'Your home country’s citizenship rules',s.home==='india'?'India does not allow dual citizenship. Counsel on OCI and what each route means for you.':'Counsel on what a second citizenship means where you live.');
+  add((s.dual==='me'||s.dual==='kids'||s.havepass||top('horizon'))?(s.home==='india'?6:4):0,'Your home country\'s citizenship rules',s.home==='india'?'India does not allow dual citizenship. Counsel on OCI and what each route means for you.':'Counsel on what a second citizenship means where you live.');
   add(top('belonging')||s.stays==='love'?4:0,'The stay calendar','How the 7 days at the estate and 7 at an Editory hotel work, and when they can be booked.');
   add(top('horizon')?4:0,'A plain timeline','Residence, permanent residence and citizenship, with no promises.');
   add(top('mobility')?4:0,'What Schengen covers','What residence in Portugal does and does not allow across Europe.');
@@ -1444,7 +1444,7 @@ function prep(s){
   add(wk==='trust'?6:0,'The people and the papers','The fund documents, the regulator, the custodian and auditor, and a video call with the team.');
   add(wk==='short'?5:0,'Residence, year by year','What the permit gives you now, and what changes from year five.');
   add(wk==='nothing'?5:0,'The estate and the stays','Where the family stays, and what the years ahead look like.');
-  add(wk==='idle'?6:0,'What comes with the fund','The stays, the wine and the Clube, alongside the return target.');
+  add(wk==='idle'?6:0,'What comes with the fund','The stays and the wine, plus the Clube. The return target sits alongside.');
   add(wk==='number'?6:0,'What you can visit','The estate and the hotel units the fund holds.');
   add(wk==='opaque'?6:0,'What the fund owns','The estate, the hotel units, and who checks them, from the current investment memorandum.');
   add(wk==='onecountry'?5:0,'Where it sits','Euro assets in a Portuguese fund, and what that means from your home country.');
@@ -1452,14 +1452,14 @@ function prep(s){
   add(s.st2==='rush'?4:0,'How the weeks are booked','When the seven days at the estate and the seven at a hotel can be taken.');
   add(s.price==='much'?5:0,'Beside your other options','The fund next to what you are comparing, and where every euro goes.');
   add(s.price==='how'?5:0,'How the fund works','In plain words.');
-  add(s.price==='worth'?5:0,'The whole of it, in one place','What €500,000 holds: the fund, the stays, the wine and the residence.');
+  add(s.price==='worth'?5:0,'The whole of it, in one place','What €500,000 holds, from the fund to the residence permit.');
   add(2,'The fund documents','The registered documents, before anything else.');
   I.sort(function(a,b){return b.w-a.w});return I.slice(0,4);
 }
 function prepHTML(s){return prep(s).map(function(x){return '<div class="reveal"><b>'+x.h+'</b><p>'+x.p+'</p></div>'}).join('')}
 
 var CTA_H={me:'A direct conversation, at your pace.',couple:'A conversation for the two of you.',family:'A conversation the whole family can join.',advisor:'A conversation your advisor can join.'};
-var CTA_B={capital:'Walk through the numbers with Magnify',sanctuary:'Talk through your family’s plan with Magnify',mobility:'Plan your Europe with Magnify',legacy:'Talk through the children’s plan with Magnify',
+var CTA_B={capital:'Walk through the numbers with Magnify',sanctuary:'Talk through your family\'s plan with Magnify',mobility:'Plan your Europe with Magnify',legacy:'Talk through the children\'s plan with Magnify',
   belonging:'Plan your first week with Magnify',horizon:'Map the long road with Magnify',spread:'See where it sits, with Magnify'};
 var FAQ_ORD={capital:['returns','lock','cost','visa','stays','tax'],sanctuary:['visa','tax','lock','cost','returns','stays'],mobility:['visa','stays','cost','tax','lock','returns'],
   legacy:['visa','cost','stays','tax','lock','returns'],belonging:['stays','cost','visa','lock','returns','tax'],horizon:['visa','tax','lock','cost','returns','stays'],spread:['tax','lock','returns','cost','visa','stays']};
@@ -1489,7 +1489,7 @@ function motion(){
 /* =========================================================
    THE ENDING: we say back what we understood, then three ways to speak
    ========================================================= */
-function q2(t){return '“'+t+'”'}
+function q2(t){return '"'+t+'"'}
 function planRows(s){
   var R=[],root=label('root',s.entry),km=label(KEYQ[s.intent],s[KEYQ[s.intent]]);
   R.push(['What drew you',q2(root)+(km&&s.entry!=='look'?'. Most of all: '+q2(km)+'.':(km?'. What caught your eye: '+q2(label('lk1',s.lk1))+', and most of all '+q2(km)+'.':'.'))]);
@@ -1504,24 +1504,24 @@ function storyFor(s){
       k=kidsN(s.fam)>0;
   if(s.intent==='stay'){
     var e={harvest:'By the afternoon you are in the cellar, tasting the blend you will finish tomorrow.',
-      table:'By the afternoon there is a long table, a glass poured, and a lunch that runs into the evening.',
+      table:'By the afternoon there is a long table, and a lunch that runs into the evening.',
       together:'By the afternoon the family has spread across the estate, and nobody is in a hurry.',
       quiet:'By the afternoon you have unpacked nothing, and there is nothing to plan.'}[s.st1]||'';
     return arrive+' '+e;
   }
   if(s.intent==='base'){
-    return {family:'Summer comes, and the family lands in Lisbon. A week at the estate, a week by the coast, and a residence permit that lets your family stay in Portugal as well as visit.',
+    return {family:'Summer comes, and the family lands in Lisbon. They spend a week at the estate and another by the coast, and a residence permit lets them stay in Portugal as well as visit.',
       safe:'Wherever the year is uncertain, the family holds a Portuguese residence permit, with a week at the estate each summer.',
-      mobility:'Monday in Lisbon, Thursday in a city you have only read about, and the weekend back among the vines.',
-      business:'A morning in Lisbon, a meeting in another capital, and the week at the estate when you want to be still.'}[s.vis1]||arrive;
+      mobility:'Monday in Lisbon, Thursday in a city you have only read about. The weekend is back among the vines.',
+      business:'A morning in Lisbon, a meeting in another capital. The week at the estate comes when you want to be still.'}[s.vis1]||arrive;
   }
   if(s.intent==='legacy'){
     return {study:'A few Septembers from now, your eldest unpacks in a Portuguese university town. Every summer, there is an estate to go back to.',
       choice:'Years on, your children choose where to live, and Portugal is one of the places they are already at home.',
-      passport:'A long road, with the first mile behind you: a residence, a family address, and summers at the estate.',
+      passport:'A long road, with the first mile behind you: a residence permit and summers at the estate.',
       home:'Year after year, your children learn the road from Lisbon to the estate by heart.'}[s.lg1]||arrive;
   }
-  return 'A harvest you do not have to manage. The estate is being built out in the Alentejo, the hotels are going up, and once a year you walk the vines your capital stands behind.';
+  return 'A harvest you do not have to manage. The estate is being built out in the Alentejo, and the hotels are going up. Once a year you walk the vines your capital stands behind.';
 }
 function closeScreen(){
   var rows=planRows(S);
@@ -1538,7 +1538,7 @@ function closeScreen(){
 }
 function ctaGo(c){
   S.cta=c;S.slot=(c==='now')?null:S.slot;
-  if(c==='now'){var msg=encodeURIComponent('Hello, I just completed my Da Gama plan (ref '+S.code+'). I’d like to speak with someone at Magnify.');window.open('https://wa.me/?text='+msg,'_blank','noopener')}
+  if(c==='now'){var msg=encodeURIComponent('Hello, I just completed my Da Gama plan (ref '+S.code+'). I\'d like to speak with someone at Magnify.');window.open('https://wa.me/?text='+msg,'_blank','noopener')}
   go('done');
 }
 function doneScreen(){
@@ -1559,7 +1559,7 @@ function doneScreen(){
     '<div><small>What happens next</small><p>Magnify reads your plan first. Then someone from the team speaks with you, '+(S.cta==='team'?'by video':(S.cta==='call'?'by phone':'on WhatsApp'))+', with your questions before any number.</p></div>'+
     '<div><small>Ready for you</small><p>'+prep(S).slice(0,3).map(function(x){return x.h}).join('. ')+'.</p></div></div>'+
     '<div class="row"><button class="btn line" id="seeall">See your full itinerary</button><button class="tlink" id="bk">Read the brochure</button></div>'+
-    '<p class="fine">In the live build this reaches Magnify’s number together with your call brief.</p>');
+    '<p class="fine">In the live build this reaches Magnify\'s number together with your call brief.</p>');
   mountQ(n,'sunset','done');back.hidden=true;
   n.querySelector('#seeall').onclick=function(){go('result')};
   n.querySelector('#bk').onclick=openBook;
@@ -1567,7 +1567,7 @@ function doneScreen(){
 function result(){
   var r=score(S),LO=lensOrder(S),H=heroFor(S,LO),hv=HV[LO[0]]||'estate';
   if(LO[0]==='legacy'&&(S.study==='yes'||S.fam.c13+S.fam.c19>0))hv='library';
-  var from=label('where',S.home)||'—';
+  var from=label('where',S.home)||'Not given';
   var html=
   '<section class="hero"><div class="hero-t"><div>'+'<p class="kick">Your Da Gama summer</p><h1>'+H.h+'</h1><p class="lede">'+H.s+'</p>'+
     '<div class="row"><button class="btn" data-goto="final">Reserve '+ARROW+'</button><button class="tlink" id="book-open2">Read the brochure</button><button class="tlink" id="film-open2">Watch the overview</button></div>'+
@@ -1588,7 +1588,7 @@ function result(){
      ['A Golden Visa, handled','Magnify coordinates the lawyers, prepares your documents, registers your tax number, arranges certified translations and opens your Portuguese bank account. The support covers you and your family.','lobby'],
      ['Residence for the family','Partner, children and dependent parents on one application, subject to the rules. Schengen travel with the permit.','lx_lisbon'],
      ['Two weeks a year','7 days at the wine estate and 7 days at an Editory hotel. Travel is not included.','pool'],
-     ['The wine and the club','Each year, 100 personalised bottles of wine are given to you, and you join a Private Investors Clube with a wine cellar, lounge and dining room.','hall'],
+     ['The wine and the club','Each year, 100 personalised bottles of wine are given to you, and you join a Private Investors Clube with a wine cellar and lounge, plus a dining room.','hall'],
      ['Checkable foundations','CMVM-registered, two legal opinions on eligibility, FATCA-compliant, with a QEF-elected PFIC.','lx_facade']
     ].map(function(f){return '<button class="tile reveal" aria-expanded="false"><span class="ti" style="--img:url(\''+IMG[f[2]]+'\')"></span><b>'+f[0]+'</b><span class="more">Tap to read</span><p>'+f[1]+'</p></button>'}).join('')+'</div></div></section>'+
   band('hall','The cellar, illustrative')+
@@ -1608,7 +1608,7 @@ function result(){
 
   compare()+
 
-  '<section class="sec"><div class="wrap"><div class="eyebrow reveal">The brochure</div><h2 class="reveal">Everything, in Magnify’s own words.</h2>'+
+  '<section class="sec"><div class="wrap"><div class="eyebrow reveal">The brochure</div><h2 class="reveal">Everything, in Magnify\'s own words.</h2>'+
     '<div class="bk-teaser reveal"><button class="bk-cover" id="book-open3" aria-label="Read the brochure"><img src="img/book/p-01.jpg" alt="Da Gama brochure cover" loading="lazy"></button>'+
     '<div><p class="lede">22 pages: the fund, the wine estate, the hotels, the Golden Visa timeline, and the team.</p><div class="row"><button class="btn line" id="book-open4">Read the brochure</button></div></div></div></div></section>'+
 
