@@ -146,6 +146,15 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.15;letter-spacing:-.005em}
 .vh video{animation:vz 24s ease-out both}@keyframes vz{from{transform:scale(1)}to{transform:scale(1.08)}}
 .vh .vl{position:absolute;left:var(--pad);bottom:34px;z-index:3;font-size:13px;letter-spacing:.02em}
 .vh .vr{position:absolute;right:var(--pad);bottom:34px;z-index:3;font-size:13px}
+
+.sld{background:var(--paper);padding:clamp(28px,4vw,56px) 0 clamp(20px,3vw,36px);overflow:hidden}
+.sld .trk{display:flex;gap:clamp(10px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sld .trk::-webkit-scrollbar{display:none}
+.sld figure{flex:0 0 min(64vw,880px);aspect-ratio:3/2;position:relative;scroll-snap-align:center;margin:0;overflow:hidden;background:#d9d3c8}
+.sld img{width:100%;height:100%;object-fit:cover;display:block}
+.sld figcaption{position:absolute;left:16px;bottom:14px;color:#fff;font-size:12px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.sld .meta{display:flex;justify-content:space-between;gap:16px;padding:14px var(--pad) 0;font-size:12px;color:var(--ink-3)}
+@media (max-width:760px){.sld figure{flex-basis:86vw}}
 .open{padding:clamp(88px,12vw,180px) var(--pad);background:var(--paper)}
 .open .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
 .open h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5.6vw,80px);line-height:1.04;letter-spacing:-.01em;color:var(--ink)}
@@ -1049,6 +1058,7 @@ function home(){
   var nb=document.getElementById('nb'),menu=document.getElementById('menu');
   var html=
   '<section class="vh dark" id="vh"><video class="vp" src="media/hero.mp4" poster="img/graded/pin/pergola.jpg" autoplay muted loop playsinline preload="auto"></video><div class="vl">Da Gama &middot; Alentejo, Portugal</div><div class="vr">Scroll</div></section>'+
+  '<section class="sld" id="sld"><div class="trk"><figure><img src="img/graded/stills/palace-a.jpg" alt="" decoding="async" loading="lazy"><figcaption>The estate, Alentejo</figcaption></figure><figure><img src="img/graded/pin/pergola.jpg" alt="" decoding="async" loading="lazy"><figcaption>Dinner among the vines</figcaption></figure><figure><img src="img/graded/brochure/vineyard.jpg" alt="" decoding="async" loading="lazy"><figcaption>The vineyard</figcaption></figure><figure><img src="img/graded/stills/palace-b.jpg" alt="" decoding="async" loading="lazy"><figcaption>The estate, Alentejo</figcaption></figure><figure><img src="img/graded/brochure/sunset.jpg" alt="" decoding="async" loading="lazy"><figcaption>Alentejo</figcaption></figure><figure><img src="img/graded/stills/lisbon-flag.jpg" alt="" decoding="async" loading="lazy"><figcaption>Lisbon</figcaption></figure></div><div class="meta"><span id="sldn">01 / 06</span><span>Photography is illustrative of Portugal and the estate.</span></div></section>'+
   '<section class="open"><div class="in"><h1 class="reveal">Return each year to the Alentejo.</h1><div class="rt reveal"><p>Da Gama is a wine estate in the Alentejo and the hotels of the Editory Collection, held in a single private fund. Each year, investors return as guests for seven days at each. Their families may apply for Portuguese residence through the Golden Visa.</p><button class="bj" data-bj>Reserve '+ARROW+'</button><small class="hs-sm" style="color:var(--ink-2);text-shadow:none">A few questions, under a minute.</small></div></div></section>'+
   '<section class="hs dark" id="hs"><div class="hs-in"><div class="hs-img">'+HS.map(function(h){return '<img src="'+IMG[h[0]]+'" alt="" decoding="async" style="object-position:'+(POS[h[0]]||'center')+'">'}).join('')+'</div>'+
     '<div class="hs-q" style="opacity:0"><p></p><button class="bj" data-bj>Reserve '+ARROW+'</button></div>'+
@@ -1069,6 +1079,15 @@ function home(){
   '<section class="begin dark" id="begin"><img src="'+IMG.sunset+'" alt="" decoding="async"><div class="t"><h2>Reserve.</h2><p>A few questions, then a conversation with Magnify.</p><button class="wbtn" data-bj>Reserve '+ARROW+'</button></div></section>'+
   '<p class="hfoot">Introduced by Valence Growth Partners. Internal review build. Targets are not guarantees. Photography and video &copy; Magnify Partners and other owners, used for internal review only.</p>';
   view.innerHTML=html;view.scrollTop=0;
+  clearInterval(window.__sldT);
+  (function(){var sec=view.querySelector('#sld');if(!sec)return;var trk=sec.querySelector('.trk'),figs=trk.querySelectorAll('figure'),n=figs.length,i=0,pause=0,num=sec.querySelector('#sldn');
+    function at(k){var f=figs[k];trk.scrollTo({left:f.offsetLeft-(trk.clientWidth-f.clientWidth)/2,behavior:'smooth'})}
+    function sync(){var c=trk.scrollLeft+trk.clientWidth/2,best=0,bd=1e9;figs.forEach(function(f,k){var d=Math.abs(f.offsetLeft+f.clientWidth/2-c);if(d<bd){bd=d;best=k}});i=best;num.textContent=('0'+(best+1)).slice(-2)+' / 0'+n}
+    ['pointerdown','touchstart','wheel'].forEach(function(e){trk.addEventListener(e,function(){pause=Date.now()+12000},{passive:true})});
+    trk.addEventListener('scroll',sync,{passive:true});
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    window.__sldT=setInterval(function(){if(Date.now()<pause||!document.body.contains(sec))return;var r=sec.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;at((i+1)%n)},4200);
+  })();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{root:view,threshold:.12});
   view.querySelectorAll('.reveal').forEach(function(x){io.observe(x)});
   function nbState(){var y=48,dark=false;view.querySelectorAll('.dark').forEach(function(d){var r=d.getBoundingClientRect();if(r.top<=y&&r.bottom>=y)dark=true});nb.classList.toggle('solid',!dark)}
