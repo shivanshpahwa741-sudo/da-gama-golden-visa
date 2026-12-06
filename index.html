@@ -1315,13 +1315,14 @@ function wire(){
    RESERVE: the onboarding that books a call
    ========================================================= */
 var FL=null;
-var FLN={who:1,why:2,dig:3,stand:4,lad:4,talk:5,sure:6,ans:6,when:7};
-var FTR=['who','why','dig','stand'];
+var FLN={why:1,dig:2,who:3,stand:4,lad:4,talk:5,sure:6,ans:6,when:7};
+var FTR=['why','dig','who','stand'];
+var LT={mob:'Your European residence',land:'Your second home base',edu:'Your family\'s future in Europe',stay:'Your weeks in Portugal',ret:'Your investment'};
 var CL='Places in this cohort are filling. Reserve early.';
 var FLI={who:'family',mob:'manor',land:'arch',edu:'library',stay:'tables',ret:'sunset',wk:'tables',rs:'manor',lp:'arch',tm:'hall'};
 var FQ={
- who:{q:'Who is Da Gama for?',s:'Residence covers the whole family, so this shapes everything after it.',o:[['solo','Just me'],['couple','Me and my partner'],['kids','Our family, with children'],['gen','Our family, parents included']]},
- why:{q:'What matters most to you?',s:'Choose one. Magnify will start there.',o:[['mob','Residence and travel across Europe'],['land','A second home base for the family'],['edu','Our children\'s future in Europe',function(){return FL.who==='kids'||FL.who==='gen'}],['stay','The stays and the wine'],['ret','The investment itself']]},
+ who:{q:'Who is this for?',s:'Residence covers the whole family, so this shapes everything after it.',o:[['solo','Just me'],['couple','Me and my partner'],['kids','Our family, with children'],['gen','Our family, parents included']]},
+ why:{q:'What matters most to you?',s:'Choose one. Magnify will start there.',o:[['mob','Residence and travel across Europe'],['land','A second home base for the family'],['edu','Education and a future in Europe'],['stay','The stays and the wine'],['ret','The investment itself']]},
  stand:{q:'Where are you in the decision?',s:'Choose the closest. It helps Magnify prepare for you.',o:[['none','Ready to reserve'],['fam','Talking it over with my family'],['adv','Taking my advisor\'s view'],['look','Looking at the whole picture first']]},
  talk:{q:'Who would you like on the call?',s:'Choose everyone who should hear the answers.',x:'me',o:[['me','Just me'],['partner','My partner'],['family','My family'],['adv','My advisor']]},
  sure:{q:'What should Magnify cover first?',s:'Choose as many as you like.',x:'none',o:[['term','How long the money is in'],['ret','What the fund aims to return'],['visa','How the residence works'],['india','Moving funds from India'],['who','Who runs the fund'],['stays','How the stays work'],['none','Nothing. I am ready to book.']]}
@@ -1356,7 +1357,7 @@ var FA={
  who:function(){return ['Who runs the fund','Magnify Capital Partners, registered with the CMVM, with Bison Bank as custodian and BDO as auditor. The board is António Vieira da Silva, João Barata, Pedro Ortigão Correia and Joaquim Chambel.','You can meet the team by video before you decide.']},
  stays:function(){return ['How the stays work','Seven days a year at the Alentejo estate and seven at any Editory hotel*, plus a hundred personalised bottles given to you each year.','The Private Investors Clube gathers fellow investors at the estate, with a cellar, a lounge and a dining room.']}
 };
-function flowNew(){FL={name:'',phone:'',email:'',who:null,why:null,dig:null,note:'',stand:null,lad:[],li:0,valued:[],talk:[],sure:[],via:null,day:null,slot:null,step:'who',hist:[],code:'DG-'+Math.floor(1000+Math.random()*9000)}}
+function flowNew(){FL={name:'',phone:'',email:'',who:null,why:null,dig:null,note:'',stand:null,lad:[],li:0,valued:[],talk:[],sure:[],via:null,day:null,slot:null,step:'why',hist:[],code:'DG-'+Math.floor(1000+Math.random()*9000)}}
 function flowStart(){flowNew();try{history.pushState({fl:1},'','#/reserve')}catch(e){}cur='flow';render()}
 function openHome(){cur='home';try{history.pushState({},'','#/')}catch(e){}render()}
 function flowRender(){
@@ -1375,7 +1376,7 @@ function flowBack(){
 }
 function flowShow(step){
   var n;
-  if(step==='who'||step==='why'||step==='dig'||step==='stand')n=flSingle(step);
+  if(step==='why'||step==='dig'||step==='who'||step==='stand')n=flSingle(step);
   else if(step==='lad')n=flLadder();
   else if(step==='talk'||step==='sure')n=flMulti(step);
   else if(step==='ans')n=flAnswers();
@@ -1388,7 +1389,7 @@ function flowShow(step){
   view.scrollTo({top:0,behavior:'auto'});
 }
 function flTrail(step){
-  var at=FTR.indexOf(step);if(step==='who'||step==='done')return '';
+  var at=FTR.indexOf(step);if(step==='why'||step==='done')return '';
   var items=FTR.filter(function(k,i){return FL[k]&&(at<0||i<at)});if(!items.length)return '';
   return '<div class="fl-tr">'+items.map(function(k){return '<button data-s="'+k+'" title="Change this answer">'+flLab(k,FL[k])+'</button>'}).join('')+'</div>'}
 function flHead(step,q,s,note){return flTrail(step)+(note?'<p class="noted fl-note">'+note+'</p>':'')+'<p class="fl-st">Step '+FLN[step]+' of 7</p><h2 class="q">'+q+'</h2>'}
@@ -1396,9 +1397,9 @@ function flFoot(){return '<p class="fl-ft"><button class="back fl-back">Back</bu
 function fh(a,k){return Array.isArray(a)?a.indexOf(k)>-1:a===k}
 function flOpts(list,sel){return '<div class="opts">'+list.map(function(x){return '<button class="o'+(fh(sel,x[0])?' sel':'')+'" data-k="'+x[0]+'"><span>'+x[1]+'</span>'+CHECK+'</button>'}).join('')+'</div>'}
 function flNext(step){
-  if(step==='who')return 'why';
   if(step==='why')return 'dig';
-  if(step==='dig')return 'stand';
+  if(step==='dig')return 'who';
+  if(step==='who')return 'stand';
   if(step==='stand'){FL.valued=[];FL.li=0;if(FL.stand==='none'){FL.lad=[];return 'talk'}
     var base={fam:['rs','lp','wk','tm'],adv:['tm','rs','wk','lp'],look:['wk','rs','lp','tm']}[FL.stand],lead={stay:'wk',mob:'rs',land:'lp',edu:'rs',ret:'wk'}[FL.why];
     if(base.indexOf(lead)>0)base=[lead].concat(base.filter(function(x){return x!==lead}));FL.lad=base;return 'lad'}
@@ -1410,7 +1411,7 @@ function flNext(step){
 }
 function flSingle(step){
   var d=flQ(step),o=d.o.filter(function(x){return typeof x[2]!=='function'||x[2]()});
-  var note=step==='stand'?FL.note:'';
+  var note=step==='who'?FL.note:'';
   var n=el(flHead(step,d.q,d.s,note)+flOpts(o,FL[step])+(note&&note.indexOf('*')>-1?'<p class="fine fl-fn">* Travel not included.</p>':'')+flFoot());
   n.querySelectorAll('.o').forEach(function(b){b.onclick=function(){
     var k=b.dataset.k;
@@ -1436,7 +1437,7 @@ function flMulti(step){
 }
 function flLadder(){
   var id=FL.lad[FL.li],c=FLC[id](),last=FL.li===FL.lad.length-1;
-  var n=el(flTrail('lad')+'<p class="fl-st">Step 4 of 7</p><p class="lab fl-al">Also part of Da Gama</p><h2 class="q">'+c.q+'</h2><p class="fb">'+c.a+'</p>'+(c.fn?'<p class="fine fl-fn">'+c.fn+'</p>':'')+
+  var n=el(flTrail('lad')+'<p class="fl-st">Step 4 of 7</p><p class="lab fl-al">Also included</p><h2 class="q">'+c.q+'</h2><p class="fb">'+c.a+'</p>'+(c.fn?'<p class="fine fl-fn">'+c.fn+'</p>':'')+
    '<div class="fl-act"><button class="btn" id="fly">That matters to me '+ARROW+'</button>'+(last?'<button class="btn line" id="flnx">Continue</button>':'<button class="btn line" id="fln">Show me another part</button>')+'</div>'+
    (last?'<p class="fl-end">Magnify can walk you and your advisor through all of it on a call.</p>':'')+flFoot());
   n.querySelector('#fly').onclick=function(){if(FL.valued.indexOf(id)<0)FL.valued.push(id);flowGo(flNext('lad'))};
@@ -1453,27 +1454,22 @@ function flAnswers(){
   return n;
 }
 function flWhen(){
-  var n=el(flHead('when','Where should Magnify reach you?','Leave a number, an email, or both. The Magnify team will be in touch with you.')+
-   '<form class="fl-f" id="flf" novalidate><label>Your name<input id="fln1" type="text" autocomplete="name" placeholder="Full name"></label>'+
-   '<label>Phone or WhatsApp<input id="fln2" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91"></label>'+
-   '<label>Email<input id="fln3" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>'+
+  var n=el(flHead('when','Where should Magnify reach you?')+
+   '<form class="fl-f" id="flf" novalidate><label>Phone or WhatsApp<input id="fln2" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91"></label>'+
    '<div class="fl-act"><button class="btn" id="flnx" type="submit">Reserve my place '+ARROW+'</button></div></form>'+
-   '<p class="fine">Your details go only to the Magnify team, to arrange your call.</p>'+flFoot());
-  var f=n.querySelector('#flf'),a1=n.querySelector('#fln1'),a2=n.querySelector('#fln2'),a3=n.querySelector('#fln3'),btn=n.querySelector('#flnx');
-  a1.value=FL.name||'';a2.value=FL.phone||'';a3.value=FL.email||'';
-  function ok(){FL.name=a1.value.trim();FL.phone=a2.value.trim();FL.email=a3.value.trim();
-    return FL.name.length>1&&(FL.phone.replace(/\D/g,'').length>=7||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(FL.email))}
+   '<p class="fine">Your number goes only to the Magnify team, who can share the details with you on WhatsApp.</p>'+flFoot());
+  var f=n.querySelector('#flf'),a2=n.querySelector('#fln2'),btn=n.querySelector('#flnx');
+  a2.value=FL.phone||'';
+  function ok(){FL.phone=a2.value.trim();return FL.phone.replace(/\D/g,'').length>=7}
   function upd(){btn.disabled=!ok()}
-  [a1,a2,a3].forEach(function(i){i.oninput=upd});upd();
+  a2.oninput=upd;upd();
   f.onsubmit=function(e){e.preventDefault();if(ok())flowGo('done')};
   return n;
 }
 function flLab(q,k){var r='',l=q==='dig'?(FD[FL.why]||FD.mob).o:(q==='sure'?flQ('sure').o:FQ[q].o);l.forEach(function(x){if(x[0]===k)r=x[1]});return r}
 function flDone(){
-  var first=(FL.name||'').split(' ')[0];
-  var reach=[FL.phone,FL.email].filter(Boolean).join(' and ');
-  var rows=[['For',flLab('who',FL.who)],['Matters most',flLab('why',FL.why)+': '+flLab('dig',FL.dig)],['On the call',FL.talk.map(function(k){return flLab('talk',k)}).join(', ')],['To cover first',FL.sure.map(function(k){return flLab('sure',k)}).join(', ')],['Reaching you at',reach]];
-  var n=el('<p class="fl-st">Requested</p><h2 class="q">Thank you'+(first?', '+first:'')+'. Your place is requested.</h2><p class="fs">The Magnify team will be in touch with you. Thank you for your interest in Da Gama.</p>'+
+  var rows=[['Matters most',flLab('why',FL.why)+': '+flLab('dig',FL.dig)],['For',flLab('who',FL.who)],['On the call',FL.talk.map(function(k){return flLab('talk',k)}).join(', ')],['To cover first',FL.sure.map(function(k){return flLab('sure',k)}).join(', ')],['Reaching you at',FL.phone]];
+  var n=el('<p class="fl-st">Requested</p><h2 class="q">Thank you. Your place is requested.</h2><p class="fs">The Magnify team will be in touch with you. Thank you for your interest.</p>'+
    '<div class="plan">'+rows.map(function(r){return '<div><small>'+r[0]+'</small><p>'+r[1]+'</p></div>'}).join('')+'</div>'+
    '<p class="cl fl-cln">'+CL+'</p>'+
    '<div class="fl-act"><button class="btn line" id="flpg">Read the Programme '+ARROW+'</button></div>'+
@@ -1487,9 +1483,10 @@ function flImg(k){
 }
 function flLed(step,hl){
   var f=famT(),rows=[['res','Residence','For '+f+'.'],['est','The estate','Seven days each year in the Alentejo.'],['edi','Editory','Seven days each year at any Editory hotel.*'],['cel','The cellar','A hundred bottles each year, given to you.'],['clu','The Clube','A private club of fellow investors.'],['ret','The target','About 6% a year. A target, not a guarantee.'],['ent','The entry','€500,000 into one regulated fund.']];
-  var n={who:0,why:4,dig:4,stand:6,lad:6,talk:6,sure:6,ans:7,when:7,done:7}[step]||1;
+  var n={why:0,dig:4,who:4,stand:6,lad:6,talk:6,sure:6,ans:7,when:7,done:7}[step];if(n==null)n=1;
   var led=document.getElementById('flled');
-  led.innerHTML='<p class="lab">Your Da Gama</p>'+rows.map(function(r,i){return '<div class="lr'+(i<n?' on':'')+(hl.indexOf(r[0])>-1?' hl':'')+'"><b>'+r[1]+'</b><span>'+r[2]+'</span></div>'}).join('')+'<p class="fn'+(n>=3?' on':'')+'">* Travel not included.</p>';
+  led.style.display=n?'':'none';
+  led.innerHTML='<p class="lab">'+(LT[FL.why]||'Your plan')+'</p>'+rows.map(function(r,i){return '<div class="lr'+(i<n?' on':'')+(hl.indexOf(r[0])>-1?' hl':'')+'"><b>'+r[1]+'</b><span>'+r[2]+'</span></div>'}).join('')+'<p class="fn'+(n>=3?' on':'')+'">* Travel not included.</p>';
 }
 function flChrome(step){
   var N=FLN[step]||7;document.querySelectorAll('#flpr i').forEach(function(i,x){i.classList.toggle('d',x<N)});
