@@ -352,14 +352,18 @@ dialog video{display:block;width:100%;max-height:82vh;background:#000}
 dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
 
 /* ---------- reviewer drawer (internal) ---------- */
-.snd{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(27,25,22,.72);color:#F1EDE5;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s}
-.snd:hover{background:rgba(27,25,22,.9)}
+.sndw{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;flex-direction:row-reverse;border-radius:20px;background:rgba(27,25,22,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.snd{display:flex;align-items:center;justify-content:center;width:40px;height:40px;color:#F1EDE5}
 .snd svg{display:block;flex:none}
 .snd span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .snd .off{display:none}.snd.mute .on{display:none}.snd.mute .off{display:block}
+.vol{-webkit-appearance:none;appearance:none;width:0;height:2px;margin:0;opacity:0;background:rgba(241,237,229,.35);border-radius:2px;outline:0;transition:width .25s,opacity .25s,margin .25s;cursor:pointer}
+.sndw:hover .vol,.sndw:focus-within .vol{width:72px;opacity:1;margin-left:14px}
+.vol::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:#F1EDE5;border:0}
+.vol::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#F1EDE5;border:0}
 .vh .vr,.hs-cue{right:calc(var(--pad) + 52px)}
 .sld .meta{padding-right:calc(var(--pad) + 52px)}
-@media (max-width:760px){.snd{right:12px;bottom:12px}.stage[data-s="result"] ~ .snd{bottom:76px}}
+@media (max-width:760px){.sndw{right:12px;bottom:12px}.stage[data-s="result"] ~ .sndw{bottom:76px}}
 .rv-chip{position:fixed;right:32px;bottom:32px;z-index:60;padding:8px 14px;border-radius:2px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:500}
 .rv{position:fixed;right:32px;bottom:76px;z-index:60;width:min(400px,calc(100vw - 32px));max-height:min(74vh,660px);overflow:auto;background:#fff;border:1px solid var(--line);box-shadow:0 12px 40px -16px rgba(0,0,0,.3);color:var(--ink);font-size:12.5px;line-height:1.55;padding:18px;display:none}
 .rv.open{display:block}
@@ -515,7 +519,7 @@ dialog .x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px
 <div class="dock" id="dock"><button class="btn" id="dockbtn">Reserve</button></div>
 
 <audio id="amb" src="media/ambient.mp3" loop preload="auto"></audio>
-<button class="snd" id="snd" aria-label="Mute music" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><g class="on"><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></g><g class="off"><path d="M17 9l5 6M22 9l-5 6"/></g></svg><span id="sndl">Sound on</span></button>
+<div class="sndw"><button class="snd" id="snd" aria-label="Mute music" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><g class="on"><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></g><g class="off"><path d="M17 9l5 6M22 9l-5 6"/></g></svg><span id="sndl">Sound on</span></button><input class="vol" id="vol" type="range" min="0" max="100" value="5" step="1" aria-label="Music volume"></div>
 <dialog id="film"><button class="x" id="filmx" aria-label="Close overview"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><video id="filmv" controls playsinline preload="none" poster="img/graded/brochure/estate.jpg"><source src="media/da-gama-film.mp4" type="video/mp4"></video></dialog>
 
 <dialog id="book" aria-label="The Da Gama brochure"><div class="bk">
@@ -1137,7 +1141,7 @@ function homeHTML(){
     '<details><summary>The costs</summary><div class="dd"><p>A 1% subscription fee and a 1.5% annual management fee on subscribed capital, plus a performance share above a 3% hurdle, set out in the fund documents. Legal and visa costs are separate.</p></div></details>'+
     '<details><summary>The risks</summary><div class="dd"><p>Capital is at risk. The 6% is a target and can be missed. Magnify supports early exits and does not guarantee them. This page is an introduction, not advice or an offer.</p></div></details>'+
   '</div></div></section>'+
-  '<section class="begin dark" id="begin"><img src="'+IMG.sunset+'" alt="" decoding="async"><div class="t"><h2>Return each year.</h2><p>Seven days at the estate and seven at an Editory hotel, every year. A hundred bottles of wine, and Golden Visa residence for the whole family.</p><button class="wbtn" data-bj>Reserve '+ARROW+'</button></div></section>'+
+  '<section class="begin dark" id="begin"><img src="'+IMG.sunset+'" alt="" decoding="async"><div class="t"><h2>An invitation to Portugal.</h2><p>Seven days at the estate and seven at an Editory hotel, every year. A hundred bottles of wine, and Golden Visa residence for the whole family.</p><button class="wbtn" data-bj>Reserve '+ARROW+'</button></div></section>'+
   '<p class="hfoot">Introduced by Valence Growth Partners. Internal review build. Targets are not guarantees. Photography and video &copy; Magnify Partners and other owners, used for internal review only.</p>';
   return html;
 }
@@ -1738,10 +1742,13 @@ var film=document.getElementById('film'),filmv=document.getElementById('filmv');
 /* ambient music: off by default, 0.5% volume, a tap on the sound button turns it on */
 var amb=document.getElementById('amb'),snd=document.getElementById('snd'),sndl=document.getElementById('sndl'),want=false,ducked=false,EV=['click','pointerup','mouseup','touchend','keydown'];
 try{want=localStorage.getItem('dg-snd')==='1'}catch(e){}
-amb.volume=.005;
+var vol=document.getElementById('vol'),vv=5;try{var sv=localStorage.getItem('dg-vol');if(sv!==null)vv=+sv}catch(e){}
+vol.value=vv;amb.volume=vv/100*.1;
+vol.oninput=function(){vv=+vol.value;amb.volume=vv/100*.1;try{localStorage.setItem('dg-vol',vv)}catch(e){}};
+vol.addEventListener('click',function(e){e.stopPropagation()});
 function paintSnd(){var on=!amb.paused;snd.classList.toggle('mute',!on);snd.setAttribute('aria-pressed',on?'false':'true');snd.setAttribute('aria-label',on?'Mute music':'Play music');sndl.textContent=on?'Sound on':'Sound off'}
 function ambPlay(){if(!want||ducked)return;var p=amb.play();if(p&&p.catch)p.catch(function(){})}
-function ambStart(e){if(e&&snd.contains(e.target))return;ambPlay()}
+function ambStart(e){if(e&&(snd.contains(e.target)||vol.contains(e.target)))return;ambPlay()}
 amb.addEventListener('playing',function(){EV.forEach(function(t){document.removeEventListener(t,ambStart,true)});paintSnd()});
 amb.addEventListener('pause',paintSnd);amb.addEventListener('play',paintSnd);
 if(want)EV.forEach(function(t){document.addEventListener(t,ambStart,true)});
